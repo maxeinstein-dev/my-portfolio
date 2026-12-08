@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Maxsuel Einstein, a software developer with Full Stack experience focused on Back-end Java, Front-end, and software architecture.">
+  <meta name="description" content="Portfolio of Maxsuel Einstein, a software developer focused on system architecture and AI-driven development, with Full Stack experience.">
   <meta name="theme-color" content="#07111f">
   <title>Maxsuel Einstein — Software Developer</title>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJ4RWJPXRF"></script>
@@ -49,9 +49,9 @@
   <main id="content">
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> <span data-i18n="heroEyebrow">Software · Back-end · Front-end · Architecture</span></p>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> <span data-i18n="heroEyebrow">Software · Architecture · AI-driven development</span></p>
         <h1 id="hero-title"><span data-i18n="heroTitleBefore">Solid code, from</span> <em data-i18n="heroTitleEmphasis">domain</em> <span data-i18n="heroTitleAfter">to interface.</span></h1>
-        <p class="hero-text" data-i18n="heroText">I am Maxsuel Einstein, a software developer with Full Stack experience. I am deepening my work in Back-end development with Java and Spring Boot while keeping a strong Front-end foundation and a broad view of software architecture.</p>
+        <p class="hero-text" data-i18n="heroText">I am Maxsuel Einstein, a software developer with Full Stack experience. My work is the design of the system: layers, API contracts, data isolation and tests that hold the rules. I build with AI agents through a process that keeps quality under control, and I treat the language as a tool, with projects shipped in PHP, TypeScript, Java and Rust.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#projects" data-i18n="heroPrimary">Explore projects</a>
           <a class="button button-ghost" href="#about" data-i18n="heroSecondary">More about me</a>
@@ -65,9 +65,9 @@
   name: <span>"Maxsuel"</span>,
   path: <span>"Software Engineering"</span>,
   focus: [
-    <span>"Java & Spring Boot"</span>,
-    <span>"Front-end"</span>,
-    <span data-i18n="codeFocusArchitecture">"Architecture"</span>
+    <span data-i18n="codeFocusArchitecture">"Architecture"</span>,
+    <span data-i18n="codeFocusAi">"AI-driven development"</span>,
+    <span data-i18n="codeFocusQuality">"Tests that hold the rules"</span>
   ]
 };</code></pre>
         </div>
@@ -81,9 +81,9 @@
         <h2 id="about-title" data-i18n="aboutTitle">I build software with more than the next delivery in mind.</h2>
         <div class="about-copy">
           <p data-i18n="aboutParagraphOne">My path started in web development and evolved into Full Stack work. I have worked on custom systems, educational platforms, and a legacy construction management system, using PHP, Laravel, MySQL, and business rules processed through stored procedures.</p>
-          <p data-i18n="aboutParagraphTwo">I now direct my studies and projects toward Java, Spring Boot, and REST API design. Software architecture connects both sides of my career: I want to build maintainable, testable solutions aligned with the domain, whether working in Back-end with Java or Front-end with JavaScript and, progressively, TypeScript.</p>
+          <p data-i18n="aboutParagraphTwo">Today my focus is the big picture: how the system is split, what each layer is allowed to do and how it evolves without breaking whoever depends on it. I develop with AI agents in a fixed cycle of spec, plan, TDD and adversarial review, with context and skills written to work across tools and LLMs, and I turn architecture rules into tests so they cannot come back in silence.</p>
           <div class="skills" aria-label="Technologies and skills" data-i18n-aria-label="skillsLabel">
-            <span>Java</span><span>Spring Boot</span><span>PHP</span><span>Laravel</span><span>JavaScript</span><span>SQL & MySQL</span><span>Docker</span><span>Git</span><span>DDD</span><span>SOLID</span><span>JUnit & Mockito</span>
+            <span data-i18n="skillAiAgents">AI agents</span><span data-i18n="skillContext">Context engineering</span><span data-i18n="skillSpecDriven">Spec-driven development</span><span data-i18n="architectureSkill">Architecture</span><span>Multi-tenant SaaS</span><span>DDD</span><span>TDD</span><span>OpenAPI</span><span>CI/CD</span><span>Docker</span><span>PHP</span><span>TypeScript</span><span>Java</span><span>Rust</span>
           </div>
         </div>
       </div>
@@ -96,7 +96,7 @@
         <div class="timeline">
           <article>
             <div><p data-i18n="alfamaPeriod">2024 — present</p><span>AlfamaWeb</span></div>
-            <div><h3 data-i18n="fullStackRole">Full Stack Developer</h3><p data-i18n="alfamaDescription">Structural development and maintenance of custom web systems, with focus on code quality, performance, and server and architecture optimizations.</p></div>
+            <div><h3 data-i18n="fullStackRole">Full Stack Developer</h3><p data-i18n="alfamaDescription">Lead developer of SGW, a multi-tenant SaaS platform (headless CMS and back-office) that powers the websites of four industry-sector organizations and a real estate client. Built with AI agents in a spec, plan, TDD and review cycle: about 3,950 commits in four months, test coverage raised to 92.6% on the API and 91.8% on the front-end, from 2,566 automated tests at the end of the first phase to 13,358 today, 91 API operations documented in OpenAPI and the legacy content migrated with the real dumps as load tests (up to 1,393 media files per portal, images optimized from 1.3 GB to 230 MB). I also created the team skills package for AI agents, reusable across LLMs, and a multi-agent flow (PM, Dev, Reviewer and QA) on OpenBot that builds WordPress sites from Figma.</p></div>
           </article>
           <article>
             <div><p>2024 — 2025</p><span>Innovatech Duo</span></div>
@@ -113,16 +113,29 @@
     <section class="section projects" id="projects" aria-labelledby="projects-title">
       <div class="projects-heading">
         <div><p class="section-index" data-i18n="projectsIndex">04 / PROJECTS</p><h2 id="projects-title" data-i18n="projectsTitle">Personal projects</h2></div>
-        <p data-i18n="projectsIntro">A living space for recording what I am building and learning.</p>
+        <p data-i18n="projectsIntro">What I build outside work, published and in use. Each one exercises a different architecture.</p>
       </div>
       <div class="project-grid">
         <article class="project-card featured">
-          <div class="project-top"><span data-i18n="projectStatus">In development</span><span>01</span></div>
+          <div class="project-top"><span data-i18n="prumoStatus">In daily use</span><span>01</span></div>
           <div>
-            <p class="project-type" data-i18n="projectType">Personal product</p>
+            <p class="project-type" data-i18n="prumoType">Personal finance product</p>
+            <h3>Prumo</h3>
+            <p data-i18n="prumoDescription">A personal finance product that grew out of Stratega, Rende and a fork of the open source Recta into a project of its own, with a new name and about 950 commits: OFX, CSV and XLSX statement import with deduplication, Open Finance via Pluggy, an investment portfolio, an Android app with over-the-air updates and GitHub Actions running encrypted daily backups.</p>
+            <ul aria-label="Technologies" data-i18n-aria-label="technologiesLabel"><li>TypeScript</li><li>Fastify</li><li>Prisma</li><li>PostgreSQL</li><li>React</li><li>Capacitor</li></ul>
+          </div>
+          <div class="project-links" aria-label="Prumo project links" data-i18n-aria-label="prumoLinksLabel">
+            <a href="https://github.com/maxeinstein-dev/prumo-backend" target="_blank" rel="noreferrer"><span data-i18n="backendRepoLink">Back-end repo</span> <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/maxeinstein-dev/prumo-frontend" target="_blank" rel="noreferrer"><span data-i18n="frontendRepoLink">Front-end repo</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project-card next-project">
+          <div class="project-top"><span data-i18n="projectStatus">In development</span><span>02</span></div>
+          <div>
+            <p class="project-type" data-i18n="projectType">Hexagonal architecture</p>
             <h3>Stratega</h3>
-            <p data-i18n="strategaDescription">A financial planning application for organizing portfolios, categories, and transactions, exploring domain modeling and an architecture prepared to evolve.</p>
-            <ul aria-label="Technologies" data-i18n-aria-label="technologiesLabel"><li>Java</li><li>Spring Boot</li><li>REST API</li><li data-i18n="architectureSkill">Architecture</li></ul>
+            <p data-i18n="strategaDescription">A financial planning API with multi-currency wallets, dashboards, savings goals, group expenses with suggested settlement transfers and recurring entries, keeping the domain apart from the framework.</p>
+            <ul aria-label="Technologies" data-i18n-aria-label="technologiesLabel"><li>Java 25</li><li>Spring Boot 4</li><li>JWT</li><li data-i18n="architectureSkill">Architecture</li></ul>
           </div>
           <div class="project-links" aria-label="Stratega links" data-i18n-aria-label="strategaLinksLabel">
             <a href="https://stratega.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span data-i18n="liveAppLink">Live app</span> <span aria-hidden="true">↗</span></a>
@@ -131,12 +144,25 @@
             <a href="https://github.com/maxeinstein-dev/Stratega-Front" target="_blank" rel="noreferrer"><span data-i18n="frontendRepoLink">Front-end repo</span> <span aria-hidden="true">↗</span></a>
           </div>
         </article>
+        <article class="project-card">
+          <div class="project-top"><span data-i18n="rendeStatus">Live</span><span>03</span></div>
+          <div>
+            <p class="project-type" data-i18n="rendeType">Investment comparator</p>
+            <h3>Rende</h3>
+            <p data-i18n="rendeDescription">Compares fixed income net of tax under the Focus bulletin scenarios, with a portfolio view, monthly income goals and stocks with market data from brapi. Runs on Cloudflare Pages Functions with Workers KV.</p>
+            <ul aria-label="Technologies" data-i18n-aria-label="technologiesLabel"><li>React</li><li>TypeScript</li><li>Cloudflare Pages Functions</li><li>Workers KV</li></ul>
+          </div>
+          <div class="project-links" aria-label="Rende project links" data-i18n-aria-label="rendeLinksLabel">
+            <a href="https://rende.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span data-i18n="liveAppLink">Live app</span> <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/maxeinstein-dev/onde-investir" target="_blank" rel="noreferrer"><span data-i18n="githubRepoLink">GitHub repo</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
         <article class="project-card next-project">
-          <div class="project-top"><span data-i18n="cuponomiaStatus">Demo ready</span><span>02</span></div>
+          <div class="project-top"><span data-i18n="cuponomiaStatus">Demo ready</span><span>04</span></div>
           <div>
             <p class="project-type" data-i18n="cuponomiaType">Event-driven microservices</p>
             <h3>Cuponomia</h3>
-            <p data-i18n="cuponomiaDescription">A coupon platform split into management and checkout validation services, using Kafka events, independent databases, domain rules, and Swagger examples for hands-on review.</p>
+            <p data-i18n="cuponomiaDescription">A coupon platform split into management and checkout validation services, each with its own database, Kafka events keeping a local projection and coupon rules isolated from Spring and persistence. Swagger examples ready for hands-on review.</p>
             <ul aria-label="Technologies" data-i18n-aria-label="technologiesLabel"><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>PostgreSQL</li><li>Swagger</li></ul>
           </div>
           <div class="project-links" aria-label="Cuponomia links" data-i18n-aria-label="cuponomiaLinksLabel">
@@ -145,13 +171,26 @@
             <a href="https://github.com/maxeinstein-dev/Cuponomia/blob/master/docs/DEMO_GUIDE.md" target="_blank" rel="noreferrer"><span data-i18n="demoGuideLink">Demo guide</span> <span aria-hidden="true">↗</span></a>
           </div>
         </article>
+        <article class="project-card featured">
+          <div class="project-top"><span data-i18n="dockyardStatus">Release 1.1.1</span><span>05</span></div>
+          <div>
+            <p class="project-type" data-i18n="dockyardType">Desktop app</p>
+            <h3>Dockyard</h3>
+            <p data-i18n="dockyardDescription">A Windows desktop app that takes the place of the taskbar, with pinned apps, live previews, workspaces, widgets and a launcher. 12 ADRs, 34 specs, end-to-end tests and signed automatic updates.</p>
+            <ul aria-label="Technologies" data-i18n-aria-label="technologiesLabel"><li>Rust</li><li>Tauri 2</li><li>React</li><li>TypeScript</li><li>SQLite</li></ul>
+          </div>
+          <div class="project-links" aria-label="Dockyard project links" data-i18n-aria-label="dockyardLinksLabel">
+            <a href="https://dockyard.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span data-i18n="productPageLink">Product page</span> <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/maxeinstein-dev/Dockyard" target="_blank" rel="noreferrer"><span data-i18n="githubRepoLink">GitHub repo</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
       </div>
     </section>
 
     <section class="contact" aria-labelledby="contact-title">
       <p class="section-index" data-i18n="contactIndex">05 / CONTACT</p>
       <h2 id="contact-title" data-i18n="contactTitle">Shall we build something worth using?</h2>
-      <p data-i18n="contactText">I am open to conversations about Back-end Java, Front-end, software architecture, and new opportunities.</p>
+      <p data-i18n="contactText">I am open to conversations about software architecture, AI-driven development and new opportunities.</p>
       <div class="hero-actions contact-actions">
         <a class="button button-primary" href="mailto:maxsueleinstein.dev@gmail.com"><span data-i18n="emailButton">Send email</span> <span aria-hidden="true">↗</span></a>
         <a class="button button-ghost" href="https://linkedin.com/in/maxsuel-einstein" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>

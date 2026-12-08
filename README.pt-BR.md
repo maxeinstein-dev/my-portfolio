@@ -17,32 +17,40 @@ O conteúdo principal foi estruturado em inglês porque estou me preparando para
 
 ## Foco Profissional
 
-- Desenvolvimento Back-end com Java e Spring Boot.
-- Experiência Full Stack em sistemas web personalizados.
-- APIs REST, modelagem de domínio e arquitetura de software manutenível.
-- Desenvolvimento Front-end com JavaScript e adoção progressiva de TypeScript.
-- Qualidade de código, testes e manutenção de longo prazo.
+- Arquitetura de sistemas: camadas, contratos de API que evoluem sem quebrar cliente, isolamento de dados e SaaS multi-tenant.
+- Desenvolvimento com agentes de IA: especificação, plano, TDD, subagentes e revisão adversarial, com o contexto do projeto escrito para agentes.
+- Regras de arquitetura transformadas em testes, além de testes de contrato, CI/CD e análise estática.
+- A linguagem é ferramenta: projetos publicados em PHP, TypeScript, Java e Rust.
 
-## Projeto Em Destaque
+## Projetos
 
-**Stratega** é uma aplicação pessoal de planejamento financeiro criada para organizar carteiras, categorias e transações enquanto exploro modelagem de domínio e uma arquitetura preparada para evoluir.
+**Prumo** é um produto de finanças pessoais que nasceu do Stratega, do Rende e de um fork do Recta (open source) e virou projeto próprio, com novo nome: importação de extratos (OFX, CSV, XLSX), Open Finance via Pluggy, carteira de investimentos, app Android com atualização pelo ar e backup diário criptografado no GitHub Actions.
 
-Links:
+- Repositório Back-end: [github.com/maxeinstein-dev/prumo-backend](https://github.com/maxeinstein-dev/prumo-backend)
+- Repositório Front-end: [github.com/maxeinstein-dev/prumo-frontend](https://github.com/maxeinstein-dev/prumo-frontend)
+
+**Stratega** é uma API de planejamento financeiro em Java e Spring Boot com arquitetura hexagonal: carteiras multimoeda, dashboards, metas, despesas em grupo e lançamentos recorrentes.
 
 - Aplicação online: [stratega.maxsueleinstein.dev](https://stratega.maxsueleinstein.dev/)
 - Swagger do Back-end: [stratega-back.maxsueleinstein.dev](https://stratega-back.maxsueleinstein.dev/)
 - Repositório Back-end: [github.com/maxeinstein-dev/Stratega](https://github.com/maxeinstein-dev/Stratega)
 - Repositório Front-end: [github.com/maxeinstein-dev/Stratega-Front](https://github.com/maxeinstein-dev/Stratega-Front)
 
-## Projeto Adicional
+**Rende** é um comparador de investimentos: renda fixa líquida de imposto nos cenários do Boletim Focus, carteira, objetivos de renda mensal e renda variável com dados de mercado da brapi, no Cloudflare Pages Functions com Workers KV.
 
-**Cuponomia** é um projeto de microsserviços de cupons orientado a eventos, com serviços separados de gestão e validação de checkout, eventos Kafka, bancos independentes, exemplos no Swagger e um guia demo para avaliação técnica.
+- Aplicação online: [rende.maxsueleinstein.dev](https://rende.maxsueleinstein.dev/)
+- Repositório: [github.com/maxeinstein-dev/onde-investir](https://github.com/maxeinstein-dev/onde-investir)
 
-Links:
+**Cuponomia** é uma plataforma de cupons orientada a eventos, com serviços separados de gestão e validação de checkout, eventos Kafka, bancos independentes, exemplos no Swagger e um guia demo para avaliação técnica.
 
 - Swagger/API: [cuponomia.maxsueleinstein.dev](https://cuponomia.maxsueleinstein.dev/)
 - Repositório: [github.com/maxeinstein-dev/Cuponomia](https://github.com/maxeinstein-dev/Cuponomia)
 - Guia demo: [Cuponomia demo guide](https://github.com/maxeinstein-dev/Cuponomia/blob/master/docs/DEMO_GUIDE.md)
+
+**Dockyard** é um app desktop para Windows em Rust, Tauri 2 e React que ocupa o lugar da barra de tarefas, com decisões registradas em ADRs e instalador no GitHub Releases.
+
+- Página do produto: [dockyard.maxsueleinstein.dev](https://dockyard.maxsueleinstein.dev/)
+- Repositório: [github.com/maxeinstein-dev/Dockyard](https://github.com/maxeinstein-dev/Dockyard)
 
 ## Contato
 
