@@ -5,7 +5,7 @@ const translations = {
   en: {
     htmlLang: 'en',
     title: 'Maxsuel Einstein — Software Developer',
-    description: 'Portfolio of Maxsuel Einstein, a software developer focused on system architecture and AI-driven development, with Full Stack experience.',
+    description: 'Portfolio of Maxsuel Einstein, a software developer focused on system architecture and AI-driven development: multi-tenant SaaS, APIs, TDD and published projects in PHP, TypeScript, Java and Rust.',
     skipLink: 'Skip to content',
     brandLabel: 'Go to the beginning',
     navLabel: 'Primary navigation',
