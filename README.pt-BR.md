@@ -26,6 +26,8 @@ O conteúdo principal foi estruturado em inglês porque estou me preparando para
 
 **Prumo** é um produto de finanças pessoais que nasceu do Stratega, do Rende e de um fork do Recta (open source) e virou projeto próprio, com novo nome: importação de extratos (OFX, CSV, XLSX), Open Finance via Pluggy, carteira de investimentos, app Android com atualização pelo ar e backup diário criptografado no GitHub Actions.
 
+- Demonstração (dados fictícios): [prumo.maxsueleinstein.dev/demo](https://prumo.maxsueleinstein.dev/demo)
+- Página do produto: [prumo.maxsueleinstein.dev](https://prumo.maxsueleinstein.dev/)
 - Repositório Back-end: [github.com/maxeinstein-dev/prumo-backend](https://github.com/maxeinstein-dev/prumo-backend)
 - Repositório Front-end: [github.com/maxeinstein-dev/prumo-frontend](https://github.com/maxeinstein-dev/prumo-frontend)
 
