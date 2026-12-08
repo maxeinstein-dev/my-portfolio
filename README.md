@@ -31,8 +31,6 @@ The content is intentionally written in English first because I am preparing for
 
 **Stratega** is a financial planning API in Java and Spring Boot with hexagonal architecture: multi-currency wallets, dashboards, savings goals, group expenses and recurring entries.
 
-- Live app: [stratega.maxsueleinstein.dev](https://stratega.maxsueleinstein.dev/)
-- Back-end Swagger: [stratega-back.maxsueleinstein.dev](https://stratega-back.maxsueleinstein.dev/)
 - Back-end repository: [github.com/maxeinstein-dev/Stratega](https://github.com/maxeinstein-dev/Stratega)
 - Front-end repository: [github.com/maxeinstein-dev/Stratega-Front](https://github.com/maxeinstein-dev/Stratega-Front)
 
@@ -43,7 +41,6 @@ The content is intentionally written in English first because I am preparing for
 
 **Cuponomia** is an event-driven coupon platform with separate management and checkout validation services, Kafka events, independent databases, Swagger examples and a recruiter-facing demo guide.
 
-- Swagger/API: [cuponomia.maxsueleinstein.dev](https://cuponomia.maxsueleinstein.dev/)
 - Repository: [github.com/maxeinstein-dev/Cuponomia](https://github.com/maxeinstein-dev/Cuponomia)
 - Demo guide: [Cuponomia demo guide](https://github.com/maxeinstein-dev/Cuponomia/blob/master/docs/DEMO_GUIDE.md)
 
