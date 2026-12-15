@@ -126,3 +126,15 @@ test('the hero talks about the developer, not about one project (no SGW-only num
     for (const text of texts) assert.doesNotMatch(text, sgw);
   }
 });
+
+test('laptop card labels fit the 260 px card in both languages; the project name has its own slot', () => {
+  for (const key of ['deviceCardPrumo', 'deviceCardDockyard', 'deviceCardLanguages', 'deviceCardCuponomia']) {
+    for (const lang of ['en', 'pt-BR']) {
+      const label = translations[lang][key];
+      assert.ok(label.length <= 24, `${lang} ${key} "${label}" is ${label.length} chars (max 24 at 10 px mono)`);
+      assert.doesNotMatch(label, /·/, 'the project name is not glued to the label');
+    }
+  }
+  const cards = html.match(/<ul class="device-cards[\s\S]*?<\/ul>/)[0];
+  assert.equal((cards.match(/class="device-card-project"/g) || []).length, 4, 'every card has its project (or stack) line');
+});
