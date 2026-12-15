@@ -4,7 +4,7 @@
 export const BOOT_LINES = [
   '',
   'LOAD domain    // layered',
-  'LOAD tests     // 20,000+',
+  'LOAD tests     // 23,000+',
   'LOAD scope     // production',
   '',
   '>>> LOAD UI $SLOT_01',

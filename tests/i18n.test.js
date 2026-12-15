@@ -140,3 +140,16 @@ test('laptop card labels fit the 260 px card in both languages; the project name
   const cards = html.match(/<ul class="device-cards[\s\S]*?<\/ul>/)[0];
   assert.equal((cards.match(/class="device-card-project"/g) || []).length, 4, 'every card has its project (or stack) line');
 });
+
+test('the career test total is 23,000+ everywhere (Prumo 9,326 + SGW 13,771, both measured on 2026-12-15)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { BOOT_LINES } = await import('../js/boot.js');
+  const main = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+  const all = [html, JSON.stringify(translations), BOOT_LINES.join('\n'), main].join('\n');
+  assert.doesNotMatch(all, /20,000|20\.000|20000|20 mil/);
+  assert.equal(translations.en.tagTests, '23,000+ TESTS');
+  assert.equal(translations['pt-BR'].tagTests, '23.000+ TESTES');
+  assert.equal(translations['pt-BR'].factTestedText, 'Mais de 23 mil testes escritos');
+  assert.match(html, /data-value="23000"[^>]*>.*?<b class="metric-value">23,000\+<\/b>/);
+  assert.match(main, /Math\.round\(23000 \* e\)/);
+});
