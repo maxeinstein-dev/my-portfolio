@@ -267,7 +267,7 @@ function renderRun(state) {
       const p = Math.min(1, (now - t0) / TEST_RUN_TIMING.run);
       const e = 1 - (1 - p) ** 2.2;
       scannerBar.style.width = `${e * 100}%`;
-      scannerText.textContent = t(lang, 'testProgress', { n: formatMetric(Math.round(20000 * e), {}, lang) }); // career total, not one project
+      scannerText.textContent = t(lang, 'testProgress', { n: formatMetric(Math.round(23000 * e), {}, lang) }); // career total, not one project
       if (p < 1) tick = requestAnimationFrame(step);
     };
     tick = requestAnimationFrame(step);
