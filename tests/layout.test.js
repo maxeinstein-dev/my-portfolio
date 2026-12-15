@@ -64,21 +64,50 @@ test('the whole AlfamaWeb row opens the SGW case, not only the arrow', () => {
 test('on tablet and phone the hero grows with its content (the desktop max-height let the facts spill over the next section)', () => {
   const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   const tablet = css.slice(css.indexOf('@media (max-width: 1099px)'));
-  assert.match(tablet, /\.hero \{ height: auto; max-height: none; overflow: visible; border-bottom: 0; \}/);
-  assert.match(tablet, /\.facts \{ width: auto; margin: 24px 0 0; justify-self: stretch;/, 'recent Chrome applies justify-self: end outside grids and squeezed the facts to the right');
+  assert.match(tablet, /\.hero \{ display: flex; flex-direction: column; height: auto; min-height: calc\(100svh - var\(--nav-h\) - 1px\); max-height: none; overflow: visible; border-bottom: 0; \}/);
+  assert.match(tablet, /\.facts \{ width: auto; margin: auto 0 0; justify-self: stretch;/, 'facts at the foot of the hero; recent Chrome applies justify-self: end outside grids and squeezed them to the right');
 });
 
-test('on phones the hero is exactly the visible screen: city behind the text, no floating tags, no TEST button (the effect needs a mouse)', () => {
+test('on tablets and phones the hero is exactly the visible screen: city behind the text, no floating tags, no TEST button (the effect needs a mouse)', () => {
   const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const main = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
-  const phone = css.slice(css.indexOf('@media (max-width: 639px)'));
-  assert.match(phone, /\.hero \{ display: flex; flex-direction: column; min-height: calc\(100svh - var\(--nav-h\) - 1px\); \}/, 'the nav has a 1px border');
-  assert.match(css, /@media \(max-width: 639px\) and \(max-height: 760px\) \{[^}]*\.hero-intro \{ font-size: 14px; line-height: 21px; \}/, 'short phones (SE) still fit');
-  assert.match(phone, /\.hero-stage \{ position: absolute; inset: 0; height: auto; \}/);
-  assert.match(phone, /\.hero-field \{ display: none; \}/);
-  assert.match(phone, /\.hero-content \{ position: relative; flex: 1; display: flex; flex-direction: column;/);
-  assert.match(phone, /\.facts \{ margin-top: auto; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/, 'facts in one compact row at the bottom');
+  const tabletStart = css.indexOf('.hero { display: flex; flex-direction: column; height: auto;');
+  const tablet = css.slice(css.lastIndexOf('@media (max-width: 1099px)', tabletStart));
+  assert.ok(tabletStart > 0 && tablet.startsWith('@media (max-width: 1099px)'), 'the fullscreen hero lives in the tablet block');
+  assert.match(tablet, /\.hero-stage \{ position: absolute; inset: 0; height: auto; \}/);
+  assert.match(tablet, /\.hero-field \{ display: none; \}/);
+  assert.match(tablet, /\.hero-content \{ position: relative; flex: 1; display: flex; flex-direction: column;/);
+  assert.match(tablet, /\.hero-content > \.eyebrow \{ margin-top: auto; \}/, 'tablets: the text block is centred, no empty half screen');
+  assert.match(tablet, /\.hero-side \{ max-width: 640px; margin-top: 24px; margin-bottom: 32px; \}/, 'readable line length');
+  const phone = css.slice(css.indexOf('@media (max-width: 639px)', tabletStart));
+  assert.match(phone, /\.facts \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/, 'phones: facts in one compact row');
   assert.match(phone, /\.facts span \{ display: none; \}/);
-  assert.doesNotMatch(html + css + main, /btn-test|miniTest/, 'no TEST button on phones');
+  assert.match(phone, /\.hero-content > \.eyebrow \{ margin-top: 0; \}/, 'phones keep the text at the top');
+  assert.match(css, /@media \(max-width: 639px\) and \(max-height: 760px\) \{[^}]*\.hero-intro \{ font-size: 14px; line-height: 21px; \}/, 'short phones (SE) still fit');
+  assert.doesNotMatch(css, /^  \.(tag|scanner)[^{]*\{ [^}]*var\(--c[xy]\)/m, 'no compact positions left for tags that are hidden');
+  assert.doesNotMatch(html + css + main, /btn-test|miniTest/, 'no TEST button on touch layouts');
+});
+
+test('on tablets and phones the hero facts span the full width (the desktop align-self: end squeezed them right inside the flex column)', () => {
+  const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const tablet = css.slice(css.indexOf('.hero { display: flex; flex-direction: column; height: auto;'));
+  assert.match(tablet, /\.facts \{ width: auto; margin: auto 0 0; justify-self: stretch; align-self: stretch;/);
+});
+
+test('on phones the developer.ts window fits the screen: no sideways scroll, no swipe hint', () => {
+  const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const phone = css.slice(css.indexOf('@media (max-width: 639px)', css.indexOf('.hero { display: flex; flex-direction: column; height: auto;')));
+  assert.doesNotMatch(css, /\.code-scroll \{[^}]*overflow-x: auto/);
+  assert.doesNotMatch(css, /zoom: \.8/);
+  assert.match(phone, /\.code-window \{ width: 100%; min-height: 0; \}/);
+  assert.match(phone, /\.code-body \{[^}]*font-size: clamp\(11px, 3\.3vw, 14px\);/);
+  assert.doesNotMatch(html + css, /code-swipe|codeSwipe/);
+});
+
+test('on phones the About technologies wrap and are all visible; only the number cards are a carousel', () => {
+  const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(css, /\.about-copy \.chips \{[^}]*(nowrap|overflow-x)/);
+  assert.match(css, /\.metrics \{ display: flex; gap: 12px; overflow-x: auto;/, 'the number cards stay a carousel');
 });
