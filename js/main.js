@@ -1,4 +1,5 @@
 import { applyLanguage, resolveLanguage, t, STORAGE_KEY, DEFAULT_LANGUAGE } from './i18n.js';
+import { separateTags } from './tag-layout.js';
 import { buildBootTimeline, BOOT_LINES } from './boot.js';
 import { createTestRun, TEST_RUN_TIMING } from './test-run.js';
 import { formatMetric, counterFrames } from './metrics.js';
@@ -207,10 +208,31 @@ const compact = () => matchMedia('(max-width: 1099px)').matches;
 // The tag field starts below the headline, however many lines it wraps to (longer in Portuguese).
 const field = hero.querySelector('.hero-field');
 const headline = hero.querySelector('h1');
+const fieldTags = [...hero.querySelectorAll('.hero-tags .tag')];
 function placeField() {
+  fieldTags.forEach((tag) => { tag.style.margin = ''; });
   if (compact()) { field.style.top = ''; return; }
   const top = headline.getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 56; // room for the scanner's tag
   field.style.top = `${Math.max(top, hero.clientHeight * 0.44)}px`;
+  arrangeTags();
+}
+// The scanner card has a fixed size, the tags sit in % of the field: on short screens they met.
+function arrangeTags() {
+  const origin = field.getBoundingClientRect();
+  const rel = (r) => ({ left: r.left - origin.left, top: r.top - origin.top, width: r.width, height: r.height });
+  const card = rel(hero.querySelector('.scanner').getBoundingClientRect());
+  const cardTag = rel(hero.querySelector('.scanner-tag').getBoundingClientRect());
+  const scanner = {
+    left: Math.min(card.left, cardTag.left), top: Math.min(card.top, cardTag.top),
+    width: Math.max(card.left + card.width, cardTag.left + cardTag.width) - Math.min(card.left, cardTag.left),
+    height: Math.max(card.top + card.height, cardTag.top + cardTag.height) - Math.min(card.top, cardTag.top),
+  };
+  const shown = fieldTags.filter((tag) => tag.offsetWidth);
+  const boxes = shown.map((tag) => ({ left: tag.offsetLeft, top: tag.offsetTop, width: tag.offsetWidth, height: tag.offsetHeight }));
+  separateTags(boxes, scanner, { width: field.clientWidth, height: field.clientHeight }).forEach(({ dx, dy }, i) => {
+    // margin, not translate: the drift animation owns the translate property
+    shown[i].style.margin = dx || dy ? `${dy}px 0 0 ${dx}px` : '';
+  });
 }
 new ResizeObserver(placeField).observe(hero);
 langListeners.push(() => requestAnimationFrame(placeField));
