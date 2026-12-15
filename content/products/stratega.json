@@ -1,0 +1,49 @@
+{
+  "slug": "stratega",
+  "name": "Stratega",
+  "num": "P/02",
+  "live": false,
+  "seo": {
+    "title": { "en": "Stratega — a personal finance API with hexagonal architecture · Maxsuel Einstein", "pt": "Stratega — API de finanças pessoais com arquitetura hexagonal · Maxsuel Einstein" },
+    "description": { "en": "Stratega is a personal finance planning API in Java 25 and Spring Boot 4 with hexagonal architecture: multi-currency wallets, dashboards, savings goals, group expenses and recurring entries.", "pt": "O Stratega é uma API de planejamento financeiro em Java 25 e Spring Boot 4 com arquitetura hexagonal: carteiras multimoeda, dashboards, metas, despesas em grupo e lançamentos recorrentes." }
+  },
+  "status": { "en": "HEXAGONAL ARCHITECTURE", "pt": "ARQUITETURA HEXAGONAL" },
+  "eyebrow": { "en": "BACK-END · JAVA 25 · SPRING BOOT 4 · HEXAGONAL ARCHITECTURE", "pt": "BACK-END · JAVA 25 · SPRING BOOT 4 · ARQUITETURA HEXAGONAL" },
+  "title": { "en": "A personal finance API where the domain protects its own rules.", "pt": "Uma API de finanças pessoais em que o domínio protege as próprias regras." },
+  "lead": { "en": "Wallets in several currencies, dashboards, savings goals, expenses split between friends and recurring entries, built with ports and adapters so the business rules never depend on the framework or the database.", "pt": "Carteiras em várias moedas, dashboards, metas, despesas divididas entre amigos e lançamentos recorrentes, com portas e adaptadores para que as regras de negócio nunca dependam do framework nem do banco." },
+  "actions": [
+    { "label": { "en": "BACK-END CODE", "pt": "CÓDIGO DO BACK-END" }, "href": "https://github.com/maxeinstein-dev/Stratega", "primary": true },
+    { "label": { "en": "FRONT-END CODE", "pt": "CÓDIGO DO FRONT-END" }, "href": "https://github.com/maxeinstein-dev/Stratega-Front" }
+  ],
+  "note": { "en": "Personal project · the hosted demo is offline, the code runs locally in minutes.", "pt": "Projeto pessoal · a demo hospedada está fora do ar, o código roda localmente em minutos." },
+  "chips": ["JAVA 25", "SPRING BOOT 4", "JWT", "POSTGRESQL", "JUNIT 5"],
+  "features": {
+    "index": { "en": "/ 01 — WHAT IT DOES", "pt": "/ 01 — O QUE ELE FAZ" },
+    "title": { "en": "Money rules a bank would recognise, in a small API.", "pt": "Regras de dinheiro que um banco reconheceria, numa API pequena." },
+    "style": "cards",
+    "items": [
+      { "title": { "en": "Flexible wallets", "pt": "Carteiras flexíveis" }, "text": { "en": "Several wallets at once, in currencies like BRL, USD, EUR and BTC, with negative balances allowed so credit cards fit the same model.", "pt": "Várias carteiras ao mesmo tempo, em moedas como BRL, USD, EUR e BTC, com saldo negativo permitido para que o cartão de crédito caiba no mesmo modelo." } },
+      { "title": { "en": "Analytical dashboards", "pt": "Dashboards analíticos" }, "text": { "en": "Income, expenses by category and history over 30 to 365 days, shaped by the API for charts to render directly.", "pt": "Receitas, despesas por categoria e histórico de 30 a 365 dias, já no formato que os gráficos desenham." } },
+      { "title": { "en": "Savings goals", "pt": "Metas de economia" }, "text": { "en": "Goals such as a trip or a car receive deposits and report their progress, and the domain refuses invalid moves like negative deposits.", "pt": "Metas como uma viagem ou um carro recebem aportes e mostram o progresso, e o domínio recusa movimentos inválidos como aporte negativo." } },
+      { "title": { "en": "Group expenses", "pt": "Despesas em grupo" }, "text": { "en": "Split a bill exactly, evenly, by percentage or by shares, and get the suggested transfers that settle everyone's debts.", "pt": "Divida uma conta por valor exato, em partes iguais, por porcentagem ou por cotas, e receba as transferências sugeridas que quitam as dívidas de todos." } },
+      { "title": { "en": "Recurring entries", "pt": "Lançamentos recorrentes" }, "text": { "en": "Instalment purchases and fixed monthly expenses are created automatically, with their impact projected on the future months.", "pt": "Compras parceladas e despesas fixas são criadas sozinhas, com o impacto projetado nos meses seguintes." } }
+    ]
+  },
+  "built": {
+    "index": { "en": "/ 02 — HOW IT IS BUILT", "pt": "/ 02 — COMO É CONSTRUÍDO" },
+    "title": { "en": "Ports and adapters, so the rules never depend on Spring.", "pt": "Portas e adaptadores, para as regras nunca dependerem do Spring." },
+    "items": [
+      { "title": { "en": "Hexagonal architecture", "pt": "Arquitetura hexagonal" }, "text": { "en": "Domain, application, infrastructure and presentation in separate layers: rich entities and repository ports in the core, JPA, JWT and REST controllers as adapters around it.", "pt": "Domain, application, infrastructure e presentation em camadas separadas: entidades ricas e portas de repositório no núcleo, JPA, JWT e controllers REST como adaptadores em volta." } },
+      { "title": { "en": "Hand-written mappers", "pt": "Mappers escritos à mão" }, "text": { "en": "Conversion between JPA entities and domain objects is explicit code, without a mapping library, so every field that crosses the boundary is visible in review.", "pt": "A conversão entre entidades JPA e objetos de domínio é código explícito, sem biblioteca de mapeamento, então todo campo que atravessa a fronteira aparece na revisão." } },
+      { "title": { "en": "Security per user", "pt": "Segurança por usuário" }, "text": { "en": "Spring Security with stateless JWT puts the validated identity in the request context, so a user can never act on another user's records.", "pt": "Spring Security com JWT sem estado coloca a identidade validada no contexto da requisição, e um usuário nunca age sobre os registros de outro." } },
+      { "title": { "en": "Tested financial math", "pt": "Cálculo financeiro testado" }, "text": { "en": "67 test cases with JUnit 5 and Mockito cover the calculations and the dashboard reports, with H2 for tests and PostgreSQL in production.", "pt": "67 casos de teste com JUnit 5 e Mockito cobrem os cálculos e os relatórios do dashboard, com H2 nos testes e PostgreSQL em produção." } }
+    ]
+  },
+  "run": {
+    "index": { "en": "/ 03 — RUN IT LOCALLY", "pt": "/ 03 — RODE LOCALMENTE" },
+    "title": { "en": "Three commands, with Java 25 installed.", "pt": "Três comandos, com o Java 25 instalado." },
+    "text": { "en": "Clone the back-end and start it with Maven:", "pt": "Clone o back-end e suba com o Maven:" },
+    "code": "git clone https://github.com/maxeinstein-dev/Stratega.git\ncd Stratega\n./mvnw spring-boot:run",
+    "after": { "en": "Swagger opens at http://localhost:8081/swagger-ui/index.html", "pt": "O Swagger abre em http://localhost:8081/swagger-ui/index.html" }
+  }
+}

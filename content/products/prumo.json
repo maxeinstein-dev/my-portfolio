@@ -1,0 +1,46 @@
+{
+  "slug": "prumo",
+  "name": "Prumo",
+  "num": "P/01",
+  "live": true,
+  "seo": {
+    "title": { "en": "Prumo — household finances with the month forecast · Maxsuel Einstein", "pt": "Prumo — finanças da casa com o mês previsto · Maxsuel Einstein" },
+    "description": { "en": "Prumo brings a household's accounts, cards and investments together, forecasts the balance of every day and reads the purchases the banks notify on the phone. Public demo with fictitious data.", "pt": "O Prumo junta contas, cartões e investimentos de uma casa, prevê o saldo de cada dia e lê as compras que os bancos avisam no celular. Demonstração pública com dados fictícios." }
+  },
+  "status": { "en": "IN DAILY USE", "pt": "EM USO DIÁRIO" },
+  "eyebrow": { "en": "PERSONAL FINANCE · TYPESCRIPT · FASTIFY · REACT · ANDROID", "pt": "FINANÇAS PESSOAIS · TYPESCRIPT · FASTIFY · REACT · ANDROID" },
+  "title": { "en": "Household finances, with the month forecast before it happens.", "pt": "Finanças da casa, com o mês previsto antes de acontecer." },
+  "lead": { "en": "Prumo brings a household's accounts, cards and investments together, forecasts the balance of every day and reads by itself the purchases the banks notify on the phone. A personal project, in daily use on the web and on Android.", "pt": "O Prumo junta contas, cartões e investimentos de uma casa, prevê o saldo de cada dia e lê sozinho as compras que os bancos avisam no celular. Um projeto pessoal, em uso diário no site e no app Android." },
+  "actions": [
+    { "label": { "en": "SEE THE DEMO", "pt": "VER A DEMONSTRAÇÃO" }, "href": "https://prumo.maxsueleinstein.dev/demo", "primary": true },
+    { "label": { "en": "BACK-END CODE", "pt": "CÓDIGO DO BACK-END" }, "href": "https://github.com/maxeinstein-dev/prumo-backend" },
+    { "label": { "en": "FRONT-END CODE", "pt": "CÓDIGO DO FRONT-END" }, "href": "https://github.com/maxeinstein-dev/prumo-frontend" }
+  ],
+  "note": { "en": "The demo opens the real app with fictitious data, no sign-up. Nothing is saved.", "pt": "A demonstração abre o app de verdade com dados fictícios, sem cadastro. Nada é salvo." },
+  "chips": ["TYPESCRIPT", "FASTIFY", "PRISMA", "POSTGRESQL", "REACT", "CAPACITOR", "KOTLIN"],
+  "features": {
+    "index": { "en": "/ 01 — WHAT PRUMO DOES", "pt": "/ 01 — O QUE O PRUMO FAZ" },
+    "title": { "en": "Four screens of the real app, with fictitious data.", "pt": "Quatro telas do app de verdade, com dados fictícios." },
+    "style": "shots",
+    "items": [
+      { "title": { "en": "The whole month at a glance", "pt": "O mês de uma vez" }, "text": { "en": "The month leftover, bills still due and what stays at the end of the month, with what was paid and what is coming.", "pt": "A sobra do mês, as contas que ainda vencem e o que fica no fim do mês, com o que já foi pago e o que está por vir." }, "shot": "inicio", "alt": { "en": "Home screen with the month leftover, accounts and the month's bills, with fictitious data", "pt": "Tela Início com a sobra do mês, contas e contas a pagar do mês, em dados fictícios" }, "link": "https://prumo.maxsueleinstein.dev/demo" },
+      { "title": { "en": "A statement you can read", "pt": "Extrato que se lê" }, "text": { "en": "Transactions grouped by day, with expense, income and card filters. On Android, purchases arrive by themselves from the bank notifications.", "pt": "Transações agrupadas por dia, com filtros de despesa, receita e cartão. No app Android, as compras chegam sozinhas pelas notificações do banco." }, "shot": "extrato", "alt": { "en": "Statement screen with transactions grouped by day, with fictitious data", "pt": "Tela Extrato com transações agrupadas por dia, em dados fictícios" }, "link": "https://prumo.maxsueleinstein.dev/demo?tela=/app/transactions" },
+      { "title": { "en": "No surprises on the card", "pt": "Cartão sem surpresa" }, "text": { "en": "The open bill with closing and due dates, the available limit and what is already expected for the next months.", "pt": "Fatura aberta com fechamento e vencimento, limite livre e o que já está previsto para os próximos meses." }, "shot": "cartoes", "alt": { "en": "Cards screen with the open bill and the available limit, with fictitious data", "pt": "Tela Cartões com a fatura aberta e o limite livre, em dados fictícios" }, "link": "https://prumo.maxsueleinstein.dev/demo?tela=/app/credit-cards" },
+      { "title": { "en": "Cash flow day by day", "pt": "Fluxo dia a dia" }, "text": { "en": "How much the accounts should hold on each of the next 30, 60 or 90 days, and how much can be spent until the next income.", "pt": "Quanto as contas devem ter em cada dia dos próximos 30, 60 ou 90 dias, e quanto dá para gastar até a próxima entrada." }, "shot": "fluxo", "alt": { "en": "Cash flow screen with the forecast balance day by day, with fictitious data", "pt": "Tela Fluxo com o saldo previsto dia a dia, em dados fictícios" }, "link": "https://prumo.maxsueleinstein.dev/demo?tela=/app/cash-flow" }
+    ],
+    "linkLabel": { "en": "OPEN IN THE DEMO", "pt": "ABRIR NA DEMONSTRAÇÃO" }
+  },
+  "built": {
+    "index": { "en": "/ 02 — HOW IT IS BUILT", "pt": "/ 02 — COMO É FEITO" },
+    "title": { "en": "A product of its own, grown out of three experiments.", "pt": "Um produto próprio, nascido de três experimentos." },
+    "text": { "en": "Prumo grew out of Stratega, Rende and a fork of the open source Recta into a project of its own, with a new name.", "pt": "O Prumo nasceu do Stratega, do Rende e de um fork do Recta (open source) e virou um projeto próprio, com novo nome." },
+    "items": [
+      { "title": { "en": "Web app", "pt": "App web" }, "text": { "en": "React, TypeScript and Vite, with React Query.", "pt": "React, TypeScript e Vite, com React Query." } },
+      { "title": { "en": "Android app", "pt": "App Android" }, "text": { "en": "Capacitor, with screen updates delivered over the air, without a new install.", "pt": "Capacitor, com as telas atualizadas pelo ar, sem instalar de novo." } },
+      { "title": { "en": "Bank notifications", "pt": "Notificações dos bancos" }, "text": { "en": "A reader written in Kotlin turns the purchases the banks notify on the phone into transactions.", "pt": "Um leitor em Kotlin transforma as compras que os bancos avisam no celular em lançamentos." } },
+      { "title": { "en": "API", "pt": "API" }, "text": { "en": "Fastify with Prisma and PostgreSQL, deployed as its own service.", "pt": "Fastify com Prisma e PostgreSQL, publicada como serviço próprio." } },
+      { "title": { "en": "Bank data", "pt": "Dados dos bancos" }, "text": { "en": "Open Finance through Pluggy, plus OFX, CSV and XLSX statement import with deduplication.", "pt": "Open Finance pelo Pluggy, mais importação de extratos OFX, CSV e XLSX com deduplicação." } },
+      { "title": { "en": "Tests", "pt": "Testes" }, "text": { "en": "9,300+ automated tests across the API, web app, Android app and ops scripts, with CI on GitHub Actions.", "pt": "Mais de 9.300 testes automatizados entre API, app web, app Android e scripts de operação, com CI no GitHub Actions." } }
+    ]
+  }
+}

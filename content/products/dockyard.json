@@ -1,0 +1,51 @@
+{
+  "slug": "dockyard",
+  "name": "Dockyard",
+  "num": "P/05",
+  "live": false,
+  "seo": {
+    "title": { "en": "Dockyard — a dock that replaces the Windows taskbar · Maxsuel Einstein", "pt": "Dockyard — um dock que substitui a barra de tarefas do Windows · Maxsuel Einstein" },
+    "description": { "en": "Dockyard is a Windows desktop app that takes the place of the taskbar, with pinned and open apps, live previews, workspaces, widgets, a launcher and themes. Built with Tauri 2, Rust and React.", "pt": "O Dockyard é um app desktop para Windows que ocupa o lugar da barra de tarefas, com apps fixados e abertos, prévias ao vivo, espaços de trabalho, widgets, lançador e temas. Feito com Tauri 2, Rust e React." }
+  },
+  "status": { "en": "RELEASE 1.1.1", "pt": "VERSÃO 1.1.1" },
+  "eyebrow": { "en": "WINDOWS DESKTOP APP · TAURI 2 · RUST · REACT", "pt": "APP DESKTOP PARA WINDOWS · TAURI 2 · RUST · REACT" },
+  "title": { "en": "A dock that takes the place of the Windows taskbar.", "pt": "Um dock que ocupa o lugar da barra de tarefas do Windows." },
+  "lead": { "en": "Pinned and open apps with live previews, workspaces per monitor, widgets, a launcher and themes, in one dock that gives the native taskbar back exactly as it was when it closes.", "pt": "Apps fixados e abertos com prévias ao vivo, espaços de trabalho por monitor, widgets, um lançador e temas, num dock que devolve a barra nativa exatamente como estava quando fecha." },
+  "actions": [
+    { "label": { "en": "DOWNLOAD FOR WINDOWS", "pt": "BAIXAR PARA WINDOWS" }, "href": "https://github.com/maxeinstein-dev/Dockyard/releases/latest", "primary": true },
+    { "label": { "en": "SOURCE CODE", "pt": "CÓDIGO-FONTE" }, "href": "https://github.com/maxeinstein-dev/Dockyard" }
+  ],
+  "note": { "en": "Version 1.1.1 · free for personal use · Windows 11", "pt": "Versão 1.1.1 · gratuito para uso pessoal · Windows 11" },
+  "chips": ["RUST", "TAURI 2", "REACT", "TYPESCRIPT", "SQLITE"],
+  "showcase": {
+    "image": "dockyard-settings",
+    "width": 882,
+    "height": 672,
+    "alt": { "en": "Dockyard settings window showing the dock themes and bar styles", "pt": "Janela de Configurações do Dockyard com os temas do dock e os estilos da barra" }
+  },
+  "features": {
+    "index": { "en": "/ 01 — WHAT IT DOES", "pt": "/ 01 — O QUE ELE FAZ" },
+    "title": { "en": "Everything the taskbar does, and what it never did.", "pt": "Tudo o que a barra de tarefas faz, e o que ela nunca fez." },
+    "style": "cards",
+    "items": [
+      { "title": { "en": "Replaces the taskbar", "pt": "Substitui a barra de tarefas" }, "text": { "en": "Reserves the screen edge, hides the native bar and restores it exactly as it was however the program ends.", "pt": "Reserva a borda da tela, esconde a barra nativa e a devolve exatamente como estava, de qualquer jeito que o programa termine." } },
+      { "title": { "en": "Apps and windows", "pt": "Apps e janelas" }, "text": { "en": "Pinned and open apps, live window previews, the same right-click menu as the Windows bar and drag and drop between the dock and folders.", "pt": "Apps fixados e abertos, prévias ao vivo das janelas, o mesmo menu de botão direito da barra do Windows e arrastar entre o dock e as pastas." } },
+      { "title": { "en": "Workspaces", "pt": "Espaços de trabalho" }, "text": { "en": "Each workspace keeps its own items and windows per monitor, switched by the dots, the mouse wheel or Ctrl+Alt+1…9.", "pt": "Cada espaço guarda os seus itens e as suas janelas por monitor, com troca pelas bolinhas, pela roda do mouse ou por Ctrl+Alt+1…9." } },
+      { "title": { "en": "Widgets", "pt": "Widgets" }, "text": { "en": "Clock, notes, CPU and memory, network activity, calendar, countdown, Pomodoro, task list and more, each one opening its own panel.", "pt": "Relógio, nota, CPU e memória, atividade de rede, calendário, contagem regressiva, Pomodoro, lista de tarefas e outros, cada um com o seu painel." } },
+      { "title": { "en": "Launcher", "pt": "Lançador" }, "text": { "en": "Alt+Space opens apps, calculations, unit and currency conversion, web search by keyword, files, open windows and clipboard history.", "pt": "Alt+Espaço abre apps, contas, conversão de unidades e moedas, busca na web por palavra-chave, arquivos, janelas abertas e o histórico da área de transferência." } },
+      { "title": { "en": "Your look", "pt": "Do seu jeito" }, "text": { "en": "17 bar styles, themes, 18 built-in icon packs plus your own, Portuguese and English, and automatic updates.", "pt": "17 estilos de barra, temas, 18 pacotes de ícones embutidos e os seus próprios, português e inglês, e atualização automática." } }
+    ]
+  },
+  "built": {
+    "index": { "en": "/ 02 — HOW IT IS BUILT", "pt": "/ 02 — COMO É CONSTRUÍDO" },
+    "title": { "en": "Decided on paper, tested on every push, signed on release.", "pt": "Decidido no papel, testado a cada push, assinado na publicação." },
+    "items": [
+      { "title": { "en": "Two layers with a clear boundary", "pt": "Duas camadas com fronteira clara" }, "text": { "en": "The interface is React and TypeScript; everything that talks to Windows lives in Rust behind Tauri 2 commands with minimum permissions. A widget that fails never takes the app down.", "pt": "A interface é React e TypeScript; tudo o que fala com o Windows fica em Rust, atrás de comandos do Tauri 2 com permissões mínimas. Um widget que falha nunca derruba o app." } },
+      { "title": { "en": "Decisions written down", "pt": "Decisões escritas" }, "text": { "en": "12 architecture decision records and 34 specs, one per phase, say what was decided and why before the code is written.", "pt": "12 registros de decisão de arquitetura e 34 specs, uma por fase, dizem o que foi decidido e por quê antes do código." } },
+      { "title": { "en": "Tested on every push", "pt": "Testado a cada push" }, "text": { "en": "Vitest and Testing Library on the front end, cargo test and clippy on Rust, and end-to-end tests with WebdriverIO in an isolated build that never touches your data.", "pt": "Vitest e Testing Library no frontend, cargo test e clippy no Rust, e testes de ponta a ponta com WebdriverIO num build isolado que nunca toca nos seus dados." } },
+      { "title": { "en": "Local data, signed updates", "pt": "Dados locais, atualização assinada" }, "text": { "en": "Settings and widgets are kept in SQLite on your machine. Releases come out from a tag, and every update package is signed and checked by the app before it installs.", "pt": "Configurações e widgets ficam em SQLite no seu computador. As versões saem de uma tag, e cada pacote de atualização é assinado e conferido pelo app antes de instalar." } }
+    ]
+  },
+  "footnote": { "en": "An independent project. PrimoDock was the inspiration for building my own dock and solving my own day-to-day problems.", "pt": "Um projeto independente. O PrimoDock serviu de inspiração para eu criar o meu próprio dock e resolver os problemas do meu dia a dia." },
+  "privacy": { "href": "/dockmax/privacidade/", "label": { "en": "PRIVACY POLICY", "pt": "POLÍTICA DE PRIVACIDADE" } }
+}

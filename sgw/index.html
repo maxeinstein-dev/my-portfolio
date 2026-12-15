@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How I lead SGW at AlfamaWeb: a multi-tenant headless CMS that powers five websites, with a database per client, an API that only grows and a development process with AI agents.">
+  <meta name="theme-color" content="#070b13">
+  <title>SGW — a multi-tenant CMS case · Maxsuel Einstein</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJ4RWJPXRF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PJ4RWJPXRF');
+  </script>
+  <script>
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "yi5ooglyj9");
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Doto:wght@900&family=Geist:wght@400;500&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3f0e8'/%3E%3Ctext x='8' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%23070b13'%3Eme%3C/text%3E%3Crect x='54' y='54' width='10' height='10' fill='%234272f5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/page.js"></script>
+  <link rel="canonical" href="https://maxsueleinstein.dev/sgw/" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Maxsuel Einstein" />
+  <meta property="og:url" content="https://maxsueleinstein.dev/sgw/" />
+  <meta property="og:title" content="SGW — one CMS, five websites and a contract that never breaks" />
+  <meta property="og:description" content="Case study: a multi-tenant headless CMS with a database per client, an API that only grows, 133 architecture guards and a development process with AI agents." />
+  <meta property="og:image" content="https://maxsueleinstein.dev/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body data-page="sgw" id="top">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M4.67 4.67h6.66v6.66M4.67 11.33l6.66-6.66" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M22 17.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/></g></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></g></symbol>
+    <symbol id="i-github" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M12.5 18.33V15a3.9 3.9 0 0 0-.83-2.92c2.5 0 5-1.66 5-4.58a4.5 4.5 0 0 0-.84-2.92 4.4 4.4 0 0 0 0-2.91s-.83 0-2.5 1.25a10.8 10.8 0 0 0-6.66 0C5 1.67 4.17 1.67 4.17 1.67a4.4 4.4 0 0 0 0 2.91 4.5 4.5 0 0 0-.84 2.92c0 2.92 2.5 4.58 5 4.58a3.9 3.9 0 0 0-.83 2.92v3.33"/><path d="M7.5 15c-3.76 1.67-4.17-1.67-5.83-1.67"/></g></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M13.33 6.67a5 5 0 0 1 5 5v5.83H15v-5.83a1.67 1.67 0 0 0-3.33 0v5.83H8.33v-5.83a5 5 0 0 1 5-5zM1.67 7.5H5v10H1.67z"/><circle cx="3.33" cy="3.33" r="1.67"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><rect x="1.67" y="3.33" width="16.67" height="13.33" rx="1.67"/><path d="M18.33 5.83l-7.47 4.75a1.6 1.6 0 0 1-1.72 0L1.67 5.83"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#content" data-i18n="skipLink">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="/" aria-label="Maxsuel Einstein, back to the top" data-i18n-aria-label="brandLabel">
+        <span class="logo-mark" aria-hidden="true">me<sup>2</sup><i></i></span>
+        <span class="logo-text"><strong>Maxsuel Einstein</strong><small data-i18n="brandRole">SOFTWARE ENGINEER · ARACAJU</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation" data-i18n-aria-label="navLabel">
+        <a class="nav-link" href="/#about"><i aria-hidden="true"></i><span data-i18n="navAbout">ABOUT</span></a>
+        <a class="nav-link" href="/#experience"><i aria-hidden="true"></i><span data-i18n="navExperience">EXPERIENCE</span></a>
+        <a class="nav-link" href="/#projects"><i aria-hidden="true"></i><span data-i18n="navProjects">PROJECTS</span></a>
+        <a class="nav-link" href="/#open-source"><i aria-hidden="true"></i><span data-i18n="navOpenSource">OPEN SOURCE</span></a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang" role="group" aria-label="Language selector" data-i18n-aria-label="languageSelector">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="pt-BR" aria-pressed="false">PT</button>
+        </div>
+        <a class="btn btn-primary nav-cta" href="/#contact"><span data-i18n="navContact">CONTACT</span><svg><use href="#i-arrow"/></svg></a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-i18n-aria-label="menuOpen">
+          <svg class="menu-icon-open"><use href="#i-menu"/></svg><svg class="menu-icon-close"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <nav class="menu-links" aria-label="Primary navigation" data-i18n-aria-label="navLabel">
+        <a href="/#about"><small>01</small><span data-i18n="menuAbout">About</span><svg><use href="#i-arrow"/></svg></a>
+        <a href="/#experience"><small>02</small><span data-i18n="menuExperience">Experience</span><svg><use href="#i-arrow"/></svg></a>
+        <a href="/#projects"><small>03</small><span data-i18n="menuProjects">Projects</span><svg><use href="#i-arrow"/></svg></a>
+        <a href="/#open-source"><small>04</small><span data-i18n="menuOpenSource">Open source</span><svg><use href="#i-arrow"/></svg></a>
+        <a href="/#contact"><small>05</small><span data-i18n="menuContact">Contact</span><svg><use href="#i-arrow"/></svg></a>
+      </nav>
+      <div class="menu-footer">
+        <div class="lang" role="group" aria-label="Language selector" data-i18n-aria-label="languageSelector">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="pt-BR" aria-pressed="false">PT</button>
+        </div>
+        <a class="btn btn-primary" href="/#contact"><span data-i18n="navContact">CONTACT</span><svg><use href="#i-arrow"/></svg></a>
+        <div class="socials">
+          <a class="icon-btn" href="https://github.com/maxeinstein-dev" target="_blank" rel="noreferrer" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+          <a class="icon-btn" href="https://linkedin.com/in/maxsuel-einstein" target="_blank" rel="noreferrer" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+          <a class="icon-btn" href="mailto:maxsueleinstein.dev@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="container">
+        <a class="text-link case-back reveal" href="/#experience"><span data-i18n="backHome">← BACK TO PORTFOLIO</span></a>
+        <p class="eyebrow reveal"><i aria-hidden="true"></i><span data-i18n="sgwEyebrow">CASE · SGW · ALFAMAWEB</span></p>
+        <h1 id="case-title" class="case-title reveal"><span data-i18n="sgwHeadBefore">One CMS,</span> <em data-i18n="sgwHeadEm">five</em> <span data-i18n="sgwHeadAfter">websites and a contract that never breaks.</span></h1>
+        <div class="case-lead reveal">
+          <p class="lead" data-i18n="sgwIntro">SGW is the multi-tenant SaaS (headless CMS and back-office) I lead at AlfamaWeb.</p>
+          <p class="case-role" data-i18n="sgwRoleShort">LEAD DEVELOPER · AUG 2026 – PRESENT</p>
+        </div>
+        <ul class="case-stats reveal" aria-label="SGW in numbers" data-i18n-aria-label="sgwStatsLabel">
+          <li><b data-i18n="sgwStatPrsValue">708</b><span data-i18n="sgwStatPrs">PULL REQUESTS MERGED</span></li>
+          <li><b data-i18n="sgwStatCommitsValue">4,100+</b><span data-i18n="sgwStatCommits">COMMITS IN ~4 MONTHS</span></li>
+          <li><b data-i18n="sgwStatSpecsValue">137</b><span data-i18n="sgwStatSpecs">DESIGN SPECS, 107 PLANS</span></li>
+          <li><b data-i18n="sgwStatGuardsValue">133</b><span data-i18n="sgwStatGuards">ARCHITECTURE GUARDS</span></li>
+          <li><b data-i18n="sgwStatOpsValue">222</b><span data-i18n="sgwStatOps">API OPERATIONS UNDER CONTRACT</span></li>
+          <li><b data-i18n="sgwStatMediaValue">~5K</b><span data-i18n="sgwStatMedia">MEDIA FILES MIGRATED</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section paper" aria-labelledby="problem-title">
+      <div class="container case-split">
+        <header class="section-header reveal">
+          <p class="eyebrow"><i aria-hidden="true"></i><span data-i18n="sgwProblemIndex">/ 01 — THE PROBLEM</span></p>
+          <h2 id="problem-title" data-i18n="sgwProblemTitle">Many websites, one small team, no room for silent breakage.</h2>
+        </header>
+        <div class="case-text reveal">
+          <p class="lead" data-i18n="sgwProblemText1"></p>
+          <p class="lead" data-i18n="sgwProblemText2"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="arch-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow"><i aria-hidden="true"></i><span data-i18n="sgwArchIndex">/ 02 — ARCHITECTURE</span></p>
+          <h2 id="arch-title" data-i18n="sgwArchTitle">Isolation first: every client is its own installation.</h2>
+        </header>
+        <figure class="arch reveal" role="img" aria-label="Architecture diagram" data-i18n-aria-label="sgwDiagramLabel">
+          <div class="arch-install">
+            <p class="arch-tag" data-i18n="sgwDiaInstall">ONE INSTALLATION PER CLIENT</p>
+            <div class="arch-box"><b data-i18n="sgwDiaPanel">ADMIN PANEL</b><span data-i18n="sgwDiaPanelText"></span></div>
+            <i class="arch-arrow" aria-hidden="true">↓</i>
+            <div class="arch-box arch-box-accent"><b data-i18n="sgwDiaApi">API</b><span data-i18n="sgwDiaApiText"></span></div>
+            <i class="arch-arrow" aria-hidden="true">↓</i>
+            <div class="arch-row">
+              <div class="arch-box"><b data-i18n="sgwDiaDb">DATABASE PER CLIENT</b></div>
+              <div class="arch-box"><b data-i18n="sgwDiaStorage">PRIVATE STORAGE</b></div>
+            </div>
+          </div>
+          <div class="arch-link" aria-hidden="true"><span data-i18n="sgwDiaPublic">PUBLIC API · /api/v1/publico</span><i>→</i></div>
+          <div class="arch-site">
+            <div class="arch-box"><b data-i18n="sgwDiaSites">CLIENT WEBSITE</b><span data-i18n="sgwDiaSitesText"></span></div>
+          </div>
+          <p class="arch-release" data-i18n="sgwDiaRelease">BUILD → ARTIFACT → MIGRATIONS → RELEASE</p>
+        </figure>
+        <ul class="case-cards">
+          <li class="case-card reveal"><h3 data-i18n="sgwDec1Title"></h3><p data-i18n="sgwDec1Text"></p></li>
+          <li class="case-card reveal"><h3 data-i18n="sgwDec2Title"></h3><p data-i18n="sgwDec2Text"></p></li>
+          <li class="case-card reveal"><h3 data-i18n="sgwDec3Title"></h3><p data-i18n="sgwDec3Text"></p></li>
+          <li class="case-card reveal"><h3 data-i18n="sgwDec4Title"></h3><p data-i18n="sgwDec4Text"></p></li>
+          <li class="case-card reveal"><h3 data-i18n="sgwDec5Title"></h3><p data-i18n="sgwDec5Text"></p></li>
+          <li class="case-card reveal"><h3 data-i18n="sgwDec6Title"></h3><p data-i18n="sgwDec6Text"></p></li>
+        </ul>
+        <blockquote class="motto reveal">
+          <p class="motto-label" data-i18n="sgwMottoLabel">THE RULE</p>
+          <p class="motto-text" data-i18n="sgwMotto">The API only grows.</p>
+          <p class="lead" data-i18n="sgwMottoText"></p>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section paper" aria-labelledby="quality-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow"><i aria-hidden="true"></i><span data-i18n="sgwQualityIndex">/ 03 — QUALITY</span></p>
+          <h2 id="quality-title" data-i18n="sgwQualityTitle">A rule that depends on memory rots. A rule with a guard does not.</h2>
+          <p class="lead" data-i18n="sgwQualityText"></p>
+        </header>
+        <ul class="metrics case-metrics reveal">
+          <li class="metric"><span class="metric-label" data-i18n="sgwQ1Label"></span><b class="metric-value" data-i18n="sgwQ1Value">133</b><span class="metric-bar"><i></i></span></li>
+          <li class="metric"><span class="metric-label" data-i18n="sgwQ2Label"></span><b class="metric-value" data-i18n="sgwQ2Value">10,000+</b><span class="metric-bar"><i></i></span></li>
+          <li class="metric"><span class="metric-label" data-i18n="sgwQ3Label"></span><b class="metric-value metric-value-sm" data-i18n="sgwQ3Value">92.6% / 91.8%</b><span class="metric-bar"><i></i></span></li>
+          <li class="metric"><span class="metric-label" data-i18n="sgwQ4Label"></span><b class="metric-value" data-i18n="sgwQ4Value">0</b><span class="metric-bar"><i></i></span></li>
+        </ul>
+        <p class="case-note reveal" data-i18n="sgwQualityCi"></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="process-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow"><i aria-hidden="true"></i><span data-i18n="sgwProcessIndex">/ 04 — PROCESS WITH AI AGENTS</span></p>
+          <h2 id="process-title" data-i18n="sgwProcessTitle">Agents write code. The process decides what ships.</h2>
+          <p class="lead" data-i18n="sgwProcessText"></p>
+        </header>
+        <ol class="steps">
+          <li class="reveal"><b data-i18n="sgwStep1">SPEC</b><span data-i18n="sgwStep1Text"></span></li>
+          <li class="reveal"><b data-i18n="sgwStep2">PLAN</b><span data-i18n="sgwStep2Text"></span></li>
+          <li class="reveal"><b data-i18n="sgwStep3">TDD</b><span data-i18n="sgwStep3Text"></span></li>
+          <li class="reveal"><b data-i18n="sgwStep4">ADVERSARIAL REVIEW</b><span data-i18n="sgwStep4Text"></span></li>
+          <li class="reveal"><b data-i18n="sgwStep5">GUARD</b><span data-i18n="sgwStep5Text"></span></li>
+          <li class="reveal"><b data-i18n="sgwStep6">PR AND RELEASE</b><span data-i18n="sgwStep6Text"></span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section paper" aria-labelledby="mig-title">
+      <div class="container case-split">
+        <header class="section-header reveal">
+          <p class="eyebrow"><i aria-hidden="true"></i><span data-i18n="sgwMigIndex">/ 05 — MIGRATION</span></p>
+          <h2 id="mig-title" data-i18n="sgwMigTitle">Nearly two decades of content, moved without losing a date.</h2>
+          <p class="lead" data-i18n="sgwMigText"></p>
+        </header>
+        <div class="reveal">
+          <ol class="mig-steps">
+            <li data-i18n="sgwMig1"></li><li data-i18n="sgwMig2"></li><li data-i18n="sgwMig3"></li><li data-i18n="sgwMig4"></li><li data-i18n="sgwMig5"></li>
+          </ol>
+          <ul class="mig-stats">
+            <li><b data-i18n="sgwMigStat1Value">~3K</b><span data-i18n="sgwMigStat1"></span></li>
+            <li><b data-i18n="sgwMigStat2Value">~5K</b><span data-i18n="sgwMigStat2"></span></li>
+            <li><b data-i18n="sgwMigStat3Value">2 weeks → 2 days</b><span data-i18n="sgwMigStat3"></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="lessons-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow"><i aria-hidden="true"></i><span data-i18n="sgwLessonsIndex">/ 06 — LESSONS</span></p>
+          <h2 id="lessons-title" data-i18n="sgwLessonsTitle">What production taught.</h2>
+        </header>
+        <ol class="timeline">
+          <li class="xp reveal"><p class="xp-period">01</p><div class="xp-role"><h3 data-i18n="sgwL1Title"></h3></div><p class="xp-text" data-i18n="sgwL1Text"></p></li>
+          <li class="xp reveal"><p class="xp-period">02</p><div class="xp-role"><h3 data-i18n="sgwL2Title"></h3></div><p class="xp-text" data-i18n="sgwL2Text"></p></li>
+          <li class="xp reveal"><p class="xp-period">03</p><div class="xp-role"><h3 data-i18n="sgwL3Title"></h3></div><p class="xp-text" data-i18n="sgwL3Text"></p></li>
+          <li class="xp reveal"><p class="xp-period">04</p><div class="xp-role"><h3 data-i18n="sgwL4Title"></h3></div><p class="xp-text" data-i18n="sgwL4Text"></p></li>
+          <li class="xp reveal"><p class="xp-period">05</p><div class="xp-role"><h3 data-i18n="sgwL5Title"></h3></div><p class="xp-text" data-i18n="sgwL5Text"></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="contact" aria-labelledby="role-title">
+      <div class="container case-role-grid">
+        <div class="contact-copy reveal">
+          <p class="eyebrow eyebrow-light"><i aria-hidden="true"></i><span data-i18n="sgwRoleIndex">/ 07 — MY ROLE</span></p>
+          <h2 id="role-title" data-i18n="sgwRoleTitle">Lead developer.</h2>
+          <p class="lead" data-i18n="sgwRoleText"></p>
+        </div>
+        <div class="contact-copy reveal">
+          <p class="case-cta" data-i18n="sgwCtaTitle">Want to talk about this architecture?</p>
+          <div class="actions">
+            <a class="btn btn-ink" href="mailto:maxsueleinstein.dev@gmail.com"><span data-i18n="emailButton">SEND EMAIL</span><svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-outline-light" href="https://linkedin.com/in/maxsuel-einstein" target="_blank" rel="noreferrer"><span>LINKEDIN</span><svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="/" aria-label="Maxsuel Einstein, back to the top" data-i18n-aria-label="brandLabel">
+          <span class="logo-mark" aria-hidden="true">me<sup>2</sup><i></i></span>
+          <span class="logo-text"><strong>Maxsuel Einstein</strong><small data-i18n="brandRole">SOFTWARE ENGINEER · ARACAJU</small></span>
+        </a>
+        <p class="footer-tagline" data-i18n="footerTagline">Relatively simple. Absolutely tested.</p>
+        <p class="footer-text" data-i18n="footerText">Software engineer building systems around layers, contracts and tests that hold the rules.</p>
+      </div>
+      <nav class="footer-col" aria-labelledby="f-nav">
+        <p id="f-nav" class="footer-head" data-i18n="footerNavigate">NAVIGATE</p>
+        <a class="footer-link" href="/#about"><span data-i18n="navAbout">ABOUT</span><i aria-hidden="true"></i></a>
+        <a class="footer-link" href="/#experience"><span data-i18n="navExperience">EXPERIENCE</span><i aria-hidden="true"></i></a>
+        <a class="footer-link" href="/#projects"><span data-i18n="navProjects">PROJECTS</span><i aria-hidden="true"></i></a>
+        <a class="footer-link" href="/#open-source"><span data-i18n="navOpenSource">OPEN SOURCE</span><i aria-hidden="true"></i></a>
+        <a class="footer-link" href="/#contact"><span data-i18n="navContact">CONTACT</span><i aria-hidden="true"></i></a>
+      </nav>
+      <nav class="footer-col" aria-labelledby="f-proj">
+        <p id="f-proj" class="footer-head" data-i18n="footerProjects">PROJECTS</p>
+        <a class="text-link" href="https://prumo.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span>PRUMO</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href="https://stratega.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span>STRATEGA</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href="https://rende.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span>RENDE</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href="https://cuponomia.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span>CUPONOMIA</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href="https://dockyard.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span>DOCKYARD</span><svg><use href="#i-arrow"/></svg></a>
+      </nav>
+      <nav class="footer-col" aria-labelledby="f-else">
+        <p id="f-else" class="footer-head" data-i18n="footerElsewhere">ELSEWHERE</p>
+        <a class="text-link" href="https://github.com/maxeinstein-dev" target="_blank" rel="noreferrer"><span>GITHUB</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href="https://linkedin.com/in/maxsuel-einstein" target="_blank" rel="noreferrer"><span>LINKEDIN</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href="mailto:maxsueleinstein.dev@gmail.com"><span data-i18n="footerEmail">EMAIL</span><svg><use href="#i-arrow"/></svg></a>
+      </nav>
+    </div>
+    <div class="container footer-name" tabindex="0">
+      <p class="footer-code" data-i18n="footerEncoded">// 0x4D415853 55454C20 … ENCODED — rest the pointer here to decode</p>
+      <p class="name-decode" aria-label="Maxsuel Einstein">{}1/{}1 *[&gt;/=]1{</p>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bar">
+        <p data-i18n="footerRights">© 2026 MAXSUEL EINSTEIN</p>
+        <p data-i18n="footerIntent">DESIGNED AND DEVELOPED WITH INTENTION.</p>
+        <div class="socials">
+          <a class="icon-btn" href="https://github.com/maxeinstein-dev" target="_blank" rel="noreferrer" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+          <a class="icon-btn" href="https://linkedin.com/in/maxsuel-einstein" target="_blank" rel="noreferrer" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+          <a class="icon-btn" href="mailto:maxsueleinstein.dev@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
+          <a class="text-link" href="#top"><span data-i18n="backToTop">BACK TO TOP</span><svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

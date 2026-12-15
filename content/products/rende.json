@@ -1,0 +1,48 @@
+{
+  "slug": "rende",
+  "name": "Rende",
+  "num": "P/03",
+  "live": true,
+  "seo": {
+    "title": { "en": "Rende — compare investments by what stays in your pocket · Maxsuel Einstein", "pt": "Rende — compare investimentos pelo que sobra no bolso · Maxsuel Einstein" },
+    "description": { "en": "Rende compares fixed-income investments by their value net of tax under the Focus scenarios, tracks a portfolio, plans goals and puts stocks next to CDI and inflation. Educational, built with Preact on Cloudflare.", "pt": "O Rende compara investimentos de renda fixa pelo valor líquido nos cenários do Focus, acompanha uma carteira, planeja objetivos e põe ações ao lado do CDI e da inflação. Educativo, feito em Preact no Cloudflare." }
+  },
+  "status": { "en": "LIVE", "pt": "NO AR" },
+  "eyebrow": { "en": "INVESTMENT COMPARATOR · PREACT · CLOUDFLARE PAGES FUNCTIONS", "pt": "COMPARADOR DE INVESTIMENTOS · PREACT · CLOUDFLARE PAGES FUNCTIONS" },
+  "title": { "en": "Compare investments by what stays in your pocket.", "pt": "Compare investimentos pelo que sobra no bolso." },
+  "lead": { "en": "Rende compares fixed-income investments by their value net of tax under the Central Bank's Focus scenarios, and explains why each result came out that way. It also follows a portfolio, plans goals and puts stocks side by side with CDI and inflation.", "pt": "O Rende compara investimentos de renda fixa pelo valor líquido de imposto nos cenários do Boletim Focus e explica o porquê de cada resultado. Ele também acompanha uma carteira, planeja objetivos e põe ações lado a lado com o CDI e a inflação." },
+  "actions": [
+    { "label": { "en": "OPEN THE APP", "pt": "ABRIR O APP" }, "href": "https://rende.maxsueleinstein.dev/", "primary": true },
+    { "label": { "en": "SOURCE CODE", "pt": "CÓDIGO-FONTE" }, "href": "https://github.com/maxeinstein-dev/onde-investir" }
+  ],
+  "note": { "en": "Free, no account needed.", "pt": "Gratuito, sem cadastro." },
+  "notes": [
+    { "key": "rendeDisclaimer", "en": "Educational content: not investment advice.", "pt": "Conteúdo educativo: não é recomendação de investimento." },
+    { "key": "rendeLanguageNote", "en": "The app itself is in Portuguese.", "pt": "O app é em português." }
+  ],
+  "chips": ["PREACT", "TYPESCRIPT", "VITE", "CLOUDFLARE PAGES", "WORKERS KV"],
+  "features": {
+    "index": { "en": "/ 01 — WHAT IT DOES", "pt": "/ 01 — O QUE ELE FAZ" },
+    "title": { "en": "Six tabs, from a quick comparison to a lesson.", "pt": "Seis abas, de uma comparação rápida a uma lição." },
+    "style": "cards",
+    "items": [
+      { "title": { "en": "Compare", "pt": "Comparar" }, "text": { "en": "Several offers side by side, valued net of income tax and IOF under the Focus scenarios, with a timeline of maturities and a link to share the comparison.", "pt": "Várias ofertas lado a lado, pelo valor líquido de IR e IOF nos cenários do Focus, com a linha do tempo dos vencimentos e um link para compartilhar a comparação." }, "link": "https://rende.maxsueleinstein.dev/#comparar" },
+      { "title": { "en": "Catalog", "pt": "Catálogo" }, "text": { "en": "Ready-made offers to start a comparison without typing every rate.", "pt": "Ofertas prontas para começar uma comparação sem digitar cada taxa." }, "link": "https://rende.maxsueleinstein.dev/#catalogo" },
+      { "title": { "en": "Portfolio", "pt": "Carteira" }, "text": { "en": "What each investment is worth today and how much of it the FGC deposit guarantee covers.", "pt": "Quanto cada aplicação vale hoje e quanto dela está coberto pelo FGC." }, "link": "https://rende.maxsueleinstein.dev/#carteira" },
+      { "title": { "en": "Goals", "pt": "Objetivos" }, "text": { "en": "Six goal types, from an emergency reserve to a monthly income, each with a suggested portfolio. When a monthly income is out of reach, it shows how much would be needed.", "pt": "Seis tipos de objetivo, da reserva de emergência à renda mensal, cada um com uma carteira sugerida. Quando a renda mensal não fecha, mostra quanto seria preciso aplicar." }, "link": "https://rende.maxsueleinstein.dev/#objetivos" },
+      { "title": { "en": "Stocks", "pt": "Renda variável" }, "text": { "en": "Return, annualized volatility and maximum drawdown of a B3 ticker next to CDI and inflation over the same period. It never recommends assets.", "pt": "Rentabilidade, volatilidade anualizada e queda máxima de um ativo da B3 ao lado do CDI e do IPCA no mesmo período. O app não indica ativos." }, "link": "https://rende.maxsueleinstein.dev/#renda-variavel" },
+      { "title": { "en": "Learn", "pt": "Aprender" }, "text": { "en": "Ten short lessons on fixed income, each ending with a ready comparison that shows the rule at work.", "pt": "Dez lições curtas sobre renda fixa, cada uma terminando com uma comparação pronta que mostra a regra em ação." }, "link": "https://rende.maxsueleinstein.dev/#aprender" }
+    ],
+    "linkLabel": { "en": "OPEN IN THE APP", "pt": "ABRIR NO APP" }
+  },
+  "built": {
+    "index": { "en": "/ 02 — HOW IT IS BUILT", "pt": "/ 02 — COMO É FEITO" },
+    "title": { "en": "A light app at the edge, with official data.", "pt": "Um app leve na borda, com dados oficiais." },
+    "items": [
+      { "title": { "en": "Preact and TypeScript", "pt": "Preact e TypeScript" }, "text": { "en": "A light Preact and Vite app, with light and dark themes and a bottom navigation bar on the phone.", "pt": "Um app leve em Preact e Vite, com tema claro e escuro e barra de navegação embaixo no celular." } },
+      { "title": { "en": "Functions at the edge", "pt": "Funções na borda" }, "text": { "en": "Cloudflare Pages Functions serve the market data from brapi, cached in Workers KV, and a weekly cron worker keeps the price history.", "pt": "Cloudflare Pages Functions servem os dados de mercado da brapi, com cache no Workers KV, e um worker semanal guarda o histórico de preços." } },
+      { "title": { "en": "A session without login", "pt": "Sessão sem login" }, "text": { "en": "Turnstile checks the visitor and an HttpOnly session cookie protects the market routes, without asking for an account.", "pt": "O Turnstile confere o visitante e um cookie de sessão HttpOnly protege as rotas de mercado, sem pedir conta." } },
+      { "title": { "en": "Official data", "pt": "Dados oficiais" }, "text": { "en": "CDI, Selic, IPCA and the Focus scenarios come straight from the Central Bank APIs to the browser.", "pt": "CDI, Selic, IPCA e os cenários do Focus vêm direto das APIs do Banco Central para o navegador." } }
+    ]
+  }
+}
