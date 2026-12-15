@@ -236,7 +236,6 @@ h2 { font: 800 52px/56px var(--f-display); letter-spacing: -1.5px; font-variatio
 .code-text .s { color: var(--syntax-string); }
 .code-text .caret { display: inline-block; width: .55em; height: 1em; vertical-align: -3px; background: var(--accent); animation: blink 1s steps(1) infinite; }
 .code-foot { display: flex; justify-content: space-between; padding: 10px 20px; background: var(--bg-raised); font: 400 11px/16px var(--f-mono); letter-spacing: .3px; color: var(--muted); }
-.code-swipe { display: none; }
 
 /* ---------- About (paper) ---------- */
 .paper { background: var(--paper); color: var(--ink); }
@@ -437,22 +436,18 @@ h2 { font: 800 52px/56px var(--f-display); letter-spacing: -1.5px; font-variatio
   .nav-links, .nav-cta { display: none; }
   .menu-button { display: grid; }
 
-  .hero { height: auto; max-height: none; overflow: visible; border-bottom: 0; }
-  .hero-stage { position: relative; height: 560px; overflow: hidden; }
-  .hero-scrim { background: linear-gradient(180deg, rgba(7, 11, 19, 0) 46%, rgba(7, 11, 19, .92) 100%); }
-  .hero-field { inset: 0; }
-  .tag { left: var(--cx); top: var(--cy); }
-  .tag-wide { display: none; }
-  .scanner { left: var(--cx); top: var(--cy); width: 124px; height: 116px; border-radius: 14px; }
-  .scanner-tag { top: -26px; }
-  .scanner-button { padding: 10px 14px; border-radius: 9px; }
-  .hero.is-passed .scanner-button { transform: translateY(-14px); }
-  .scanner-result { left: 8px; right: 8px; bottom: 10px; font-size: 9px; line-height: 12px; }
-  .hero-content { height: auto; margin-top: -150px; display: block; padding: 0 var(--gutter) 64px; pointer-events: auto; }
-  .hero h1 { margin-top: 24px; font-size: 66px; max-width: none; }
-  .hero-side { margin-top: 24px; }
+  /* Tablets and phones: the hero is the visible screen, the city is the background of the text.
+     No floating tags and no TEST: the effect needs a mouse. */
+  .hero { display: flex; flex-direction: column; height: auto; min-height: calc(100svh - var(--nav-h) - 1px); max-height: none; overflow: visible; border-bottom: 0; }
+  .hero-stage { position: absolute; inset: 0; height: auto; }
+  .hero-scrim { background: linear-gradient(180deg, rgba(7, 11, 19, .2) 0%, rgba(7, 11, 19, .62) 30%, rgba(7, 11, 19, .9) 70%, var(--bg-page) 100%); }
+  .hero-field { display: none; }
+  .hero-content { position: relative; flex: 1; display: flex; flex-direction: column; height: auto; margin-top: 0; padding: clamp(32px, 6svh, 72px) var(--gutter) 32px; pointer-events: auto; }
+  .hero-content > .eyebrow { margin-top: auto; }
+  .hero h1 { margin-top: 24px; font-size: clamp(48px, min(9.6vw, 7.2svh), 84px); line-height: 1; max-width: none; }
+  .hero-side { max-width: 640px; margin-top: 24px; margin-bottom: 32px; }
   .actions { margin-top: 24px; }
-  .facts { width: auto; margin: 24px 0 0; justify-self: stretch; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-top: 24px; }
+  .facts { width: auto; margin: auto 0 0; justify-self: stretch; align-self: stretch; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-top: 24px; }
   .boot { padding: 28px 8px; }
 
   .marquee { height: 64px; }
@@ -537,17 +532,9 @@ h2 { font: 800 52px/56px var(--f-display); letter-spacing: -1.5px; font-variatio
   .logo-text strong { font-size: 17px; }
   .logo-text small { font-size: 9px; }
 
-  /* Phones: the hero is the visible screen, the city is the background of the text. No tags, no TEST: the effect needs a mouse. */
-  .hero { display: flex; flex-direction: column; min-height: calc(100svh - var(--nav-h) - 1px); }
-  .hero-stage { position: absolute; inset: 0; height: auto; }
-  .hero-scrim { background: linear-gradient(180deg, rgba(7, 11, 19, .2) 0%, rgba(7, 11, 19, .62) 30%, rgba(7, 11, 19, .9) 70%, var(--bg-page) 100%); }
-  .hero-field { display: none; }
-  .tag { gap: 6px; padding: 5px 8px; }
-  .tag::before { width: 5px; height: 5px; }
-  .scanner { width: 104px; height: 96px; left: min(var(--cx), calc(100% - 152px)); }
-  .scanner-tag { left: auto; right: -1px; }
-  .scanner-result { bottom: 6px; }
-  .hero-content { position: relative; flex: 1; display: flex; flex-direction: column; margin-top: 0; padding-top: clamp(24px, 5svh, 48px); padding-bottom: 20px; }
+  /* Phones: same fullscreen hero as tablets, tighter. */
+  .hero-content { padding-top: clamp(24px, 5svh, 48px); padding-bottom: 20px; }
+  .hero-content > .eyebrow { margin-top: 0; }
   .hero-side { margin-top: clamp(14px, 2.6svh, 24px); margin-bottom: 24px; }
   .hero-content .actions { margin-top: clamp(16px, 2.6svh, 24px); }
   .hero-content .eyebrow { align-items: flex-start; }
@@ -555,7 +542,7 @@ h2 { font: 800 52px/56px var(--f-display); letter-spacing: -1.5px; font-variatio
   .hero h1 { margin-top: clamp(14px, 2.4svh, 24px); font-size: clamp(38px, min(12.2vw, 6.2svh), 46px); line-height: 1; letter-spacing: -1.6px; }
   .actions { flex-direction: column; }
   .actions .btn { width: 100%; }
-  .facts { margin-top: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
   .facts li { gap: 8px; }
   .facts b { font-size: 9px; line-height: 13px; letter-spacing: .6px; }
   .facts span { display: none; }
@@ -565,14 +552,13 @@ h2 { font: 800 52px/56px var(--f-display); letter-spacing: -1.5px; font-variatio
   .marquee-track { animation-duration: 20.3s; }
   .marquee-track span { font-size: 20px; }
 
-  .code-scroll { overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
-  .code-window { width: 576px; min-height: 352px; zoom: .8; }
-  .code-swipe { display: block; font: 400 11px/16px var(--f-mono); letter-spacing: .3px; color: var(--muted); }
+  .code-window { width: 100%; min-height: 0; }
+  .code-body { gap: 12px; padding: 18px 14px 18px; font-size: clamp(11px, 3.3vw, 14px); line-height: 1.7; }
+  .code-lines { font-size: .8em; }
 
   .metrics { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 8px var(--gutter); scroll-padding-inline: var(--gutter); }
   .metrics::-webkit-scrollbar, .device-cards::-webkit-scrollbar { display: none; }
   .metric { flex: 0 0 280px; scroll-snap-align: start; }
-  .about-copy .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
   .about-copy .chip { flex: none; }
 
   .device { padding: 56px var(--gutter); }
