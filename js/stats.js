@@ -1,0 +1,39 @@
+// Career numbers for the About section. Four come from GitHub (last 12 months), served by the
+// Cloudflare Pages Function in functions/api/github-stats.js; years are computed from a date.
+
+export const CAREER_START = '2023-01-01'; // EducAZ, first Full Stack role
+
+export function yearsBuilding(now = new Date()) {
+  const start = new Date(`${CAREER_START}T00:00:00Z`);
+  let years = now.getUTCFullYear() - start.getUTCFullYear();
+  const anniversary = Date.UTC(now.getUTCFullYear(), start.getUTCMonth(), start.getUTCDate());
+  if (now.getTime() < anniversary) years -= 1;
+  return years;
+}
+
+export const GITHUB_QUERY = `query($from: DateTime!, $to: DateTime!) {
+  viewer {
+    contributionsCollection(from: $from, to: $to) {
+      totalCommitContributions
+      restrictedContributionsCount
+      totalPullRequestContributions
+      totalRepositoriesWithContributedCommits
+      contributionCalendar { weeks { contributionDays { contributionCount } } }
+    }
+  }
+}`;
+
+export function parseGitHubStats(payload) {
+  if (payload?.errors?.length) throw new Error(payload.errors.map((e) => e.message).join('; '));
+  const c = payload?.data?.viewer?.contributionsCollection;
+  if (!c) throw new Error('Unexpected GitHub response');
+  const days = c.contributionCalendar.weeks.flatMap((w) => w.contributionDays);
+  return {
+    // Private commits (e.g. the AlfamaWeb repos) show up as restricted contributions when the
+    // token cannot see the repository itself.
+    commits: c.totalCommitContributions + c.restrictedContributionsCount,
+    pullRequests: c.totalPullRequestContributions,
+    activeDays: days.filter((d) => d.contributionCount > 0).length,
+    repositories: c.totalRepositoriesWithContributedCommits
+  };
+}

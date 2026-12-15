@@ -3,7 +3,7 @@
 // It is a simulation: no real test runs.
 
 export const TEST_RUN_TIMING = {
-  run: 2600, // counter climbs to 13,358
+  run: 2600, // counter climbs to the career test total
   litHold: 5200, // whole city shown sharp, tags green
   litFadeIn: 900, // used by the canvas to ramp the light in
   litFadeOut: 1400 // and back out to the pixel mosaic

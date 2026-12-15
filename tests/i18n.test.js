@@ -89,3 +89,40 @@ test('every local asset referenced by the page exists', () => {
     assert.doesNotThrow(() => readFileSync(new URL(`../${ref}`, import.meta.url)), `missing file ${ref}`);
   }
 });
+
+test('the laptop screen text is HTML that follows the language, not baked into the image', () => {
+  const screen = html.match(/<div class="device-screen">([\s\S]*?)<!-- \/device-screen -->/);
+  assert.ok(screen, 'device screen block');
+  for (const key of ['heroEyebrow', 'heroTitleBefore', 'heroTitleEmphasis', 'heroTitleAfter', 'heroText', 'heroPrimary', 'heroSecondary', 'factLayered', 'factTested', 'factAi']) {
+    assert.ok(screen[1].includes(`data-i18n="${key}"`), `screen lacks ${key}`);
+  }
+  assert.match(screen[1], /laptop-screen-bg-/);
+  assert.doesNotMatch(html, /laptop-screen-(480|900|1764)\.webp/, 'the old image with English text is gone');
+});
+
+test('the About numbers describe the career, mostly from GitHub, not a single project', () => {
+  const about = html.match(/<section class="about[\s\S]*?<\/section>/)[0];
+  for (const stat of ['commits', 'pullRequests', 'activeDays', 'repositories', 'years']) {
+    assert.match(about, new RegExp(`data-stat="${stat}"`), `About lacks the ${stat} number`);
+  }
+  assert.doesNotMatch(about, /metricApiCoverage|metricMedia|metricOpenapi/, 'SGW-only numbers left the career block');
+});
+
+test('the laptop cards show personal-project numbers, each naming its project', () => {
+  const cards = html.match(/<ul class="device-cards[\s\S]*?<\/ul>/)[0];
+  assert.doesNotMatch(cards, /13,358|3,950|92\.6%/, 'no SGW numbers around the laptop');
+  for (const key of ['deviceCardPrumo', 'deviceCardDockyard', 'deviceCardLanguages', 'deviceCardCuponomia']) {
+    assert.match(cards, new RegExp(`data-i18n="${key}"`));
+  }
+});
+
+test('the hero talks about the developer, not about one project (no SGW-only numbers)', async () => {
+  const { BOOT_LINES } = await import('../js/boot.js');
+  const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/)[0];
+  const contact = html.match(/<section class="contact"[\s\S]*?<\/section>/)[0];
+  const heroKeys = Object.keys(translations.en).filter((k) => /^(hero|fact|tag|test)/.test(k));
+  const texts = [hero, contact, BOOT_LINES.join('\n'), ...heroKeys.flatMap((k) => [translations.en[k], translations['pt-BR'][k]])];
+  for (const sgw of [/13[.,]358/, /92[.,]6/, /91 (OPS|OPERA)/]) {
+    for (const text of texts) assert.doesNotMatch(text, sgw);
+  }
+});

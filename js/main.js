@@ -2,7 +2,8 @@ import { applyLanguage, resolveLanguage, t, STORAGE_KEY, DEFAULT_LANGUAGE } from
 import { buildBootTimeline, BOOT_LINES } from './boot.js';
 import { createTestRun, TEST_RUN_TIMING } from './test-run.js';
 import { formatMetric, counterFrames } from './metrics.js';
-import { scrambleSteps } from './decode.js';
+import { yearsBuilding } from './stats.js';
+import { createDecodeController } from './decode.js';
 
 const doc = document;
 const root = doc.documentElement;
@@ -200,12 +201,26 @@ async function initScene() {
 }
 initScene();
 
+const compact = () => matchMedia('(max-width: 1099px)').matches;
+
+/* ------------------------------------------------------------------ hero: keep tags clear of the text */
+// The tag field starts below the headline, however many lines it wraps to (longer in Portuguese).
+const field = hero.querySelector('.hero-field');
+const headline = hero.querySelector('h1');
+function placeField() {
+  if (compact()) { field.style.top = ''; return; }
+  const top = headline.getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 56; // room for the scanner's tag
+  field.style.top = `${Math.max(top, hero.clientHeight * 0.44)}px`;
+}
+new ResizeObserver(placeField).observe(hero);
+langListeners.push(() => requestAnimationFrame(placeField));
+document.fonts?.ready.then(placeField);
+
 /* ------------------------------------------------------------------ hero: TEST scanner */
 const scannerBtn = hero.querySelector('.scanner-button');
 const scannerLabel = hero.querySelector('.scanner-label');
 const scannerText = hero.querySelector('.scanner-text');
 const scannerBar = hero.querySelector('.scanner-bar i');
-const compact = () => matchMedia('(max-width: 1099px)').matches;
 let tick = 0;
 
 function renderRun(state) {
@@ -230,7 +245,7 @@ function renderRun(state) {
       const p = Math.min(1, (now - t0) / TEST_RUN_TIMING.run);
       const e = 1 - (1 - p) ** 2.2;
       scannerBar.style.width = `${e * 100}%`;
-      scannerText.textContent = t(lang, 'testProgress', { n: formatMetric(Math.round(13358 * e), {}, lang) });
+      scannerText.textContent = t(lang, 'testProgress', { n: formatMetric(Math.round(20000 * e), {}, lang) }); // career total, not one project
       if (p < 1) tick = requestAnimationFrame(step);
     };
     tick = requestAnimationFrame(step);
@@ -354,6 +369,7 @@ langListeners.push(() => {
 /* ------------------------------------------------------------------ metric counters */
 const metrics = [...doc.querySelectorAll('.metric')];
 function renderMetric(el, value) {
+  if (!Number(el.dataset.value)) { el.querySelector('.metric-value').textContent = '—'; return; } // GitHub number not loaded yet
   const opts = { decimals: Number(el.dataset.decimals), suffix: el.dataset.suffix || '' };
   el.querySelector('.metric-value').textContent = formatMetric(value, opts, lang);
   el.querySelector('.metric-bar i').style.setProperty('--fill', `${(value / Number(el.dataset.value)) * 100}%`);
@@ -363,6 +379,21 @@ function countUp(el) {
   frames.forEach((v, i) => setTimeout(() => renderMetric(el, v), i * 220)); // Step 0→4, 0.22 s each
 }
 metrics.forEach((el) => renderMetric(el, Number(el.dataset.value)));
+
+// Career numbers: years from the start date, the rest from GitHub through /api/github-stats
+// (a Cloudflare Pages Function). If it is unavailable the page keeps its fallback values.
+const setStat = (name, value) => {
+  const el = metrics.find((m) => m.dataset.stat === name);
+  if (!el || !Number.isFinite(value) || value <= 0) return;
+  el.dataset.value = String(value);
+  el.dataset.suffix = name === 'years' ? '+' : '';
+  renderMetric(el, value);
+};
+setStat('years', yearsBuilding());
+fetch('/api/github-stats', { headers: { accept: 'application/json' } })
+  .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+  .then((stats) => ['commits', 'pullRequests', 'activeDays', 'repositories'].forEach((k) => setStat(k, stats[k])))
+  .catch(() => { /* keep the fallback numbers */ });
 if (!reduced) {
   const wrap = doc.querySelector('.metrics');
   let loop = 0;
@@ -445,7 +476,7 @@ const openHead = () => {
   if (head.dataset.state !== 'closed') return;
   head.dataset.state = 'ajar'; // 0.25 s ease-out
   clearTimeout(headTimer);
-  headTimer = setTimeout(() => { head.dataset.state = 'open'; }, reduced ? 0 : 250 + 150);
+  headTimer = setTimeout(() => { head.dataset.state = 'open'; }, reduced ? 0 : 320); // ajar (0.25 s) + hold (0.15 s, Figma)
 };
 const closeHead = () => { clearTimeout(headTimer); head.dataset.state = 'closed'; };
 if (finePointer) {
@@ -458,23 +489,29 @@ head.addEventListener('focus', openHead);
 head.addEventListener('blur', closeHead);
 
 /* ------------------------------------------------------------------ footer name decode */
+const footer = doc.querySelector('.footer');
 const nameBox = doc.querySelector('.footer-name');
 const nameEl = nameBox.querySelector('.name-decode');
 const codeLine = nameBox.querySelector('.footer-code');
-const steps = scrambleSteps();
-let decoded = false, decodeTimers = [];
-function runDecode(toDecoded) {
-  decodeTimers.forEach(clearTimeout);
-  const order = toDecoded ? steps : [...steps].reverse();
-  order.forEach((s, i) => decodeTimers.push(setTimeout(() => { nameEl.textContent = s; }, reduced ? 0 : i * 110)));
-  decoded = toDecoded;
-  nameBox.classList.toggle('is-decoded', toDecoded);
-  codeLine.dataset.i18n = toDecoded ? 'footerDecoded' : 'footerEncoded';
+const setCodeLine = (decodedNow) => {
+  nameBox.classList.toggle('is-decoded', decodedNow);
+  codeLine.dataset.i18n = decodedNow ? 'footerDecoded' : 'footerEncoded';
   codeLine.textContent = t(lang, codeLine.dataset.i18n);
+};
+const nameDecoder = createDecodeController({
+  onStep: (text) => { nameEl.textContent = text; },
+  onChange: setCodeLine
+});
+if (finePointer && !reduced) {
+  // Rest the mouse anywhere on the footer: the name decodes on its own and stays while you are there.
+  footer.addEventListener('pointerenter', nameDecoder.enter);
+  footer.addEventListener('pointerleave', nameDecoder.leave);
+} else {
+  // Touch screens and reduced motion: decode once the name is on screen.
+  onVisible(nameBox, (v) => { if (v) setTimeout(nameDecoder.decodeNow, reduced ? 0 : 900); }, { threshold: 0.6 });
 }
-onVisible(nameBox, (v) => { if (v) decodeTimers.push(setTimeout(() => { if (!decoded) runDecode(true); }, 1600)); }, { threshold: 0.6 });
-nameBox.addEventListener(finePointer ? 'pointerenter' : 'click', () => runDecode(!decoded));
-nameBox.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); runDecode(!decoded); } });
+nameBox.addEventListener('focus', nameDecoder.decodeNow);
+langListeners.push(() => setCodeLine(nameDecoder.decoded));
 
 /* ------------------------------------------------------------------ section entrance */
 doc.querySelectorAll('.section, .contact').forEach((section) => {
