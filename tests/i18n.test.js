@@ -153,3 +153,13 @@ test('the career test total is 23,000+ everywhere (Prumo 9,326 + SGW 13,771, bot
   assert.match(html, /data-value="23000"[^>]*>.*?<b class="metric-value">23,000\+<\/b>/);
   assert.match(main, /Math\.round\(23000 \* e\)/);
 });
+
+test('the tags around the contact photo follow the language (they stayed in English on the Portuguese page)', () => {
+  const tags = [...html.matchAll(/<span class="head-tag"[^>]*>/g)].map((m) => m[0]);
+  const keyed = { headTagTests: ['23,000+ TESTS ✓', '23.000+ TESTES ✓'], headTagDomain: ['DOMAIN', 'DOMÍNIO'], headTagLayers: ['LAYERS', 'CAMADAS'], headTagFlaky: ['0 FLAKY', '0 INSTÁVEIS'], headTagLatency: ['LOW LATENCY', 'BAIXA LATÊNCIA'] };
+  for (const [key, [en, pt]] of Object.entries(keyed)) {
+    assert.ok(tags.some((t) => t.includes(`data-i18n="${key}"`)), `${key} on a contact tag`);
+    assert.equal(translations.en[key], en);
+    assert.equal(translations['pt-BR'][key], pt);
+  }
+});

@@ -70,8 +70,8 @@ export const pageTranslations = {
     sgwQ2Label: 'AUTOMATED TESTS, ALL SUITES',
     sgwQ3Value: '95% / 96%',
     sgwQ3Label: 'API / PANEL LINE COVERAGE (DECEMBER 2026)',
-    sgwQ4Value: '0',
-    sgwQ4Label: 'STATIC ANALYSIS BASELINE (PHPSTAN LEVEL 6)',
+    sgwQ4Value: '×3.9',
+    sgwQ4Label: 'API CODE SINCE AUGUST (COVERAGE 92.6% → 95.5%)',
     sgwQualityCi: 'Self-hosted CI with five required jobs and no bypass, plus a pre-push gate that runs only what the diff touches, with an isolated database per worktree.',
 
     sgwProcessIndex: '/ 04 — PROCESS WITH AI AGENTS',
@@ -191,8 +191,8 @@ export const pageTranslations = {
     sgwQ2Label: 'TESTES AUTOMATIZADOS, TODAS AS SUÍTES',
     sgwQ3Value: '95% / 96%',
     sgwQ3Label: 'COBERTURA DE LINHAS DA API / PAINEL (DEZEMBRO DE 2026)',
-    sgwQ4Value: '0',
-    sgwQ4Label: 'BASELINE DA ANÁLISE ESTÁTICA (PHPSTAN NÍVEL 6)',
+    sgwQ4Value: '×3,9',
+    sgwQ4Label: 'CÓDIGO DA API DESDE AGOSTO (COBERTURA 92,6% → 95,5%)',
     sgwQualityCi: 'CI próprio com cinco jobs obrigatórios e sem exceção, mais um gate de pre-push que roda só o que o diff toca, com banco isolado por worktree.',
 
     sgwProcessIndex: '/ 04 — PROCESSO COM AGENTES DE IA',
