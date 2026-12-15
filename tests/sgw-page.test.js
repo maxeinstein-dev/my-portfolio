@@ -62,7 +62,7 @@ test('the SGW numbers are the ones measured on 2026-12-15: 13,771 tests and 95.4
   assert.match(p.en.sgwQ3Label, /DECEMBER 2026/);
   assert.match(p['pt-BR'].sgwQ3Label, /DEZEMBRO DE 2026/);
   const all = home + JSON.stringify(t) + JSON.stringify(p) + read('sgw/index.html');
-  assert.doesNotMatch(all, /13[.,]358|10,000\+|10\.000\+|10 mil|92[.,]6|91[.,]8|August|agosto|AUGUST|AGOSTO/);
+  assert.doesNotMatch(all, /13[.,]358|10,000\+|10\.000\+|10 mil|92[.,]6% \/ 91[.,]8%|91[.,]8|August measurement|MEDIÇÃO DE AGOSTO/);
 });
 
 test('the AlfamaWeb experience matches the SGW history: about 4,100 commits and 222 API operations under contract', async () => {
@@ -74,4 +74,13 @@ test('the AlfamaWeb experience matches the SGW history: about 4,100 commits and 
   for (const text of [t.en.alfamaDescription, t['pt-BR'].alfamaDescription]) {
     assert.doesNotMatch(text, /3[.,]950|\b91 op/);
   }
+});
+
+test('the 4th SGW quality card shows the API growing 3.9x since August while coverage went up (4,304 -> 16,593 lines, 92.6% -> 95.5%)', async () => {
+  const { pageTranslations: p } = await import('../js/pages/sgw-i18n.js');
+  assert.equal(p.en.sgwQ4Value, '×3.9');
+  assert.equal(p['pt-BR'].sgwQ4Value, '×3,9');
+  assert.equal(p.en.sgwQ4Label, 'API CODE SINCE AUGUST (COVERAGE 92.6% → 95.5%)');
+  assert.equal(p['pt-BR'].sgwQ4Label, 'CÓDIGO DA API DESDE AGOSTO (COBERTURA 92,6% → 95,5%)');
+  assert.doesNotMatch(JSON.stringify(p) + read('sgw/index.html'), /PHPStan|PHPSTAN|BASELINE DA ANÁLISE|STATIC ANALYSIS BASELINE/);
 });

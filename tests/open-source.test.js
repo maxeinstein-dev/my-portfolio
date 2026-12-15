@@ -46,3 +46,10 @@ test('the nav links to the open-source section', () => {
   assert.match(html, /<a href="#contact"><small>05<\/small>/, 'contact renumbered in the menu');
   assert.match(html, /<a class="footer-link" href="#open-source">/, 'footer');
 });
+
+test('the ai-memory card shows the size of the work, not a 9-day window (it read as if the work had stopped)', () => {
+  const s = section();
+  assert.match(s, /<li><b>15k\+<\/b><span data-i18n="ossStatLines">LINES ADDED<\/span><\/li>/);
+  assert.equal(translations['pt-BR'].ossStatLines, 'LINHAS ADICIONADAS');
+  assert.doesNotMatch(s + JSON.stringify(translations), /ossStatDays|SEP 25 TO OCT 3|25\/09 A 03\/10/);
+});

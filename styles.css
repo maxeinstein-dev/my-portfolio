@@ -473,7 +473,7 @@ h2 { font: 800 52px/56px var(--f-display); letter-spacing: -1.5px; font-variatio
   .xp-period { grid-column: 1; padding-top: 0; }
   .xp-role { grid-column: 1; }
   .xp-text { grid-column: 1; }
-  .xp-arrow { grid-column: 2; grid-row: 1; }
+  .xp-arrow, .xp-link { grid-column: 2; grid-row: 1; }
   .xp:hover { padding-inline: 16px; }
 
   .device { height: auto; padding: 72px var(--gutter); }
@@ -513,6 +513,7 @@ h2 { font: 800 52px/56px var(--f-display); letter-spacing: -1.5px; font-variatio
   .contact { padding-block: 72px; }
   .contact-grid { grid-template-columns: 1fr; gap: 28px; }
   .head-stage { order: -1; width: 360px; justify-self: center; }
+  .head-tag { top: var(--tc, var(--t)); padding: 3px 6px; font-size: 9px; line-height: 13px; letter-spacing: 0; }
   .contact-copy { gap: 28px; }
   .contact h2 { font-size: 56px; line-height: 58px; letter-spacing: -2px; }
 
@@ -576,6 +577,7 @@ h2 { font: 800 52px/56px var(--f-display); letter-spacing: -1.5px; font-variatio
   .project-art { height: 280px; }
 
   .head-stage { width: 280px; }
+  .head-tag { padding: 2px 5px; font-size: 8px; line-height: 12px; }
   .contact h2 { font-size: 42px; line-height: 42px; letter-spacing: -1.5px; }
 
   .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -595,6 +597,11 @@ h2 { font: 800 52px/56px var(--f-display); letter-spacing: -1.5px; font-variatio
    Inner pages: case studies and product pages (/sgw/, …)
    ====================================================================== */
 .xp-link { display: inline-grid; place-items: center; width: 28px; height: 28px; color: inherit; }
+/* The whole AlfamaWeb row opens the SGW case: the arrow link stretches over the row. */
+.xp:has(.xp-link) { position: relative; cursor: pointer; }
+.xp-link::after { content: ''; position: absolute; inset: 0; }
+.xp-link:focus-visible { outline: none; }
+.xp:has(.xp-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .xp-link:hover .xp-arrow { color: var(--accent); }
 .xp:hover .xp-link:hover .xp-arrow { color: #fff; }
 .case-hero { padding: 72px 0 96px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 80% 0%, rgba(66, 114, 245, .14), transparent 55%), var(--bg-page); }
@@ -638,6 +645,8 @@ h2 { font: 800 52px/56px var(--f-display); letter-spacing: -1.5px; font-variatio
 .motto .lead { color: #fff; max-width: 900px; }
 
 .case-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.case-metrics .metric { height: auto; min-height: 176px; }
+.case-metrics .metric-label { flex: 1; }
 .metric-value-sm { font-size: 34px; line-height: 64px; }
 .case-note { margin-top: 32px; max-width: 900px; font: 400 16px/26px var(--f-body); color: var(--ink); }
 
