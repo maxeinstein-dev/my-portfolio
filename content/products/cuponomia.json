@@ -1,0 +1,46 @@
+{
+  "slug": "cuponomia",
+  "name": "Cuponomia",
+  "num": "P/04",
+  "live": false,
+  "seo": {
+    "title": { "en": "Cuponomia — event-driven coupon microservices · Maxsuel Einstein", "pt": "Cuponomia — microsserviços de cupons orientados a eventos · Maxsuel Einstein" },
+    "description": { "en": "Cuponomia is a coupon platform built as event-driven microservices in Java 25 and Spring Boot 4: coupon management and checkout validation as separate services, each with its own database, connected by Kafka.", "pt": "O Cuponomia é uma plataforma de cupons feita com microsserviços orientados a eventos em Java 25 e Spring Boot 4: gestão de cupons e validação no checkout em serviços separados, cada um com seu banco, ligados por Kafka." }
+  },
+  "status": { "en": "EVENT-DRIVEN MICROSERVICES", "pt": "MICROSSERVIÇOS ORIENTADOS A EVENTOS" },
+  "eyebrow": { "en": "EVENT-DRIVEN MICROSERVICES · JAVA 25 · SPRING BOOT 4 · KAFKA", "pt": "MICROSSERVIÇOS ORIENTADOS A EVENTOS · JAVA 25 · SPRING BOOT 4 · KAFKA" },
+  "title": { "en": "Coupons managed in one service and validated at checkout in another.", "pt": "Cupons gerenciados num serviço e validados no checkout por outro." },
+  "lead": { "en": "Coupon administration and checkout validation live in separate services, each with its own PostgreSQL database. Changes travel as Kafka events, and the checkout answers from its own local copy of the coupons.", "pt": "A gestão dos cupons e a validação no checkout ficam em serviços separados, cada um com o seu banco PostgreSQL. As mudanças viajam como eventos Kafka, e o checkout responde a partir da própria cópia local dos cupons." },
+  "actions": [
+    { "label": { "en": "SOURCE CODE", "pt": "CÓDIGO-FONTE" }, "href": "https://github.com/maxeinstein-dev/Cuponomia", "primary": true },
+    { "label": { "en": "DEMO GUIDE", "pt": "GUIA DA DEMO" }, "href": "https://github.com/maxeinstein-dev/Cuponomia/blob/master/docs/DEMO_GUIDE.md" }
+  ],
+  "note": { "en": "Personal project · the hosted demo is offline, the whole stack starts with one Docker command.", "pt": "Projeto pessoal · a demo hospedada está fora do ar, a stack inteira sobe com um comando do Docker." },
+  "chips": ["JAVA 25", "SPRING BOOT 4", "KAFKA", "POSTGRESQL", "SWAGGER"],
+  "features": {
+    "index": { "en": "/ 01 — HOW A COUPON FLOWS", "pt": "/ 01 — COMO UM CUPOM CIRCULA" },
+    "title": { "en": "Two services, one contract, no shared database.", "pt": "Dois serviços, um contrato, nenhum banco compartilhado." },
+    "style": "steps",
+    "items": [
+      { "title": { "en": "Management service", "pt": "Serviço de gestão" }, "text": { "en": "Creates, lists and deactivates coupons. It is the source of truth and publishes an event whenever a coupon changes.", "pt": "Cria, lista e desativa cupons. É a fonte da verdade e publica um evento sempre que um cupom muda." } },
+      { "title": { "en": "Kafka events", "pt": "Eventos Kafka" }, "text": { "en": "A shared contracts module defines the events, so both services agree on their shape without sharing a database.", "pt": "Um módulo de contratos compartilhado define os eventos, e os dois serviços concordam no formato sem dividir banco." } },
+      { "title": { "en": "Validation service", "pt": "Serviço de validação" }, "text": { "en": "Keeps a local projection of the coupons and records each use, so checkout answers without calling the management service.", "pt": "Mantém uma projeção local dos cupons e registra cada uso, então o checkout responde sem chamar o serviço de gestão." } }
+    ]
+  },
+  "built": {
+    "index": { "en": "/ 02 — RULES THAT LIVE IN THE DOMAIN", "pt": "/ 02 — REGRAS QUE MORAM NO DOMÍNIO" },
+    "title": { "en": "Coupon rules isolated from Spring and from persistence.", "pt": "Regras de cupom isoladas do Spring e da persistência." },
+    "items": [
+      { "title": { "en": "Composable rules", "pt": "Regras combináveis" }, "text": { "en": "Minimum order value, expiration date, maximum number of uses and single use per customer are separate rule classes, combined per coupon.", "pt": "Valor mínimo do pedido, data de validade, número máximo de usos e uso único por cliente são classes de regra separadas, combinadas em cada cupom." } },
+      { "title": { "en": "Free of the framework", "pt": "Livre do framework" }, "text": { "en": "Coupon, coupon code and validation result are plain domain objects, isolated from Spring and from persistence, with layers for interfaces, application, domain and infrastructure.", "pt": "Cupom, código do cupom e resultado da validação são objetos de domínio simples, isolados do Spring e da persistência, com camadas de interfaces, aplicação, domínio e infraestrutura." } },
+      { "title": { "en": "Tested and documented", "pt": "Testado e documentado" }, "text": { "en": "102 test cases with JUnit, Swagger UI with ready-to-run examples and seeded coupons for valid, expired and inactive scenarios.", "pt": "102 casos de teste com JUnit, Swagger UI com exemplos prontos e cupons de exemplo para os cenários válido, expirado e inativo." } }
+    ]
+  },
+  "run": {
+    "index": { "en": "/ 03 — RUN IT LOCALLY", "pt": "/ 03 — RODE LOCALMENTE" },
+    "title": { "en": "Both services, Kafka and two databases, in one command.", "pt": "Os dois serviços, o Kafka e os dois bancos, num comando." },
+    "text": { "en": "With Docker installed:", "pt": "Com o Docker instalado:" },
+    "code": "git clone https://github.com/maxeinstein-dev/Cuponomia.git\ncd Cuponomia\ndocker compose up --build",
+    "after": { "en": "Management Swagger at http://localhost:8081 · validation Swagger at http://localhost:8082 · try the MAX50 coupon", "pt": "Swagger de gestão em http://localhost:8081 · Swagger de validação em http://localhost:8082 · teste o cupom MAX50" }
+  }
+}

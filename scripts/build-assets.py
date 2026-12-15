@@ -77,6 +77,9 @@ def main():
     for icon in ["braces", "terminal", "bolt", "code", "git", "database", "lock", "bug"]:
         widths(SRC / f"head/i-{icon}.png", f"head-icon-{icon}", [160], 82, "RGBA")
 
+    # Product pages: the Dockyard settings window (the Prumo prints are copied as they are, already WebP).
+    widths(SRC / "dockyard/settings.png", "dockyard-settings", [480, 882], 82)
+
     # Project loops play the Magnific MP4s in assets/video/; only the posters are built here.
     for p in PROJECTS:
         poster(p, 440)

@@ -89,7 +89,7 @@ export const translations = {
     experienceTitle: 'Experience across both sides of the application.',
     alfamaPeriod: '2024 — PRESENT',
     fullStackRole: 'Full Stack Developer',
-    alfamaDescription: 'Lead developer of SGW, a multi-tenant SaaS (headless CMS and back-office) powering the websites of four industry-sector organizations and a real estate client. Built with AI agents in a spec, plan, TDD and review cycle: about 3,950 commits in four months, coverage at 92.6% on the API and 91.8% on the front-end, 13,358 automated tests and 91 operations documented in OpenAPI. I also created the team’s reusable skills package for AI agents and a multi-agent flow (PM, Dev, Reviewer, QA) that builds WordPress sites from Figma.',
+    alfamaDescription: 'Lead developer of SGW, a multi-tenant SaaS (headless CMS and back-office) powering the websites of four industry-sector organizations and a real estate client. Built with AI agents in a spec, plan, TDD and review cycle: about 3,950 commits in four months, 10,000+ automated tests, coverage at 92.6% on the API and 91.8% on the front-end (measured in August 2026) and 91 operations documented in OpenAPI. I also created the team’s reusable skills package for AI agents and a multi-agent flow (PM, Dev, Reviewer, QA) that builds WordPress sites from Figma.',
     internRole: 'Software Development Intern',
     innovatechPeriod: '2024 — 2025',
     innovatechDescription: 'Maintained a legacy construction management system: back-end in PHP 7 and MySQL, with stored procedures for business rules and complex data flows.',
@@ -112,7 +112,7 @@ export const translations = {
     liveAppLink: 'LIVE APP',
     demoGuideLink: 'DEMO GUIDE',
     prumoStatus: 'IN DAILY USE',
-    prumoDescription: 'Personal finance product with OFX/CSV/XLSX import, Open Finance via Pluggy, an investment portfolio, an Android app with over-the-air updates and 7,000+ automated tests. Public demo with fictitious data.',
+    prumoDescription: 'Personal finance product with OFX/CSV/XLSX import, Open Finance via Pluggy, an investment portfolio, an Android app with over-the-air updates and 9,300+ automated tests. Public demo with fictitious data.',
     prumoFig: 'FIG. 01 — PRUMO',
     prumoLinksLabel: 'Prumo links',
     strategaStatus: 'HEXAGONAL ARCHITECTURE',
@@ -133,7 +133,29 @@ export const translations = {
     dockyardLinksLabel: 'Dockyard links',
     carouselPrev: 'Previous',
     carouselNext: 'Next',
-    contactIndex: '/ 07 — CONTACT',
+    navOpenSource: "OPEN SOURCE",
+    menuOpenSource: "Open source",
+    openSourceIndex: "/ 07 — OPEN SOURCE",
+    openSourceTitle: "Open-source contributions, reviewed and merged by the maintainer.",
+    openSourceLead: "My most relevant open-source work today is in ai-memory, a Rust project that keeps coding agents' memory from one session to the next and lets one agent hand work over to another, even from a different vendor.",
+    aiMemoryDescription: "Long-term memory for coding agent CLIs, with handoff between vendors.",
+    ossStatPrs: "MERGED PULL REQUESTS",
+    ossStatStars: "STARS ON GITHUB",
+    ossStatDays: "DAYS, SEP 25 TO OCT 3, 2026",
+    ossRepoLink: "REPOSITORY",
+    ossPrsLink: "MY MERGED PRS",
+    ossListLabel: "Contributions to ai-memory",
+    ossItem1Title: "See it before you delete it",
+    ossItem1Text: "Run without confirmation, purge-project, purge-session and delete-workspace now list what would be deleted, sessions, observations and pages, and then refuse. Before, they only refused.",
+    ossItem2Title: "Imported history with the right dates",
+    ossItem2Text: "Backfill dated every imported session at import time. Now each event keeps its original time, and a repair command fixes the sessions already imported, touching only the rows that carry the bug.",
+    ossItem3Title: "A handoff that waits to be accepted",
+    ossItem3Text: "The maintainer asked for a design before any code, because the change touched the handoff contract in several places. I wrote the proposal, it was accepted, and then I implemented its first part: an option for session start to announce a pending handoff instead of claiming it.",
+    ossItem4Title: "GitHub Copilot CLI as an agent",
+    ossItem4Text: "Copilot CLI support in two PRs, split as suggested in the issue: the hooks that capture its sessions and the MCP server install.",
+    ossItem5Title: "Search in other languages and a stricter export",
+    ossItem5Text: "A configurable stopword list for full-text search, for installs in other languages, following another user's proposal. And four fixes to the OKF export, reported by a user who ran it through a strict validator.",
+    contactIndex: '/ 08 — CONTACT',
     contactTitle: 'Shall we build something worth using?',
     contactText: 'Open to conversations about software architecture, AI-driven development and new opportunities.',
     emailButton: 'SEND EMAIL',
@@ -148,7 +170,8 @@ export const translations = {
     footerDecoded: '// 0x4D415853 55454C20 … DECODED',
     footerRights: '© {year} MAXSUEL EINSTEIN',
     footerIntent: 'DESIGNED AND DEVELOPED WITH INTENTION.',
-    backToTop: 'BACK TO TOP'
+    backToTop: 'BACK TO TOP',
+    sgwCaseLink: 'Read the SGW case study'
   },
   'pt-BR': {
     htmlLang: 'pt-BR',
@@ -235,7 +258,7 @@ export const translations = {
     experienceTitle: 'Experiência nos dois lados da aplicação.',
     alfamaPeriod: '2024 — ATUAL',
     fullStackRole: 'Desenvolvedor Full Stack',
-    alfamaDescription: 'Desenvolvedor principal do SGW, SaaS multi-tenant (CMS headless e back-office) que alimenta os sites de quatro entidades do setor industrial e de um cliente do setor imobiliário. Construído com agentes de IA num ciclo de especificação, plano, TDD e revisão: cerca de 3.950 commits em quatro meses, cobertura de 92,6% na API e 91,8% no front-end, 13.358 testes automatizados e 91 operações documentadas em OpenAPI. Também criei o pacote de skills reutilizável do time para agentes de IA e um fluxo multiagente (PM, Dev, Revisor, QA) que produz sites WordPress a partir do Figma.',
+    alfamaDescription: 'Desenvolvedor principal do SGW, SaaS multi-tenant (CMS headless e back-office) que alimenta os sites de quatro entidades do setor industrial e de um cliente do setor imobiliário. Construído com agentes de IA num ciclo de especificação, plano, TDD e revisão: cerca de 3.950 commits em quatro meses, mais de 10 mil testes automatizados, cobertura de 92,6% na API e 91,8% no front-end (medida em agosto de 2026) e 91 operações documentadas em OpenAPI. Também criei o pacote de skills reutilizável do time para agentes de IA e um fluxo multiagente (PM, Dev, Revisor, QA) que produz sites WordPress a partir do Figma.',
     internRole: 'Estagiário de Desenvolvimento de Software',
     innovatechPeriod: '2024 — 2025',
     innovatechDescription: 'Manutenção de um sistema legado de gestão de obras: back-end em PHP 7 e MySQL, com procedures para regras de negócio e fluxos de dados complexos.',
@@ -258,7 +281,7 @@ export const translations = {
     liveAppLink: 'APLICAÇÃO ONLINE',
     demoGuideLink: 'GUIA DA DEMO',
     prumoStatus: 'EM USO DIÁRIO',
-    prumoDescription: 'Produto de finanças pessoais com importação de OFX/CSV/XLSX, Open Finance via Pluggy, carteira de investimentos, app Android com atualização pelo ar e mais de 7 mil testes automatizados. Demonstração pública com dados fictícios.',
+    prumoDescription: 'Produto de finanças pessoais com importação de OFX/CSV/XLSX, Open Finance via Pluggy, carteira de investimentos, app Android com atualização pelo ar e mais de 9.300 testes automatizados. Demonstração pública com dados fictícios.',
     prumoFig: 'FIG. 01 — PRUMO',
     prumoLinksLabel: 'Links do Prumo',
     strategaStatus: 'ARQUITETURA HEXAGONAL',
@@ -279,7 +302,29 @@ export const translations = {
     dockyardLinksLabel: 'Links do Dockyard',
     carouselPrev: 'Anterior',
     carouselNext: 'Próximo',
-    contactIndex: '/ 07 — CONTATO',
+    navOpenSource: "OPEN SOURCE",
+    menuOpenSource: "Open source",
+    openSourceIndex: "/ 07 — OPEN SOURCE",
+    openSourceTitle: "Contribuições open source, revisadas e mescladas pelo mantenedor.",
+    openSourceLead: "Minha contribuição open source mais relevante hoje é no ai-memory, um projeto em Rust que guarda a memória dos agentes de código de uma sessão para outra e deixa um agente passar o trabalho para outro, mesmo de fornecedor diferente.",
+    aiMemoryDescription: "Memória de longo prazo para CLIs de agentes de código, com handoff entre fornecedores.",
+    ossStatPrs: "PULL REQUESTS MESCLADOS",
+    ossStatStars: "ESTRELAS NO GITHUB",
+    ossStatDays: "DIAS, DE 25/09 A 03/10/2026",
+    ossRepoLink: "REPOSITÓRIO",
+    ossPrsLink: "MEUS PRS MESCLADOS",
+    ossListLabel: "Contribuições no ai-memory",
+    ossItem1Title: "Ver antes de apagar",
+    ossItem1Text: "Rodados sem confirmação, purge-project, purge-session e delete-workspace agora listam o que seria apagado, sessões, observações e páginas, e só então recusam. Antes eles só recusavam.",
+    ossItem2Title: "Histórico importado com a data certa",
+    ossItem2Text: "O backfill gravava toda sessão importada com a hora da importação. Agora cada evento guarda a hora original, e um comando de reparo corrige as sessões que já tinham sido importadas, mexendo só nas que têm a marca do bug.",
+    ossItem3Title: "Handoff que espera ser aceito",
+    ossItem3Text: "O mantenedor pediu o design antes do código, porque a mudança mexia no contrato de handoff em vários pontos. Escrevi a proposta, ela foi aceita e depois implementei a primeira parte: uma opção para o início da sessão só avisar que há um handoff pendente em vez de assumi-lo.",
+    ossItem4Title: "GitHub Copilot CLI como agente",
+    ossItem4Text: "Suporte ao Copilot CLI em dois PRs, divididos como sugerido na issue: os hooks que capturam as sessões dele e a instalação do servidor MCP.",
+    ossItem5Title: "Busca em outros idiomas e exportação mais estrita",
+    ossItem5Text: "Uma lista de stopwords configurável na busca de texto, para instalações em outros idiomas, a partir da proposta de outro usuário. E quatro correções na exportação OKF, apontadas por um usuário que a passou por um validador estrito.",
+    contactIndex: '/ 08 — CONTATO',
     contactTitle: 'Vamos construir algo que valha a pena usar?',
     contactText: 'Aberto a conversas sobre arquitetura de software, desenvolvimento com IA e novas oportunidades.',
     emailButton: 'ENVIAR E-MAIL',
@@ -294,23 +339,30 @@ export const translations = {
     footerDecoded: '// 0x4D415853 55454C20 … DECODIFICADO',
     footerRights: '© {year} MAXSUEL EINSTEIN',
     footerIntent: 'PROJETADO E DESENVOLVIDO COM INTENÇÃO.',
-    backToTop: 'VOLTAR AO TOPO'
+    backToTop: 'VOLTAR AO TOPO',
+    sgwCaseLink: 'Ler o case do SGW'
   }
 };
 
 export const resolveLanguage = (lang) => (translations[lang] ? lang : DEFAULT_LANGUAGE);
 
+// Inner pages (e.g. /sgw/) add their own keys on top of the shared ones.
+let extra = { en: {}, 'pt-BR': {} };
+export function registerPageTranslations(dicts) { extra = dicts; }
+const dictFor = (lang) => ({ ...translations[lang], ...(extra[lang] || {}) });
+
 export function t(lang, key, vars = {}) {
-  const text = translations[resolveLanguage(lang)][key] ?? translations[DEFAULT_LANGUAGE][key] ?? key;
+  const resolved = resolveLanguage(lang);
+  const text = dictFor(resolved)[key] ?? dictFor(DEFAULT_LANGUAGE)[key] ?? key;
   return text.replace(/\{(\w+)\}/g, (_, name) => (name in vars ? String(vars[name]) : `{${name}}`));
 }
 
 export function applyLanguage(doc, lang) {
   const resolved = resolveLanguage(lang);
-  const dict = translations[resolved];
+  const dict = dictFor(resolved);
   doc.documentElement.lang = dict.htmlLang;
-  doc.title = dict.title;
-  doc.querySelector('meta[name="description"]')?.setAttribute('content', dict.description);
+  doc.title = dict.pageTitle || dict.title;
+  doc.querySelector('meta[name="description"]')?.setAttribute('content', dict.pageDescription || dict.description);
   const year = new Date().getFullYear();
   doc.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n;

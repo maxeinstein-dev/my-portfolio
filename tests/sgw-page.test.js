@@ -1,0 +1,60 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+
+test('the SGW case page exists at /sgw/ with its own SEO', () => {
+  assert.ok(existsSync(new URL('../sgw/index.html', import.meta.url)), 'sgw/index.html');
+  const html = read('sgw/index.html');
+  assert.match(html, /<link rel="canonical" href="https:\/\/maxsueleinstein\.dev\/sgw\/"/);
+  assert.match(html, /property="og:url" content="https:\/\/maxsueleinstein\.dev\/sgw\/"/);
+  assert.match(html, /<script type="module" src="\/js\/page\.js"><\/script>/, 'uses the light page script, not the home one');
+  assert.match(read('sitemap.xml'), /https:\/\/maxsueleinstein\.dev\/sgw\//);
+});
+
+test('every text on the SGW page has English and Portuguese', async () => {
+  const { pageTranslations } = await import('../js/pages/sgw-i18n.js');
+  const { translations } = await import('../js/i18n.js');
+  const html = read('sgw/index.html');
+  const keys = new Set([...html.matchAll(/data-i18n(?:-aria-label|-alt)?="([^"]+)"/g)].map((m) => m[1]));
+  assert.ok(keys.size > 40, `found ${keys.size} keys`);
+  for (const key of keys) {
+    for (const lang of ['en', 'pt-BR']) {
+      assert.ok(key in pageTranslations[lang] || key in translations[lang], `${lang} is missing "${key}"`);
+    }
+  }
+  assert.deepEqual(Object.keys(pageTranslations['pt-BR']).sort(), Object.keys(pageTranslations.en).sort());
+});
+
+test('nothing confidential leaks into the SGW page (only the agency is named)', async () => {
+  const { pageTranslations } = await import('../js/pages/sgw-i18n.js');
+  const text = read('sgw/index.html') + JSON.stringify(pageTranslations);
+  for (const secret of [/lake ?village/i, /\bSENAI\b/, /\bSESI\b/, /\bFIES\b/, /\bIEL\b/, /sergipe/i, /gabriel/i, /cv ?wallet/i,
+    /mariadb ?10/i, /plesk/i, /sgw_tk_/, /sgw_token/, /x-health-token/i, /13[.,]358/, /1[.,]393/, /aw-senai-sgw/, /altcha|turnstile|recaptcha/i]) {
+    assert.doesNotMatch(text, secret, `confidential: ${secret}`);
+  }
+  assert.match(text, /AlfamaWeb/);
+});
+
+test('the SGW page carries the decisions the user made', async () => {
+  const { pageTranslations } = await import('../js/pages/sgw-i18n.js');
+  assert.match(pageTranslations.en.sgwMotto, /The API only grows/i);
+  assert.match(pageTranslations['pt-BR'].sgwMotto, /A API só cresce/i);
+  assert.match(pageTranslations.en.sgwRoleText, /designed .*process.*decisions.*reviewed/i);
+});
+
+test('the home Experience row for AlfamaWeb links to the SGW case', () => {
+  const home = read('index.html');
+  assert.match(home, /<a class="xp-link" href="\/sgw\/"/);
+});
+
+test('the AlfamaWeb experience uses only sourced SGW numbers: 10,000+ tests (PRs #917/#918) and the dated August coverage', async () => {
+  const { translations: t } = await import('../js/i18n.js');
+  const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(t.en.alfamaDescription, /10,000\+ automated tests/);
+  assert.match(t['pt-BR'].alfamaDescription, /mais de 10 mil testes automatizados/);
+  assert.match(t.en.alfamaDescription, /measured in August 2026/);
+  assert.match(t['pt-BR'].alfamaDescription, /medida em agosto de 2026/);
+  assert.doesNotMatch(home + JSON.stringify(t), /13[.,]358/);
+});

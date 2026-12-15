@@ -36,10 +36,10 @@ test('the Portuguese copy is actually translated (no English left behind)', () =
 test('the page links to the real product and repository URLs', () => {
   for (const url of [
     'https://prumo.maxsueleinstein.dev/demo',
-    'https://stratega.maxsueleinstein.dev/',
     'https://rende.maxsueleinstein.dev/',
-    'https://cuponomia.maxsueleinstein.dev/',
-    'https://dockyard.maxsueleinstein.dev/',
+    'https://github.com/maxeinstein-dev/Stratega',
+    'https://github.com/maxeinstein-dev/Cuponomia',
+    'https://github.com/maxeinstein-dev/Dockyard',
     'mailto:maxsueleinstein.dev@gmail.com'
   ]) {
     assert.ok(html.includes(url), `missing ${url}`);
