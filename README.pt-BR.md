@@ -22,6 +22,7 @@ O conteúdo principal foi estruturado em inglês porque estou me preparando para
 - `npm test` roda a suíte de testes (test runner nativo do Node, sem dependências).
 - `python scripts/build-assets.py` gera de novo `assets/img` e `assets/video` a partir dos exports do Figma e do Magnific em `assets-src/` (fora do git). Precisa de Pillow e ffmpeg.
 - `python scripts/build-product-pages.py` gera de novo as páginas dos produtos (`/prumo/`, `/stratega/`, `/rende/`, `/cuponomia/`, `/dockyard/`) e os textos EN/PT a partir de `content/products/*.json`. Edite o JSON, não as páginas geradas.
+- `python scripts/build-og-images.py` gera as imagens de compartilhamento (`assets/og/*.jpg`, 1200x630) a partir de `scripts/og/template.html`, com o Chrome sem janela. Rode depois de mudar o título ou os números de uma página.
 - Qualquer servidor estático serve para ver localmente, por exemplo `python -m http.server`.
 
 ## Foco Profissional

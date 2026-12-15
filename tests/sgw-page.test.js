@@ -84,3 +84,15 @@ test('the 4th SGW quality card shows the API growing 3.9x since August while cov
   assert.equal(p['pt-BR'].sgwQ4Label, 'CÓDIGO DA API DESDE AGOSTO (COBERTURA 92,6% → 95,5%)');
   assert.doesNotMatch(JSON.stringify(p) + read('sgw/index.html'), /PHPStan|PHPSTAN|BASELINE DA ANÁLISE|STATIC ANALYSIS BASELINE/);
 });
+
+test('the SGW guard count is 132 distinct guards (the table listed one guard twice), from tabela-de-guards.md @ c6dd5506e', async () => {
+  const { pageTranslations: p } = await import('../js/pages/sgw-i18n.js');
+  for (const lang of ['en', 'pt-BR']) {
+    assert.equal(p[lang].sgwStatGuardsValue, '132');
+    assert.equal(p[lang].sgwQ1Value, '132');
+  }
+  const html = read('sgw/index.html');
+  assert.match(html, /data-i18n="sgwStatGuardsValue">132</);
+  assert.match(html, /data-i18n="sgwQ1Value">132</);
+  assert.doesNotMatch(html + JSON.stringify(p), /\b133\b/);
+});
