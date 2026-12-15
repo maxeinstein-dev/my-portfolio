@@ -50,11 +50,31 @@ test('resting the mouse on the footer decodes the name by itself, without leavin
   assert.equal(shown.at(-1), 'MAXSUEL EINSTEIN');
 });
 
-test('the name stays decoded while the mouse is on the footer', () => {
+test('like the hero, the decoded name holds for a while, re-encodes and plays again while the mouse stays', () => {
+  const { clock, ctrl, shown, fullDecode } = setup();
+  ctrl.enter();
+  clock.advance(fullDecode);
+  assert.equal(ctrl.decoded, true);
+  clock.advance(DECODE_TIMING.hold - 1);
+  assert.equal(ctrl.decoded, true, 'holds long enough to read');
+  clock.advance(1 + DECODE_TIMING.step * 4);
+  assert.equal(ctrl.decoded, false, 're-encodes after the hold');
+  clock.advance(DECODE_TIMING.rest + DECODE_TIMING.step * 4);
+  assert.equal(ctrl.decoded, true, 'and decodes again');
+  assert.ok(shown.filter((t) => t === 'MAXSUEL EINSTEIN').length >= 2);
+});
+
+test('the cycle stops once the mouse leaves', () => {
   const { clock, ctrl, fullDecode } = setup();
   ctrl.enter();
-  clock.advance(fullDecode + 20000);
-  assert.equal(ctrl.decoded, true);
+  clock.advance(fullDecode);
+  ctrl.leave();
+  clock.advance(60000);
+  assert.equal(ctrl.decoded, false);
+});
+
+test('the hold is at least 3 s, so the name can be read', () => {
+  assert.ok(DECODE_TIMING.hold >= 3000);
 });
 
 test('leaving re-encodes only after a pause, and coming back in time keeps it decoded', () => {
@@ -64,7 +84,7 @@ test('leaving re-encodes only after a pause, and coming back in time keeps it de
   ctrl.leave();
   clock.advance(DECODE_TIMING.leaveDelay - 1);
   ctrl.enter();
-  clock.advance(5000);
+  clock.advance(DECODE_TIMING.hold - 1);
   assert.equal(ctrl.decoded, true);
   ctrl.leave();
   clock.advance(DECODE_TIMING.leaveDelay + DECODE_TIMING.step * 4);

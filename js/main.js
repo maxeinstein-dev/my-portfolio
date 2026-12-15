@@ -506,9 +506,11 @@ if (finePointer && !reduced) {
   // Rest the mouse anywhere on the footer: the name decodes on its own and stays while you are there.
   footer.addEventListener('pointerenter', nameDecoder.enter);
   footer.addEventListener('pointerleave', nameDecoder.leave);
+} else if (reduced) {
+  onVisible(nameBox, (v) => { if (v) nameDecoder.decodeNow(); }, { threshold: 0.6 });
 } else {
-  // Touch screens and reduced motion: decode once the name is on screen.
-  onVisible(nameBox, (v) => { if (v) setTimeout(nameDecoder.decodeNow, reduced ? 0 : 900); }, { threshold: 0.6 });
+  // Touch screens: the same loop runs while the name is on screen.
+  onVisible(nameBox, (v) => (v ? nameDecoder.enter() : nameDecoder.leave()), { threshold: 0.6, once: false });
 }
 nameBox.addEventListener('focus', nameDecoder.decodeNow);
 langListeners.push(() => setCodeLine(nameDecoder.decoded));
