@@ -22,6 +22,7 @@ The content is intentionally written in English first because I am preparing for
 - `npm test` runs the test suite (Node's built-in test runner, no dependencies).
 - `python scripts/build-assets.py` rebuilds `assets/img` and `assets/video` from the Figma and Magnific exports in `assets-src/` (not committed). It needs Pillow and ffmpeg.
 - `python scripts/build-product-pages.py` rebuilds the product pages (`/prumo/`, `/stratega/`, `/rende/`, `/cuponomia/`, `/dockyard/`) and their EN/PT texts from `content/products/*.json`. Edit the JSON, not the generated pages.
+- `python scripts/build-og-images.py` renders the share images (`assets/og/*.jpg`, 1200x630) from `scripts/og/template.html` with headless Chrome. Run it after changing a page title or its numbers.
 - Any static server works for local preview, for example `python -m http.server`.
 
 ## Professional Focus
