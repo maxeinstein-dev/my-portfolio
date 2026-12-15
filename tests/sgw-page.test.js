@@ -49,14 +49,20 @@ test('the home Experience row for AlfamaWeb links to the SGW case', () => {
   assert.match(home, /<a class="xp-link" href="\/sgw\/"/);
 });
 
-test('the AlfamaWeb experience uses only sourced SGW numbers: 10,000+ tests (PRs #917/#918) and the dated August coverage', async () => {
+test('the SGW numbers are the ones measured on 2026-12-15: 13,771 tests and 95.46% / 96.14% line coverage', async () => {
   const { translations: t } = await import('../js/i18n.js');
+  const { pageTranslations: p } = await import('../js/pages/sgw-i18n.js');
   const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(t.en.alfamaDescription, /10,000\+ automated tests/);
-  assert.match(t['pt-BR'].alfamaDescription, /mais de 10 mil testes automatizados/);
-  assert.match(t.en.alfamaDescription, /measured in August 2026/);
-  assert.match(t['pt-BR'].alfamaDescription, /medida em agosto de 2026/);
-  assert.doesNotMatch(home + JSON.stringify(t), /13[.,]358/);
+  assert.match(t.en.alfamaDescription, /13,000\+ automated tests, line coverage of about 95% on the API and 96% on the front-end \(December 2026\)/);
+  assert.match(t['pt-BR'].alfamaDescription, /mais de 13 mil testes automatizados, cobertura de linhas de cerca de 95% na API e 96% no front-end \(dezembro de 2026\)/);
+  assert.equal(p.en.sgwQ2Value, '13,000+');
+  assert.equal(p['pt-BR'].sgwQ2Value, '13.000+');
+  assert.equal(p.en.sgwQ3Value, '95% / 96%');
+  assert.equal(p['pt-BR'].sgwQ3Value, '95% / 96%');
+  assert.match(p.en.sgwQ3Label, /DECEMBER 2026/);
+  assert.match(p['pt-BR'].sgwQ3Label, /DEZEMBRO DE 2026/);
+  const all = home + JSON.stringify(t) + JSON.stringify(p) + read('sgw/index.html');
+  assert.doesNotMatch(all, /13[.,]358|10,000\+|10\.000\+|10 mil|92[.,]6|91[.,]8|August|agosto|AUGUST|AGOSTO/);
 });
 
 test('the AlfamaWeb experience matches the SGW history: about 4,100 commits and 222 API operations under contract', async () => {
