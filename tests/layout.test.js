@@ -60,3 +60,25 @@ test('the whole AlfamaWeb row opens the SGW case, not only the arrow', () => {
   assert.match(css, /\.xp-link::after \{ content: ''; position: absolute; inset: 0; \}/);
   assert.match(css, /\.xp:has\(\.xp-link:focus-visible\) \{[^}]*outline/);
 });
+
+test('on tablet and phone the hero grows with its content (the desktop max-height let the facts spill over the next section)', () => {
+  const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const tablet = css.slice(css.indexOf('@media (max-width: 1099px)'));
+  assert.match(tablet, /\.hero \{ height: auto; max-height: none; overflow: visible; border-bottom: 0; \}/);
+  assert.match(tablet, /\.facts \{ width: auto; margin: 24px 0 0; justify-self: stretch;/, 'recent Chrome applies justify-self: end outside grids and squeezed the facts to the right');
+});
+
+test('on phones the city sits behind the text, the floating tags go away and TEST is a small button next to the others', () => {
+  const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const main = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+  const phone = css.slice(css.indexOf('@media (max-width: 639px)'));
+  assert.match(phone, /\.hero-stage \{ position: absolute; inset: 0; height: auto; \}/);
+  assert.match(phone, /\.hero-field \{ display: none; \}/);
+  assert.match(phone, /\.hero-content \{ position: relative; margin-top: 0;/);
+  assert.match(phone, /\.btn-test \{ display: inline-flex; \}/);
+  assert.match(css, /\.btn-test \{ display: none;/, 'hidden outside phones');
+  assert.match(css, /\.hero\.is-passed \.btn-test \{ border-color: var\(--live\); color: var\(--ink\); \}/, 'dark text on the green PASSED button');
+  assert.match(html, /<div class="actions">[\s\S]*?<button class="btn btn-test" type="button"[^>]*><span data-i18n="testButton">TEST<\/span><\/button>[\s\S]*?<\/div>/);
+  assert.match(main, /miniTest\.addEventListener\('click', \(\) => testRun\.start\(\)\)/, 'the small button runs the same test');
+});
