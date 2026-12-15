@@ -68,17 +68,17 @@ test('on tablet and phone the hero grows with its content (the desktop max-heigh
   assert.match(tablet, /\.facts \{ width: auto; margin: 24px 0 0; justify-self: stretch;/, 'recent Chrome applies justify-self: end outside grids and squeezed the facts to the right');
 });
 
-test('on phones the city sits behind the text, the floating tags go away and TEST is a small button next to the others', () => {
+test('on phones the hero is exactly the visible screen: city behind the text, no floating tags, no TEST button (the effect needs a mouse)', () => {
   const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const main = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
   const phone = css.slice(css.indexOf('@media (max-width: 639px)'));
+  assert.match(phone, /\.hero \{ display: flex; flex-direction: column; min-height: calc\(100svh - var\(--nav-h\) - 1px\); \}/, 'the nav has a 1px border');
+  assert.match(css, /@media \(max-width: 639px\) and \(max-height: 760px\) \{[^}]*\.hero-intro \{ font-size: 14px; line-height: 21px; \}/, 'short phones (SE) still fit');
   assert.match(phone, /\.hero-stage \{ position: absolute; inset: 0; height: auto; \}/);
   assert.match(phone, /\.hero-field \{ display: none; \}/);
-  assert.match(phone, /\.hero-content \{ position: relative; margin-top: 0;/);
-  assert.match(phone, /\.btn-test \{ display: inline-flex; \}/);
-  assert.match(css, /\.btn-test \{ display: none;/, 'hidden outside phones');
-  assert.match(css, /\.hero\.is-passed \.btn-test \{ border-color: var\(--live\); color: var\(--ink\); \}/, 'dark text on the green PASSED button');
-  assert.match(html, /<div class="actions">[\s\S]*?<button class="btn btn-test" type="button"[^>]*><span data-i18n="testButton">TEST<\/span><\/button>[\s\S]*?<\/div>/);
-  assert.match(main, /miniTest\.addEventListener\('click', \(\) => testRun\.start\(\)\)/, 'the small button runs the same test');
+  assert.match(phone, /\.hero-content \{ position: relative; flex: 1; display: flex; flex-direction: column;/);
+  assert.match(phone, /\.facts \{ margin-top: auto; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/, 'facts in one compact row at the bottom');
+  assert.match(phone, /\.facts span \{ display: none; \}/);
+  assert.doesNotMatch(html + css + main, /btn-test|miniTest/, 'no TEST button on phones');
 });

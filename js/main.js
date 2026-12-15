@@ -1,5 +1,6 @@
 import { applyLanguage, resolveLanguage, t, STORAGE_KEY, DEFAULT_LANGUAGE } from './i18n.js';
 import { separateTags } from './tag-layout.js';
+import { createHeadCycle } from './head-cycle.js';
 import { buildBootTimeline, BOOT_LINES } from './boot.js';
 import { createTestRun, TEST_RUN_TIMING } from './test-run.js';
 import { formatMetric, counterFrames } from './metrics.js';
@@ -243,8 +244,6 @@ const scannerBtn = hero.querySelector('.scanner-button');
 const scannerLabel = hero.querySelector('.scanner-label');
 const scannerText = hero.querySelector('.scanner-text');
 const scannerBar = hero.querySelector('.scanner-bar i');
-const miniTest = hero.querySelector('.btn-test'); // phones: the same run from a small button next to the others
-const miniLabel = miniTest.querySelector('span');
 let tick = 0;
 
 function renderRun(state) {
@@ -255,27 +254,20 @@ function renderRun(state) {
   scene.litTarget = state.lit ? 1 : 0;
   if (!state.pointerReveal) lastPoint = null;
   scannerBtn.disabled = state.phase !== 'idle';
-  miniTest.disabled = state.phase !== 'idle';
   cancelAnimationFrame(tick);
   if (state.phase === 'idle') {
     scannerLabel.dataset.i18n = 'testButton';
     scannerLabel.textContent = t(lang, 'testButton');
     scannerText.textContent = '';
     scannerBar.style.width = '0';
-    miniLabel.dataset.i18n = 'testButton';
-    miniLabel.textContent = t(lang, 'testButton');
-    hero.style.setProperty('--run', 0);
   } else if (state.phase === 'running') {
     scannerLabel.dataset.i18n = 'testRunning';
     scannerLabel.textContent = t(lang, 'testRunning');
-    miniLabel.dataset.i18n = 'testRunning';
-    miniLabel.textContent = t(lang, 'testRunning');
     const t0 = performance.now();
     const step = (now) => {
       const p = Math.min(1, (now - t0) / TEST_RUN_TIMING.run);
       const e = 1 - (1 - p) ** 2.2;
       scannerBar.style.width = `${e * 100}%`;
-      hero.style.setProperty('--run', e);
       scannerText.textContent = t(lang, 'testProgress', { n: formatMetric(Math.round(23000 * e), {}, lang) }); // career total, not one project
       if (p < 1) tick = requestAnimationFrame(step);
     };
@@ -285,13 +277,10 @@ function renderRun(state) {
     scannerLabel.dataset.i18n = key;
     scannerLabel.textContent = t(lang, key);
     scannerText.textContent = t(lang, 'testResult');
-    miniLabel.dataset.i18n = 'testPassedShort';
-    miniLabel.textContent = t(lang, 'testPassedShort');
   }
 }
 const testRun = createTestRun({ onChange: renderRun, reducedMotion: reduced });
 scannerBtn.addEventListener('click', () => testRun.start());
-miniTest.addEventListener('click', () => testRun.start());
 langListeners.push(() => renderRun(testRun.state));
 
 /* ------------------------------------------------------------------ hero: boot console */
@@ -517,7 +506,9 @@ if (finePointer) {
   head.addEventListener('pointerenter', openHead);
   head.addEventListener('pointerleave', closeHead);
 } else {
-  head.addEventListener('click', () => (head.dataset.state === 'closed' ? openHead() : closeHead()));
+  // Touch screens have no hover: the head opens by itself after a moment on screen, and cycles while visible.
+  const headCycle = createHeadCycle({ open: openHead, close: closeHead });
+  new IntersectionObserver(([e]) => headCycle.visible(e.isIntersecting), { threshold: 0.6 }).observe(head);
 }
 head.addEventListener('focus', openHead);
 head.addEventListener('blur', closeHead);
