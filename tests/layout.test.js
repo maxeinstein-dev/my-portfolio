@@ -82,7 +82,8 @@ test('on tablets and phones the hero is exactly the visible screen: city behind 
   assert.match(tablet, /\.hero-side \{ max-width: 640px; margin-top: 24px; margin-bottom: 32px; \}/, 'readable line length');
   const phone = css.slice(css.indexOf('@media (max-width: 639px)', tabletStart));
   assert.match(phone, /\.facts \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/, 'phones: facts in one compact row');
-  assert.match(phone, /\.facts span \{ display: none; \}/);
+  assert.match(phone, /\.facts span \{ font-size: 11px; line-height: 15px; \}/, 'phones keep the fact descriptions, smaller');
+  assert.match(css, /@media \(max-width: 639px\) and \(max-height: 700px\) \{\s*\.facts span \{ display: none; \}/, 'only very short phones (SE, 360x640) drop them to fit one screen');
   assert.match(phone, /\.hero-content > \.eyebrow \{ margin-top: 0; \}/, 'phones keep the text at the top');
   assert.match(css, /@media \(max-width: 639px\) and \(max-height: 760px\) \{[^}]*\.hero-intro \{ font-size: 14px; line-height: 21px; \}/, 'short phones (SE) still fit');
   assert.doesNotMatch(css, /^  \.(tag|scanner)[^{]*\{ [^}]*var\(--c[xy]\)/m, 'no compact positions left for tags that are hidden');

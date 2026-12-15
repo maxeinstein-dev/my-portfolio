@@ -545,7 +545,7 @@ h2 { font: 800 52px/56px var(--f-display); letter-spacing: -1.5px; font-variatio
   .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
   .facts li { gap: 8px; }
   .facts b { font-size: 9px; line-height: 13px; letter-spacing: .6px; }
-  .facts span { display: none; }
+  .facts span { font-size: 11px; line-height: 15px; }
   .boot { font-size: 12px; line-height: 20px; }
 
   .marquee { height: 56px; }
@@ -758,4 +758,9 @@ h2 { font: 800 52px/56px var(--f-display); letter-spacing: -1.5px; font-variatio
   .hero-side { margin-bottom: 16px; }
   .hero-content .actions { gap: 10px; }
   .hero-content .actions .btn { padding-block: 13px; }
+}
+
+/* Very short phones (iPhone SE, 360x640): the fact descriptions go, so the hero still fits one screen. */
+@media (max-width: 639px) and (max-height: 700px) {
+  .facts span { display: none; }
 }
