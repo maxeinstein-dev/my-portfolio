@@ -1,0 +1,30 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { formatMetric, counterFrames } from '../js/metrics.js';
+import { scrambleSteps, ENCODED_NAME, DECODED_NAME } from '../js/decode.js';
+
+test('integer metrics use thousands separators per language', () => {
+  assert.equal(formatMetric(13358, { decimals: 0 }, 'en'), '13,358');
+  assert.equal(formatMetric(13358, { decimals: 0 }, 'pt-BR'), '13.358');
+});
+
+test('percent metrics keep one decimal and the % sign', () => {
+  assert.equal(formatMetric(92.6, { decimals: 1, suffix: '%' }, 'en'), '92.6%');
+  assert.equal(formatMetric(92.6, { decimals: 1, suffix: '%' }, 'pt-BR'), '92,6%');
+});
+
+test('the counter climbs in five steps (0 → final), like the Figma Step 0–4 set', () => {
+  const frames = counterFrames(3950);
+  assert.equal(frames.length, 5);
+  assert.equal(frames[0], 0);
+  assert.equal(frames[4], 3950);
+  for (let i = 1; i < frames.length; i += 1) assert.ok(frames[i] > frames[i - 1]);
+});
+
+test('the name decode goes through three scramble steps before the real name', () => {
+  const steps = scrambleSteps();
+  assert.equal(steps.length, 5);
+  assert.equal(steps[0], ENCODED_NAME);
+  assert.equal(steps[4], DECODED_NAME);
+  for (const s of steps) assert.equal([...s].length, [...DECODED_NAME].length, `"${s}" keeps one line`);
+});

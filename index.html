@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio of Maxsuel Einstein, a software developer focused on system architecture and AI-driven development: multi-tenant SaaS, APIs, TDD and published projects in PHP, TypeScript, Java and Rust.">
-  <meta name="theme-color" content="#07111f">
+  <meta name="theme-color" content="#070b13">
   <title>Maxsuel Einstein — Software Developer</title>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJ4RWJPXRF"></script>
   <script>
@@ -22,10 +22,11 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307111f'/%3E%3Cpath d='M14 44V20h7l11 14 11-14h7v24h-8V32L32 45 22 32v12z' fill='%235eead4'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Doto:wght@900&family=Geist:wght@400;500&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3f0e8'/%3E%3Ctext x='8' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%23070b13'%3Eme%3C/text%3E%3Crect x='54' y='54' width='10' height='10' fill='%234272f5'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/img/city-pixel-1600.webp" imagesrcset="assets/img/city-pixel-800.webp 800w, assets/img/city-pixel-1600.webp 1600w" imagesizes="100vw">
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <script type="module" src="js/main.js"></script>
   <link rel="canonical" href="https://maxsueleinstein.dev/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="website" />
@@ -48,182 +49,445 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Maxsuel Einstein", "url": "https://maxsueleinstein.dev/", "inLanguage": ["en", "pt-BR"]}</script>
 </head>
 <body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M4.67 4.67h6.66v6.66M4.67 11.33l6.66-6.66" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M22 17.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/></g></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></g></symbol>
+    <symbol id="i-github" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M12.5 18.33V15a3.9 3.9 0 0 0-.83-2.92c2.5 0 5-1.66 5-4.58a4.5 4.5 0 0 0-.84-2.92 4.4 4.4 0 0 0 0-2.91s-.83 0-2.5 1.25a10.8 10.8 0 0 0-6.66 0C5 1.67 4.17 1.67 4.17 1.67a4.4 4.4 0 0 0 0 2.91 4.5 4.5 0 0 0-.84 2.92c0 2.92 2.5 4.58 5 4.58a3.9 3.9 0 0 0-.83 2.92v3.33"/><path d="M7.5 15c-3.76 1.67-4.17-1.67-5.83-1.67"/></g></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M13.33 6.67a5 5 0 0 1 5 5v5.83H15v-5.83a1.67 1.67 0 0 0-3.33 0v5.83H8.33v-5.83a5 5 0 0 1 5-5zM1.67 7.5H5v10H1.67z"/><circle cx="3.33" cy="3.33" r="1.67"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><rect x="1.67" y="3.33" width="16.67" height="13.33" rx="1.67"/><path d="M18.33 5.83l-7.47 4.75a1.6 1.6 0 0 1-1.72 0L1.67 5.83"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+  </svg>
+
   <a class="skip-link" href="#content" data-i18n="skipLink">Skip to content</a>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Go to the beginning" data-i18n-aria-label="brandLabel">ME<span>.</span></a>
-    <nav id="menu" aria-label="Primary navigation" data-i18n-aria-label="navLabel">
-      <a href="#about" data-i18n="navAbout">About</a>
-      <a href="#experience" data-i18n="navExperience">Experience</a>
-      <a href="#projects" data-i18n="navProjects">Projects</a>
-      <a class="nav-cta" href="mailto:maxsueleinstein.dev@gmail.com"><span data-i18n="navContact">Contact</span> <span aria-hidden="true">↗</span></a>
-    </nav>
-    <div class="header-actions">
-      <div class="language-switch" role="group" aria-label="Language selector" data-i18n-aria-label="languageSelector">
-        <button class="language-option" type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button class="language-option" type="button" data-lang="pt-BR" aria-pressed="false">PT</button>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#home" aria-label="Maxsuel Einstein, back to the top" data-i18n-aria-label="brandLabel">
+        <span class="logo-mark" aria-hidden="true">me<sup>2</sup><i></i></span>
+        <span class="logo-text"><strong>Maxsuel Einstein</strong><small data-i18n="brandRole">SOFTWARE ENGINEER · ARACAJU</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation" data-i18n-aria-label="navLabel">
+        <a class="nav-link" href="#about"><i aria-hidden="true"></i><span data-i18n="navAbout">ABOUT</span></a>
+        <a class="nav-link" href="#experience"><i aria-hidden="true"></i><span data-i18n="navExperience">EXPERIENCE</span></a>
+        <a class="nav-link" href="#projects"><i aria-hidden="true"></i><span data-i18n="navProjects">PROJECTS</span></a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang" role="group" aria-label="Language selector" data-i18n-aria-label="languageSelector">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="pt-BR" aria-pressed="false">PT</button>
+        </div>
+        <a class="btn btn-primary nav-cta" href="#contact"><span data-i18n="navContact">CONTACT</span><svg><use href="#i-arrow"/></svg></a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-i18n-aria-label="menuOpen">
+          <svg class="menu-icon-open"><use href="#i-menu"/></svg><svg class="menu-icon-close"><use href="#i-close"/></svg>
+        </button>
       </div>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-i18n="menuButton">Menu</button>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <nav class="menu-links" aria-label="Primary navigation" data-i18n-aria-label="navLabel">
+        <a href="#about"><small>01</small><span data-i18n="menuAbout">About</span><svg><use href="#i-arrow"/></svg></a>
+        <a href="#experience"><small>02</small><span data-i18n="menuExperience">Experience</span><svg><use href="#i-arrow"/></svg></a>
+        <a href="#projects"><small>03</small><span data-i18n="menuProjects">Projects</span><svg><use href="#i-arrow"/></svg></a>
+        <a href="#contact"><small>04</small><span data-i18n="menuContact">Contact</span><svg><use href="#i-arrow"/></svg></a>
+      </nav>
+      <div class="menu-footer">
+        <div class="lang" role="group" aria-label="Language selector" data-i18n-aria-label="languageSelector">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="pt-BR" aria-pressed="false">PT</button>
+        </div>
+        <a class="btn btn-primary" href="#contact"><span data-i18n="navContact">CONTACT</span><svg><use href="#i-arrow"/></svg></a>
+        <div class="socials">
+          <a class="icon-btn" href="https://github.com/maxeinstein-dev" target="_blank" rel="noreferrer" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+          <a class="icon-btn" href="https://linkedin.com/in/maxsuel-einstein" target="_blank" rel="noreferrer" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+          <a class="icon-btn" href="mailto:maxsueleinstein.dev@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
     </div>
   </header>
 
   <main id="content">
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> <span data-i18n="heroEyebrow">Software · Architecture · AI-driven development</span></p>
-        <h1 id="hero-title"><span data-i18n="heroTitleBefore">Solid code, from</span> <em data-i18n="heroTitleEmphasis">domain</em> <span data-i18n="heroTitleAfter">to interface.</span></h1>
-        <p class="hero-text" data-i18n="heroText">I am Maxsuel Einstein, a software developer with Full Stack experience. My work is the design of the system: layers, API contracts, data isolation and tests that hold the rules. I build with AI agents through a process that keeps quality under control, and I treat the language as a tool, with projects shipped in PHP, TypeScript, Java and Rust.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projects" data-i18n="heroPrimary">Explore projects</a>
-          <a class="button button-ghost" href="#about" data-i18n="heroSecondary">More about me</a>
+    <!-- HERO — Pixel City -->
+    <section class="hero" id="home" aria-labelledby="hero-title" data-phase="boot">
+      <div class="hero-stage" role="img" aria-label="Night city in pixels. Move the pointer to reveal the real photo." data-i18n-aria-label="heroSceneLabel">
+        <canvas class="hero-canvas" aria-hidden="true"
+          data-pixel="assets/img/city-pixel-800.webp 800w, assets/img/city-pixel-1600.webp 1600w"
+          data-sharp="assets/img/city-sharp-800.webp 800w, assets/img/city-sharp-1600.webp 1600w"></canvas>
+        <div class="hero-scanlines" aria-hidden="true"></div>
+        <div class="hero-flash" aria-hidden="true"></div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-tags" aria-hidden="true">
+          <span class="tag" style="--x:4.25%;--y:45.6%;--cx:5.1%;--cy:36%" data-i18n="tagDomain">DOMAIN LAYER ✓</span>
+          <span class="tag" style="--x:56.25%;--y:41.6%;--cx:5.1%;--cy:58%" data-i18n="tagTests">13,358 TESTS</span>
+          <span class="tag tag-wide" style="--x:59.5%;--y:55.1%" data-i18n="tagOpenapi">OPENAPI · 91 OPS</span>
+          <span class="tag tag-wide" style="--x:47.5%;--y:64.7%" data-i18n="tagCoverage">92.6% API COVERAGE</span>
+          <span class="tag" style="--x:15.9%;--y:62.6%;--cx:58%;--cy:56%" data-i18n="tagFlaky">0 FLAKY</span>
+          <span class="tag tag-wide" style="--x:72.25%;--y:50.7%" data-i18n="tagTrunk">TRUNK-BASED</span>
+        </div>
+        <div class="scanner" style="--x:30.06%;--y:36.6%;--cx:58%;--cy:26%">
+          <span class="tag scanner-tag" data-i18n="tagContract">API CONTRACT ✓</span>
+          <button class="scanner-button" type="button" aria-label="Run the simulated test suite" data-i18n-aria-label="testScannerLabel"><span class="scanner-label" data-i18n="testButton">TEST</span></button>
+          <div class="scanner-result" aria-live="polite">
+            <div class="scanner-bar"><i></i></div>
+            <span class="scanner-text"></span>
+          </div>
         </div>
       </div>
-      <div class="hero-panel" aria-label="Professional summary" data-i18n-aria-label="heroPanelLabel">
-        <p class="panel-number">01</p>
-        <div class="code-window" aria-hidden="true">
-          <div class="window-bar"><i></i><i></i><i></i></div>
-          <pre><code><b>const</b> developer = {
-  name: <span>"Maxsuel"</span>,
-  path: <span>"Software Engineering"</span>,
-  focus: [
-    <span data-i18n="codeFocusArchitecture">"Architecture"</span>,
-    <span data-i18n="codeFocusAi">"AI-driven development"</span>,
-    <span data-i18n="codeFocusQuality">"Tests that hold the rules"</span>
+
+      <div class="hero-content">
+        <p class="eyebrow"><i aria-hidden="true"></i><span data-i18n="heroEyebrow">SOFTWARE · ARCHITECTURE · AI-DRIVEN DEVELOPMENT</span></p>
+        <h1 id="hero-title"><span data-i18n="heroTitleBefore">Solid code, from</span> <em data-i18n="heroTitleEmphasis">domain</em> <span data-i18n="heroTitleAfter">to interface.</span></h1>
+        <div class="hero-side">
+          <p class="hero-intro" data-i18n="heroText">Full Stack developer who designs systems around layers, API contracts, data isolation and tests that enforce the rules. I build with AI agents under a quality-control process, with projects shipped in PHP, TypeScript, Java and Rust.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects"><span data-i18n="heroPrimary">EXPLORE PROJECTS</span><svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-secondary" href="#about"><span data-i18n="heroSecondary">MORE ABOUT ME</span><svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <ul class="facts">
+          <li><svg aria-hidden="true"><use href="#i-layers"/></svg><b data-i18n="factLayered">LAYERED</b><span data-i18n="factLayeredText">Domain apart from framework</span></li>
+          <li><svg aria-hidden="true"><use href="#i-shield"/></svg><b data-i18n="factTested">TESTED</b><span data-i18n="factTestedText">13,358 automated tests</span></li>
+          <li><svg aria-hidden="true"><use href="#i-cpu"/></svg><b data-i18n="factAi">SUPERVISED AI</b><span data-i18n="factAiText">Spec, plan, TDD, review</span></li>
+        </ul>
+      </div>
+
+      <div class="boot" aria-hidden="true">
+        <div class="boot-numbers"></div>
+        <pre class="boot-term"></pre>
+        <button class="boot-skip" type="button" data-i18n="bootSkip">SKIP INTRO ›</button>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" role="img" aria-label="Technologies: PHP, TypeScript, Java, Rust, DDD, TDD, OpenAPI, Docker, CI/CD, multi-tenant SaaS" data-i18n-aria-label="marqueeLabel">
+      <div class="marquee-track" aria-hidden="true">
+        <span>PHP + TYPESCRIPT + JAVA + RUST + DDD + TDD + OPENAPI + DOCKER + CI/CD + MULTI-TENANT SAAS +&nbsp;</span><span>PHP + TYPESCRIPT + JAVA + RUST + DDD + TDD + OPENAPI + DOCKER + CI/CD + MULTI-TENANT SAAS +&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- CODE STAGE -->
+    <section class="code-stage section" aria-labelledby="code-title">
+      <div class="container code-grid">
+        <div class="code-copy reveal">
+          <p class="eyebrow"><i aria-hidden="true"></i><span data-i18n="codeIndex">/ 02 — DEVELOPER.TS</span></p>
+          <h2 id="code-title" data-i18n="codeTitle">Architecture. AI-driven development. Tests that hold the rules.</h2>
+          <p class="lead" data-i18n="codeText">Name, path and focus — compiled live. The editor types the profile line by line and loops, like a commit that never stops.</p>
+          <p class="code-hint"><code>$ npm run profile</code> <span data-i18n="codeHint"># typing…</span></p>
+        </div>
+        <div class="code-scroll reveal">
+          <div class="code-window">
+            <div class="code-bar"><i></i><i></i><i></i><span>developer.ts</span><b class="code-status" data-i18n="codeTyping">● TYPING</b></div>
+            <div class="code-body">
+              <ol class="code-lines" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li></ol>
+              <pre class="code-text"><code><span class="k">const</span> developer = {
+  <span class="p">name</span>: <span class="s">"Maxsuel"</span>,
+  <span class="p">path</span>: <span class="s" data-i18n="codePath">"Software Engineering"</span>,
+  <span class="p">focus</span>: [
+    <span class="s" data-i18n="codeFocusArchitecture">"Architecture"</span>,
+    <span class="s" data-i18n="codeFocusAi">"AI-driven development"</span>,
+    <span class="s" data-i18n="codeFocusQuality">"Tests that hold the rules"</span>
   ]
 };</code></pre>
-        </div>
-        <p class="panel-caption" data-i18n="heroCaption">Aracaju, Brazil · open to the world</p>
-      </div>
-    </section>
-
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <p class="section-index" data-i18n="aboutIndex">02 / ABOUT</p>
-      <div class="section-grid">
-        <h2 id="about-title" data-i18n="aboutTitle">I build software with more than the next delivery in mind.</h2>
-        <div class="about-copy">
-          <p data-i18n="aboutParagraphOne">My path started in web development and evolved into Full Stack work. I have worked on custom systems, educational platforms, and a legacy construction management system, using PHP, Laravel, MySQL, and business rules processed through stored procedures.</p>
-          <p data-i18n="aboutParagraphTwo">Today my focus is the big picture: how the system is split, what each layer is allowed to do and how it evolves without breaking whoever depends on it. I develop with AI agents in a fixed cycle of spec, plan, TDD and adversarial review, with context and skills written to work across tools and LLMs, and I turn architecture rules into tests so they cannot come back in silence.</p>
-          <div class="skills" aria-label="Technologies and skills" data-i18n-aria-label="skillsLabel">
-            <span data-i18n="skillAiAgents">AI agents</span><span data-i18n="skillContext">Context engineering</span><span data-i18n="skillSpecDriven">Spec-driven development</span><span data-i18n="architectureSkill">Architecture</span><span>Multi-tenant SaaS</span><span>DDD</span><span>TDD</span><span>OpenAPI</span><span>CI/CD</span><span>Docker</span><span>PHP</span><span>TypeScript</span><span>Java</span><span>Rust</span>
+            </div>
+            <div class="code-foot"><span>TYPESCRIPT · UTF-8</span><span class="code-pos">LN 9, COL 3</span></div>
           </div>
         </div>
+        <p class="code-swipe" data-i18n="codeSwipe">← SWIPE TO READ THE FILE →</p>
       </div>
     </section>
 
-    <section class="section experience" id="experience" aria-labelledby="experience-title">
-      <p class="section-index" data-i18n="experienceIndex">03 / EXPERIENCE</p>
-      <div class="section-grid">
-        <h2 id="experience-title" data-i18n="experienceTitle">Experience across both sides of the application.</h2>
-        <div class="timeline">
-          <article>
-            <div><p data-i18n="alfamaPeriod">2024 — present</p><span>AlfamaWeb</span></div>
-            <div><h3 data-i18n="fullStackRole">Full Stack Developer</h3><p data-i18n="alfamaDescription">Lead developer of SGW, a multi-tenant SaaS platform (headless CMS and back-office) that powers the websites of four industry-sector organizations and a real estate client. Built with AI agents in a spec, plan, TDD and review cycle: about 3,950 commits in four months, test coverage raised to 92.6% on the API and 91.8% on the front-end, from 2,566 automated tests at the end of the first phase to 13,358 today, 91 API operations documented in OpenAPI and the legacy content migrated with the real dumps as load tests (up to 1,393 media files per portal, images optimized from 1.3 GB to 230 MB). I also created the team skills package for AI agents, reusable across LLMs, and a multi-agent flow (PM, Dev, Reviewer and QA) on OpenBot that builds WordPress sites from Figma.</p></div>
-          </article>
-          <article>
-            <div><p>2024 — 2025</p><span>Innovatech Duo</span></div>
-            <div><h3 data-i18n="internRole">Software Development Intern</h3><p data-i18n="innovatechDescription">Maintenance of a legacy construction management system, Back-end work with PHP 7 and MySQL, and creation of stored procedures for business rules and complex data flows.</p></div>
-          </article>
-          <article>
-            <div><p>2023 — 2024</p><span>EducAZ</span></div>
-            <div><h3 data-i18n="educazRole">Full Stack Developer</h3><p data-i18n="educazDescription">Maintenance of educational platforms, bug fixing, and Back-end development with PHP, Laravel, and SQL databases.</p></div>
-          </article>
+    <!-- ABOUT -->
+    <section class="about section paper" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow"><i aria-hidden="true"></i><span data-i18n="aboutIndex">/ 03 — ABOUT</span></p>
+          <h2 id="about-title" data-i18n="aboutTitle">I build software with more than the next delivery in mind.</h2>
+        </header>
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p class="lead" data-i18n="aboutParagraphOne">I started in web development and grew into Full Stack — custom systems, educational platforms and a legacy construction management system in PHP, Laravel and MySQL, with business rules in stored procedures.</p>
+            <p class="lead" data-i18n="aboutParagraphTwo">Today I focus on how systems are split, what each layer is responsible for, and how they evolve without breaking whoever depends on them. I work with AI agents in a cycle of spec, plan, TDD and adversarial review, with context and skills that work across tools and LLMs, and I turn architecture rules into tests so they cannot come back in silence.</p>
+            <ul class="chips" aria-label="Technologies and skills" data-i18n-aria-label="skillsLabel">
+              <li class="chip" data-i18n="skillAiAgents">AI AGENTS</li><li class="chip" data-i18n="skillContext">CONTEXT ENGINEERING</li><li class="chip" data-i18n="skillSpecDriven">SPEC-DRIVEN DEVELOPMENT</li><li class="chip" data-i18n="architectureSkill">ARCHITECTURE</li><li class="chip">MULTI-TENANT SAAS</li><li class="chip">DDD</li><li class="chip">TDD</li><li class="chip">OPENAPI</li><li class="chip">CI/CD</li><li class="chip">DOCKER</li><li class="chip">PHP</li><li class="chip">TYPESCRIPT</li><li class="chip">JAVA</li><li class="chip">RUST</li>
+            </ul>
+          </div>
+          <div class="metrics-wrap reveal">
+            <ul class="metrics carousel" aria-label="Numbers from the SGW platform" data-i18n-aria-label="metricsLabel" data-pager="metrics-pager">
+              <li class="metric" data-value="3950" data-decimals="0"><span class="metric-label" data-i18n="metricCommits">COMMITS IN FOUR MONTHS</span><b class="metric-value">3,950</b><span class="metric-bar"><i></i></span></li>
+              <li class="metric" data-value="92.6" data-decimals="1" data-suffix="%"><span class="metric-label" data-i18n="metricApiCoverage">API TEST COVERAGE</span><b class="metric-value">92.6%</b><span class="metric-bar"><i></i></span></li>
+              <li class="metric" data-value="91.8" data-decimals="1" data-suffix="%"><span class="metric-label" data-i18n="metricFrontCoverage">FRONT-END COVERAGE</span><b class="metric-value">91.8%</b><span class="metric-bar"><i></i></span></li>
+              <li class="metric" data-value="13358" data-decimals="0"><span class="metric-label" data-i18n="metricTests">AUTOMATED TESTS</span><b class="metric-value">13,358</b><span class="metric-bar"><i></i></span></li>
+              <li class="metric" data-value="91" data-decimals="0"><span class="metric-label" data-i18n="metricOpenapi">OPENAPI OPERATIONS</span><b class="metric-value">91</b><span class="metric-bar"><i></i></span></li>
+              <li class="metric" data-value="1393" data-decimals="0"><span class="metric-label" data-i18n="metricMedia">MEDIA FILES CATALOGUED</span><b class="metric-value">1,393</b><span class="metric-bar"><i></i></span></li>
+            </ul>
+            <div class="pager" id="metrics-pager" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section projects" id="projects" aria-labelledby="projects-title">
-      <div class="projects-heading">
-        <div><p class="section-index" data-i18n="projectsIndex">04 / PROJECTS</p><h2 id="projects-title" data-i18n="projectsTitle">Personal projects</h2></div>
-        <p data-i18n="projectsIntro">What I build outside work, published and in use. Each one exercises a different architecture.</p>
-      </div>
-      <div class="project-grid">
-        <article class="project-card featured">
-          <div class="project-top"><span data-i18n="prumoStatus">In daily use</span><span>01</span></div>
-          <div>
-            <p class="project-type" data-i18n="prumoType">Personal finance product</p>
-            <h3>Prumo</h3>
-            <p data-i18n="prumoDescription">A personal finance product that grew out of Stratega, Rende and a fork of the open source Recta into a project of its own, with a new name: OFX, CSV and XLSX statement import with deduplication, Open Finance via Pluggy, an investment portfolio, an Android app with over-the-air updates, more than 7,000 automated tests (API and app) and a public demo with fictitious data.</p>
-            <ul aria-label="Technologies" data-i18n-aria-label="technologiesLabel"><li>TypeScript</li><li>Fastify</li><li>Prisma</li><li>PostgreSQL</li><li>React</li><li>Capacitor</li></ul>
-          </div>
-          <div class="project-links" aria-label="Prumo project links" data-i18n-aria-label="prumoLinksLabel">
-            <a href="https://prumo.maxsueleinstein.dev/demo" target="_blank" rel="noreferrer"><span data-i18n="liveDemoLink">Live demo</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://prumo.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span data-i18n="productPageLink">Product page</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/maxeinstein-dev/prumo-backend" target="_blank" rel="noreferrer"><span data-i18n="backendRepoLink">Back-end repo</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/maxeinstein-dev/prumo-frontend" target="_blank" rel="noreferrer"><span data-i18n="frontendRepoLink">Front-end repo</span> <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="project-card next-project">
-          <div class="project-top"><span data-i18n="projectStatus">Product page</span><span>02</span></div>
-          <div>
-            <p class="project-type" data-i18n="projectType">Hexagonal architecture</p>
-            <h3>Stratega</h3>
-            <p data-i18n="strategaDescription">A financial planning API with multi-currency wallets, dashboards, savings goals, group expenses with suggested settlement transfers and recurring entries, keeping the domain apart from the framework.</p>
-            <ul aria-label="Technologies" data-i18n-aria-label="technologiesLabel"><li>Java 25</li><li>Spring Boot 4</li><li>JWT</li><li data-i18n="architectureSkill">Architecture</li></ul>
-          </div>
-          <div class="project-links" aria-label="Stratega links" data-i18n-aria-label="strategaLinksLabel">
-            <a href="https://stratega.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span data-i18n="productPageLink">Product page</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/maxeinstein-dev/Stratega" target="_blank" rel="noreferrer"><span data-i18n="backendRepoLink">Back-end repo</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/maxeinstein-dev/Stratega-Front" target="_blank" rel="noreferrer"><span data-i18n="frontendRepoLink">Front-end repo</span> <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="project-card">
-          <div class="project-top"><span data-i18n="rendeStatus">Live</span><span>03</span></div>
-          <div>
-            <p class="project-type" data-i18n="rendeType">Investment comparator</p>
-            <h3>Rende</h3>
-            <p data-i18n="rendeDescription">Compares fixed income net of tax under the Focus bulletin scenarios, with a portfolio view, monthly income goals and stocks with market data from brapi. Runs on Cloudflare Pages Functions with Workers KV.</p>
-            <ul aria-label="Technologies" data-i18n-aria-label="technologiesLabel"><li>React</li><li>TypeScript</li><li>Cloudflare Pages Functions</li><li>Workers KV</li></ul>
-          </div>
-          <div class="project-links" aria-label="Rende project links" data-i18n-aria-label="rendeLinksLabel">
-            <a href="https://rende.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span data-i18n="liveAppLink">Live app</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/maxeinstein-dev/onde-investir" target="_blank" rel="noreferrer"><span data-i18n="githubRepoLink">GitHub repo</span> <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="project-card next-project">
-          <div class="project-top"><span data-i18n="cuponomiaStatus">Product page</span><span>04</span></div>
-          <div>
-            <p class="project-type" data-i18n="cuponomiaType">Event-driven microservices</p>
-            <h3>Cuponomia</h3>
-            <p data-i18n="cuponomiaDescription">A coupon platform split into management and checkout validation services, each with its own database, Kafka events keeping a local projection and coupon rules isolated from Spring and persistence. Swagger examples ready for hands-on review.</p>
-            <ul aria-label="Technologies" data-i18n-aria-label="technologiesLabel"><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>PostgreSQL</li><li>Swagger</li></ul>
-          </div>
-          <div class="project-links" aria-label="Cuponomia links" data-i18n-aria-label="cuponomiaLinksLabel">
-            <a href="https://cuponomia.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span data-i18n="productPageLink">Product page</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/maxeinstein-dev/Cuponomia" target="_blank" rel="noreferrer"><span data-i18n="githubRepoLink">GitHub repo</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/maxeinstein-dev/Cuponomia/blob/master/docs/DEMO_GUIDE.md" target="_blank" rel="noreferrer"><span data-i18n="demoGuideLink">Demo guide</span> <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="project-card featured">
-          <div class="project-top"><span data-i18n="dockyardStatus">Release 1.1.1</span><span>05</span></div>
-          <div>
-            <p class="project-type" data-i18n="dockyardType">Desktop app</p>
-            <h3>Dockyard</h3>
-            <p data-i18n="dockyardDescription">A Windows desktop app that takes the place of the taskbar, with pinned apps, live previews, workspaces, widgets and a launcher. 12 ADRs, 34 specs, end-to-end tests and signed automatic updates.</p>
-            <ul aria-label="Technologies" data-i18n-aria-label="technologiesLabel"><li>Rust</li><li>Tauri 2</li><li>React</li><li>TypeScript</li><li>SQLite</li></ul>
-          </div>
-          <div class="project-links" aria-label="Dockyard project links" data-i18n-aria-label="dockyardLinksLabel">
-            <a href="https://dockyard.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span data-i18n="productPageLink">Product page</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/maxeinstein-dev/Dockyard" target="_blank" rel="noreferrer"><span data-i18n="githubRepoLink">GitHub repo</span> <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
+    <!-- EXPERIENCE -->
+    <section class="experience section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow"><i aria-hidden="true"></i><span data-i18n="experienceIndex">/ 04 — EXPERIENCE</span></p>
+          <h2 id="experience-title" data-i18n="experienceTitle">Experience across both sides of the application.</h2>
+        </header>
+        <ol class="timeline">
+          <li class="xp reveal">
+            <p class="xp-period" data-i18n="alfamaPeriod">2024 — PRESENT</p>
+            <div class="xp-role"><h3 data-i18n="fullStackRole">Full Stack Developer</h3><p>ALFAMAWEB</p></div>
+            <p class="xp-text" data-i18n="alfamaDescription">Lead developer of SGW, a multi-tenant SaaS (headless CMS and back-office) powering the websites of four industry-sector organizations and a real estate client. Built with AI agents in a spec, plan, TDD and review cycle: about 3,950 commits in four months, coverage at 92.6% on the API and 91.8% on the front-end, 13,358 automated tests and 91 operations documented in OpenAPI. I also created the team’s reusable skills package for AI agents and a multi-agent flow (PM, Dev, Reviewer, QA) that builds WordPress sites from Figma.</p>
+            <svg class="xp-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </li>
+          <li class="xp reveal">
+            <p class="xp-period" data-i18n="innovatechPeriod">2024 — 2025</p>
+            <div class="xp-role"><h3 data-i18n="internRole">Software Development Intern</h3><p>INNOVATECH DUO</p></div>
+            <p class="xp-text" data-i18n="innovatechDescription">Maintained a legacy construction management system: back-end in PHP 7 and MySQL, with stored procedures for business rules and complex data flows.</p>
+            <svg class="xp-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </li>
+          <li class="xp reveal">
+            <p class="xp-period" data-i18n="educazPeriod">2023 — 2024</p>
+            <div class="xp-role"><h3 data-i18n="educazRole">Full Stack Developer</h3><p>EDUCAZ</p></div>
+            <p class="xp-text" data-i18n="educazDescription">Maintained educational platforms and fixed bugs, with back-end in PHP, Laravel and SQL databases.</p>
+            <svg class="xp-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="contact" aria-labelledby="contact-title">
-      <p class="section-index" data-i18n="contactIndex">05 / CONTACT</p>
-      <h2 id="contact-title" data-i18n="contactTitle">Shall we build something worth using?</h2>
-      <p data-i18n="contactText">I am open to conversations about software architecture, AI-driven development and new opportunities.</p>
-      <div class="hero-actions contact-actions">
-        <a class="button button-primary" href="mailto:maxsueleinstein.dev@gmail.com"><span data-i18n="emailButton">Send email</span> <span aria-hidden="true">↗</span></a>
-        <a class="button button-ghost" href="https://linkedin.com/in/maxsuel-einstein" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a class="button button-ghost" href="https://github.com/maxeinstein-dev" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    <!-- DEVICE PARALLAX -->
+    <section class="device" aria-labelledby="device-title">
+      <header class="device-header" data-depth="0.9">
+        <p class="device-index" data-i18n="deviceIndex">/ 05 — FROM CODE TO SCREEN</p>
+        <h2 id="device-title" data-i18n="deviceTitle">Layers, contracts and tests.</h2>
+      </header>
+      <div class="device-stage">
+        <div class="device-art" data-depth="0.6">
+          <div class="device-photo">
+          <picture>
+            <source type="image/webp" srcset="assets/img/desk-laptop-800.webp 800w, assets/img/desk-laptop-1400.webp 1400w, assets/img/desk-laptop-2400.webp 2400w" sizes="(min-width: 1100px) 120vw, 200vw">
+            <img class="device-desk" src="assets/img/desk-laptop-1400.webp" width="1400" height="792" alt="Laptop on a desk showing this portfolio’s hero with Maxsuel’s portrait" data-i18n-alt="deviceAlt" loading="lazy" decoding="async">
+          </picture>
+          <div class="device-screen">
+            <picture>
+              <source type="image/webp" srcset="assets/img/laptop-screen-480.webp 480w, assets/img/laptop-screen-900.webp 900w, assets/img/laptop-screen-1764.webp 1764w" sizes="(min-width: 1100px) 55vw, 92vw">
+              <img src="assets/img/laptop-screen-900.webp" width="900" height="472" alt="" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          </div>
+        </div>
+        <ul class="device-cards carousel" data-pager="device-pager">
+          <li class="device-card" data-depth="1.25" style="--dx:77.5%;--dy:38%"><span data-i18n="metricTests">AUTOMATED TESTS</span><b>13,358</b></li>
+          <li class="device-card" data-depth="1.45" style="--dx:5.6%;--dy:42.7%"><span data-i18n="metricApiCoverage">API TEST COVERAGE</span><b>92.6%</b></li>
+          <li class="device-card" data-depth="1.15" style="--dx:6.25%;--dy:69%"><span data-i18n="metricCommits">COMMITS IN FOUR MONTHS</span><b>3,950</b></li>
+          <li class="device-card" data-depth="1.35" style="--dx:78.1%;--dy:66.4%"><span data-i18n="metricOpenapi">OPENAPI OPERATIONS</span><b>91</b></li>
+        </ul>
+        <div class="pager pager-device" id="device-pager" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow"><i aria-hidden="true"></i><span data-i18n="projectsIndex">/ 06 — PROJECTS</span></p>
+          <h2 id="projects-title" data-i18n="projectsTitle">Personal projects, published and in use.</h2>
+        </header>
+        <div class="project-list carousel" aria-label="Personal projects" data-i18n-aria-label="projectsCarousel" data-pager="projects-pager">
+          <article class="project" data-project="prumo">
+            <div class="project-text">
+              <div class="project-top"><span class="project-num">P/01</span><span class="project-status"><i aria-hidden="true"></i><span data-i18n="prumoStatus">IN DAILY USE</span></span></div>
+              <h3>Prumo</h3>
+              <p data-i18n="prumoDescription">Personal finance product with OFX/CSV/XLSX import, Open Finance via Pluggy, an investment portfolio, an Android app with over-the-air updates and 7,000+ automated tests. Public demo with fictitious data.</p>
+              <div class="project-meta">
+                <ul class="chips" aria-label="Technologies" data-i18n-aria-label="technologiesLabel"><li class="chip">TYPESCRIPT</li><li class="chip">FASTIFY</li><li class="chip">PRISMA</li><li class="chip">POSTGRESQL</li><li class="chip">REACT</li><li class="chip">CAPACITOR</li></ul>
+                <div class="links" aria-label="Prumo links" data-i18n-aria-label="prumoLinksLabel">
+                  <a class="text-link" href="https://prumo.maxsueleinstein.dev/demo" target="_blank" rel="noreferrer"><span data-i18n="liveDemoLink">LIVE DEMO</span><svg><use href="#i-arrow"/></svg></a>
+                  <a class="text-link" href="https://prumo.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span data-i18n="productPageLink">PRODUCT PAGE</span><svg><use href="#i-arrow"/></svg></a>
+                  <a class="text-link" href="https://github.com/maxeinstein-dev/prumo-backend" target="_blank" rel="noreferrer"><span data-i18n="backendRepoLink">BACK-END</span><svg><use href="#i-arrow"/></svg></a>
+                  <a class="text-link" href="https://github.com/maxeinstein-dev/prumo-frontend" target="_blank" rel="noreferrer"><span data-i18n="frontendRepoLink">FRONT-END</span><svg><use href="#i-arrow"/></svg></a>
+                </div>
+              </div>
+            </div>
+            <div class="project-art" aria-hidden="true">
+              <video class="loop" muted loop playsinline preload="none" disablepictureinpicture data-src="assets/video/prumo-720.mp4" data-src-small="assets/video/prumo-480.mp4" poster="assets/img/loop-prumo-poster-440.webp" width="440" height="440"></video>
+              <span class="fig" data-i18n="prumoFig">FIG. 01 — PRUMO</span>
+              <i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>
+            </div>
+          </article>
+
+          <article class="project" data-project="stratega">
+            <div class="project-text">
+              <div class="project-top"><span class="project-num">P/02</span><span class="project-status"><i aria-hidden="true"></i><span data-i18n="strategaStatus">HEXAGONAL ARCHITECTURE</span></span></div>
+              <h3>Stratega</h3>
+              <p data-i18n="strategaDescription">Financial planning API with multi-currency wallets, dashboards, savings goals, group expenses with suggested settlements and recurring entries — the domain kept apart from the framework.</p>
+              <div class="project-meta">
+                <ul class="chips" aria-label="Technologies" data-i18n-aria-label="technologiesLabel"><li class="chip">JAVA 25</li><li class="chip">SPRING BOOT 4</li><li class="chip">JWT</li><li class="chip" data-i18n="architectureSkill">ARCHITECTURE</li></ul>
+                <div class="links" aria-label="Stratega links" data-i18n-aria-label="strategaLinksLabel">
+                  <a class="text-link" href="https://stratega.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span data-i18n="productPageLink">PRODUCT PAGE</span><svg><use href="#i-arrow"/></svg></a>
+                  <a class="text-link" href="https://github.com/maxeinstein-dev/Stratega" target="_blank" rel="noreferrer"><span data-i18n="backendRepoLink">BACK-END</span><svg><use href="#i-arrow"/></svg></a>
+                  <a class="text-link" href="https://github.com/maxeinstein-dev/Stratega-Front" target="_blank" rel="noreferrer"><span data-i18n="frontendRepoLink">FRONT-END</span><svg><use href="#i-arrow"/></svg></a>
+                </div>
+              </div>
+            </div>
+            <div class="project-art" aria-hidden="true">
+              <video class="loop" muted loop playsinline preload="none" disablepictureinpicture data-src="assets/video/stratega-720.mp4" data-src-small="assets/video/stratega-480.mp4" poster="assets/img/loop-stratega-poster-440.webp" width="440" height="440"></video>
+              <span class="fig" data-i18n="strategaFig">FIG. 02 — STRATEGA</span>
+              <i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>
+            </div>
+          </article>
+
+          <article class="project" data-project="rende">
+            <div class="project-text">
+              <div class="project-top"><span class="project-num">P/03</span><span class="project-status is-live"><i aria-hidden="true"></i><span data-i18n="rendeStatus">LIVE</span></span></div>
+              <h3>Rende</h3>
+              <p data-i18n="rendeDescription">Fixed-income comparator net of tax under the Focus bulletin scenarios, with a portfolio view, monthly income goals and stocks with market data from brapi, on Cloudflare Pages Functions.</p>
+              <div class="project-meta">
+                <ul class="chips" aria-label="Technologies" data-i18n-aria-label="technologiesLabel"><li class="chip">REACT</li><li class="chip">TYPESCRIPT</li><li class="chip">CLOUDFLARE PAGES</li><li class="chip">WORKERS KV</li></ul>
+                <div class="links" aria-label="Rende links" data-i18n-aria-label="rendeLinksLabel">
+                  <a class="text-link" href="https://rende.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span data-i18n="liveAppLink">LIVE APP</span><svg><use href="#i-arrow"/></svg></a>
+                  <a class="text-link" href="https://github.com/maxeinstein-dev/onde-investir" target="_blank" rel="noreferrer"><span data-i18n="githubRepoLink">GITHUB</span><svg><use href="#i-arrow"/></svg></a>
+                </div>
+              </div>
+            </div>
+            <div class="project-art" aria-hidden="true">
+              <video class="loop" muted loop playsinline preload="none" disablepictureinpicture data-src="assets/video/rende-720.mp4" data-src-small="assets/video/rende-480.mp4" poster="assets/img/loop-rende-poster-440.webp" width="440" height="440"></video>
+              <span class="fig" data-i18n="rendeFig">FIG. 03 — RENDE</span>
+              <i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>
+            </div>
+          </article>
+
+          <article class="project" data-project="cuponomia">
+            <div class="project-text">
+              <div class="project-top"><span class="project-num">P/04</span><span class="project-status"><i aria-hidden="true"></i><span data-i18n="cuponomiaStatus">EVENT-DRIVEN MICROSERVICES</span></span></div>
+              <h3>Cuponomia</h3>
+              <p data-i18n="cuponomiaDescription">Coupon platform split into management and checkout-validation services, each with its own database, Kafka events keeping a local projection and coupon rules isolated from Spring.</p>
+              <div class="project-meta">
+                <ul class="chips" aria-label="Technologies" data-i18n-aria-label="technologiesLabel"><li class="chip">JAVA</li><li class="chip">SPRING BOOT</li><li class="chip">KAFKA</li><li class="chip">POSTGRESQL</li></ul>
+                <div class="links" aria-label="Cuponomia links" data-i18n-aria-label="cuponomiaLinksLabel">
+                  <a class="text-link" href="https://cuponomia.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span data-i18n="productPageLink">PRODUCT PAGE</span><svg><use href="#i-arrow"/></svg></a>
+                  <a class="text-link" href="https://github.com/maxeinstein-dev/Cuponomia" target="_blank" rel="noreferrer"><span data-i18n="githubRepoLink">GITHUB</span><svg><use href="#i-arrow"/></svg></a>
+                  <a class="text-link" href="https://github.com/maxeinstein-dev/Cuponomia/blob/master/docs/DEMO_GUIDE.md" target="_blank" rel="noreferrer"><span data-i18n="demoGuideLink">DEMO GUIDE</span><svg><use href="#i-arrow"/></svg></a>
+                </div>
+              </div>
+            </div>
+            <div class="project-art" aria-hidden="true">
+              <video class="loop" muted loop playsinline preload="none" disablepictureinpicture data-src="assets/video/cuponomia-720.mp4" data-src-small="assets/video/cuponomia-480.mp4" poster="assets/img/loop-cuponomia-poster-440.webp" width="440" height="440"></video>
+              <span class="fig" data-i18n="cuponomiaFig">FIG. 04 — CUPONOMIA</span>
+              <i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>
+            </div>
+          </article>
+
+          <article class="project" data-project="dockyard">
+            <div class="project-text">
+              <div class="project-top"><span class="project-num">P/05</span><span class="project-status"><i aria-hidden="true"></i><span data-i18n="dockyardStatus">RELEASE 1.1.1</span></span></div>
+              <h3>Dockyard</h3>
+              <p data-i18n="dockyardDescription">Windows desktop app replacing the taskbar: pinned apps, live previews, workspaces, widgets and a launcher, backed by 12 ADRs, 34 specs, end-to-end tests and signed automatic updates.</p>
+              <div class="project-meta">
+                <ul class="chips" aria-label="Technologies" data-i18n-aria-label="technologiesLabel"><li class="chip">RUST</li><li class="chip">TAURI 2</li><li class="chip">REACT</li><li class="chip">SQLITE</li></ul>
+                <div class="links" aria-label="Dockyard links" data-i18n-aria-label="dockyardLinksLabel">
+                  <a class="text-link" href="https://dockyard.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span data-i18n="productPageLink">PRODUCT PAGE</span><svg><use href="#i-arrow"/></svg></a>
+                  <a class="text-link" href="https://github.com/maxeinstein-dev/Dockyard" target="_blank" rel="noreferrer"><span data-i18n="githubRepoLink">GITHUB</span><svg><use href="#i-arrow"/></svg></a>
+                </div>
+              </div>
+            </div>
+            <div class="project-art" aria-hidden="true">
+              <video class="loop" muted loop playsinline preload="none" disablepictureinpicture data-src="assets/video/dockyard-720.mp4" data-src-small="assets/video/dockyard-480.mp4" poster="assets/img/loop-dockyard-poster-440.webp" width="440" height="440"></video>
+              <span class="fig" data-i18n="dockyardFig">FIG. 05 — DOCKYARD</span>
+              <i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>
+            </div>
+          </article>
+        </div>
+        <div class="pager" id="projects-pager" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <p class="eyebrow eyebrow-light"><i aria-hidden="true"></i><span data-i18n="contactIndex">/ 07 — CONTACT</span></p>
+          <h2 id="contact-title" data-i18n="contactTitle">Shall we build something worth using?</h2>
+          <p class="lead" data-i18n="contactText">Open to conversations about software architecture, AI-driven development and new opportunities.</p>
+          <div class="actions">
+            <a class="btn btn-ink" href="mailto:maxsueleinstein.dev@gmail.com"><span data-i18n="emailButton">SEND EMAIL</span><svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-outline-light" href="https://linkedin.com/in/maxsuel-einstein" target="_blank" rel="noreferrer"><span>LINKEDIN</span><svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-outline-light" href="https://github.com/maxeinstein-dev" target="_blank" rel="noreferrer"><span>GITHUB</span><svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="head-stage reveal" data-state="closed" tabindex="0" role="img" aria-label="Illustrated Einstein head; hover to open it and see what is inside" data-i18n-aria-label="headAlt">
+          <img class="head head-closed" src="assets/img/head-closed-675.webp" srcset="assets/img/head-closed-320.webp 320w, assets/img/head-closed-675.webp 675w" sizes="(min-width: 1100px) 460px, 72vw" width="675" height="683" alt="" loading="lazy" decoding="async">
+          <img class="head head-ajar" src="assets/img/head-ajar-675.webp" srcset="assets/img/head-ajar-320.webp 320w, assets/img/head-ajar-675.webp 675w" sizes="(min-width: 1100px) 460px, 72vw" width="675" height="683" alt="" loading="lazy" decoding="async">
+          <img class="head head-open" src="assets/img/head-open-675.webp" srcset="assets/img/head-open-320.webp 320w, assets/img/head-open-675.webp 675w" sizes="(min-width: 1100px) 460px, 72vw" width="675" height="683" alt="" loading="lazy" decoding="async">
+          <img class="head-icon" style="--l:23.4%;--t:9.7%;--s:10%;--d:0ms" src="assets/img/head-icon-code-160.webp" width="160" height="160" alt="" loading="lazy">
+          <img class="head-icon ajar-too" style="--l:42.2%;--t:2.8%;--s:11.9%;--d:40ms" src="assets/img/head-icon-terminal-160.webp" width="160" height="160" alt="" loading="lazy">
+          <img class="head-icon" style="--l:62.5%;--t:9.7%;--s:10%;--d:80ms" src="assets/img/head-icon-git-160.webp" width="160" height="160" alt="" loading="lazy">
+          <img class="head-icon" style="--l:76.6%;--t:25%;--s:11.25%;--d:120ms" src="assets/img/head-icon-database-160.webp" width="160" height="160" alt="" loading="lazy">
+          <img class="head-icon ajar-too" style="--l:8.75%;--t:25%;--s:11.25%;--d:20ms" src="assets/img/head-icon-braces-160.webp" width="160" height="160" alt="" loading="lazy">
+          <img class="head-icon" style="--l:3.75%;--t:46.9%;--s:9.4%;--d:60ms" src="assets/img/head-icon-lock-160.webp" width="160" height="160" alt="" loading="lazy">
+          <img class="head-icon" style="--l:86.9%;--t:46.9%;--s:9.4%;--d:100ms" src="assets/img/head-icon-bug-160.webp" width="160" height="160" alt="" loading="lazy">
+          <img class="head-icon ajar-too" style="--l:81.25%;--t:67.2%;--s:8.75%;--d:140ms" src="assets/img/head-icon-bolt-160.webp" width="160" height="160" alt="" loading="lazy">
+          <span class="head-tag" style="--l:36.25%;--t:15.3%;--d:120ms">13,358 TESTS ✓</span>
+          <span class="head-tag" style="--l:1.25%;--t:36.9%;--d:160ms">DOMAIN</span>
+          <span class="head-tag" style="--l:23.4%;--t:20.9%;--d:200ms">OPENAPI</span>
+          <span class="head-tag" style="--l:60.6%;--t:20.3%;--d:240ms">TRUNK-BASED</span>
+          <span class="head-tag" style="--l:73.4%;--t:38.1%;--d:280ms">MULTI-TENANT</span>
+          <span class="head-tag" style="--l:2.2%;--t:58.1%;--d:320ms">LAYERS</span>
+          <span class="head-tag" style="--l:80%;--t:58.1%;--d:360ms">0 FLAKY</span>
+          <span class="head-tag" style="--l:68.75%;--t:77.5%;--d:400ms">LOW LATENCY</span>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <a class="brand" href="#home">ME<span>.</span></a>
-    <p data-i18n="footerText">Designed and developed with intention.</p>
-    <p>© <span id="year"></span> Maxsuel Einstein</p>
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="#home" aria-label="Maxsuel Einstein, back to the top" data-i18n-aria-label="brandLabel">
+          <span class="logo-mark" aria-hidden="true">me<sup>2</sup><i></i></span>
+          <span class="logo-text"><strong>Maxsuel Einstein</strong><small data-i18n="brandRole">SOFTWARE ENGINEER · ARACAJU</small></span>
+        </a>
+        <p class="footer-tagline" data-i18n="footerTagline">Relatively simple. Absolutely tested.</p>
+        <p class="footer-text" data-i18n="footerText">Software engineer building systems around layers, contracts and tests that hold the rules.</p>
+      </div>
+      <nav class="footer-col" aria-labelledby="f-nav">
+        <p id="f-nav" class="footer-head" data-i18n="footerNavigate">NAVIGATE</p>
+        <a class="footer-link" href="#about"><span data-i18n="navAbout">ABOUT</span><i aria-hidden="true"></i></a>
+        <a class="footer-link" href="#experience"><span data-i18n="navExperience">EXPERIENCE</span><i aria-hidden="true"></i></a>
+        <a class="footer-link" href="#projects"><span data-i18n="navProjects">PROJECTS</span><i aria-hidden="true"></i></a>
+        <a class="footer-link" href="#contact"><span data-i18n="navContact">CONTACT</span><i aria-hidden="true"></i></a>
+      </nav>
+      <nav class="footer-col" aria-labelledby="f-proj">
+        <p id="f-proj" class="footer-head" data-i18n="footerProjects">PROJECTS</p>
+        <a class="text-link" href="https://prumo.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span>PRUMO</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href="https://stratega.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span>STRATEGA</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href="https://rende.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span>RENDE</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href="https://cuponomia.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span>CUPONOMIA</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href="https://dockyard.maxsueleinstein.dev/" target="_blank" rel="noreferrer"><span>DOCKYARD</span><svg><use href="#i-arrow"/></svg></a>
+      </nav>
+      <nav class="footer-col" aria-labelledby="f-else">
+        <p id="f-else" class="footer-head" data-i18n="footerElsewhere">ELSEWHERE</p>
+        <a class="text-link" href="https://github.com/maxeinstein-dev" target="_blank" rel="noreferrer"><span>GITHUB</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href="https://linkedin.com/in/maxsuel-einstein" target="_blank" rel="noreferrer"><span>LINKEDIN</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href="mailto:maxsueleinstein.dev@gmail.com"><span data-i18n="footerEmail">EMAIL</span><svg><use href="#i-arrow"/></svg></a>
+      </nav>
+    </div>
+    <div class="container footer-name" tabindex="0">
+      <p class="footer-code" data-i18n="footerEncoded">// 0x4D415853 55454C20 … ENCODED — hover to decode</p>
+      <p class="name-decode" aria-label="Maxsuel Einstein">{}1/{}1 *[&gt;/=]1{</p>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bar">
+        <p data-i18n="footerRights">© 2026 MAXSUEL EINSTEIN</p>
+        <p data-i18n="footerIntent">DESIGNED AND DEVELOPED WITH INTENTION.</p>
+        <div class="socials">
+          <a class="icon-btn" href="https://github.com/maxeinstein-dev" target="_blank" rel="noreferrer" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+          <a class="icon-btn" href="https://linkedin.com/in/maxsuel-einstein" target="_blank" rel="noreferrer" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+          <a class="icon-btn" href="mailto:maxsueleinstein.dev@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
+          <a class="text-link" href="#home"><span data-i18n="backToTop">BACK TO TOP</span><svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

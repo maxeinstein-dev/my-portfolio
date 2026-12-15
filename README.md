@@ -11,9 +11,17 @@ The content is intentionally written in English first because I am preparing for
 - Static portfolio built with HTML, CSS, and JavaScript.
 - English-first content with a Portuguese translation toggle.
 - Language preference persisted in `localStorage`.
-- Responsive interface for desktop and mobile devices.
+- Layout from the Figma file "ME", with desktop, tablet and mobile versions.
+- "Pixel City" hero: a terminal boot, a pixelated night city whose real photo the pointer reveals, and a TEST button that runs a simulated suite and lights the whole city up for a few seconds.
+- Animations from the Figma documentation: typed code window, metric counters, scroll parallax, project video loops, the Einstein head in the contact section and the decoding name in the footer. All of them respect `prefers-reduced-motion`.
+- Responsive WebP images and lightweight MP4 loops (720 px and 480 px), loaded only when they scroll into view.
 - Sections for introduction, background, experience, projects, and contact.
-- Lightweight structure focused on fast loading and straightforward maintenance.
+
+## Development
+
+- `npm test` runs the test suite (Node's built-in test runner, no dependencies).
+- `python scripts/build-assets.py` rebuilds `assets/img` and `assets/video` from the Figma and Magnific exports in `assets-src/` (not committed). It needs Pillow and ffmpeg.
+- Any static server works for local preview, for example `python -m http.server`.
 
 ## Professional Focus
 
