@@ -58,3 +58,14 @@ test('the AlfamaWeb experience uses only sourced SGW numbers: 10,000+ tests (PRs
   assert.match(t['pt-BR'].alfamaDescription, /medida em agosto de 2026/);
   assert.doesNotMatch(home + JSON.stringify(t), /13[.,]358/);
 });
+
+test('the AlfamaWeb experience matches the SGW history: about 4,100 commits and 222 API operations under contract', async () => {
+  const { translations: t } = await import('../js/i18n.js');
+  assert.match(t.en.alfamaDescription, /about 4,100 commits in four months/);
+  assert.match(t['pt-BR'].alfamaDescription, /cerca de 4\.100 commits em quatro meses/);
+  assert.match(t.en.alfamaDescription, /222 API operations under contract in OpenAPI/);
+  assert.match(t['pt-BR'].alfamaDescription, /222 operações da API sob contrato na OpenAPI/);
+  for (const text of [t.en.alfamaDescription, t['pt-BR'].alfamaDescription]) {
+    assert.doesNotMatch(text, /3[.,]950|\b91 op/);
+  }
+});
