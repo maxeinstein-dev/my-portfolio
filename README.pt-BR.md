@@ -11,9 +11,17 @@ O conteúdo principal foi estruturado em inglês porque estou me preparando para
 - Portfólio estático desenvolvido com HTML, CSS e JavaScript.
 - Conteúdo principal em inglês com alternância para português.
 - Preferência de idioma persistida em `localStorage`.
-- Interface responsiva para desktop e dispositivos móveis.
+- Layout do arquivo "ME" no Figma, com versões para desktop, tablet e celular.
+- Hero "Pixel City": um boot de terminal, uma cidade noturna pixelada cuja foto real o ponteiro revela, e um botão TEST que roda uma suíte simulada e ilumina a cidade inteira por alguns segundos.
+- Animações da documentação do Figma: janela de código sendo digitada, contadores de métricas, parallax no scroll, vídeos em loop dos projetos, a cabeça do Einstein no contato e o nome que se decodifica no rodapé. Todas respeitam `prefers-reduced-motion`.
+- Imagens WebP responsivas e vídeos MP4 leves (720 px e 480 px), carregados só quando entram na tela.
 - Seções de apresentação, trajetória, experiência, projetos e contato.
-- Estrutura leve, focada em carregamento rápido e manutenção objetiva.
+
+## Desenvolvimento
+
+- `npm test` roda a suíte de testes (test runner nativo do Node, sem dependências).
+- `python scripts/build-assets.py` gera de novo `assets/img` e `assets/video` a partir dos exports do Figma e do Magnific em `assets-src/` (fora do git). Precisa de Pillow e ffmpeg.
+- Qualquer servidor estático serve para ver localmente, por exemplo `python -m http.server`.
 
 ## Foco Profissional
 

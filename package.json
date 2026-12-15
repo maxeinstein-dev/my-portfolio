@@ -1,0 +1,9 @@
+{
+  "name": "my-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "assets": "python scripts/build-assets.py"
+  }
+}
