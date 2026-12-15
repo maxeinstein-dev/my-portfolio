@@ -68,7 +68,8 @@ def main():
 
     # Device showcase: desk + laptop photo and the screen content.
     widths(SRC / "device/desk-laptop.png", "desk-laptop", [800, 1400, 2400], 76)
-    widths(SRC / "device/screen.png", "laptop-screen", [480, 900, 1764], 80)
+    # Screen background without text: the texts are HTML on top, so they follow the language.
+    widths(SRC / "device/screen-bg.png", "laptop-screen-bg", [480, 900, 1764], 80)
 
     # Contact: Einstein head states and the icons that pop out of it.
     for state in ["closed", "ajar", "open"]:
