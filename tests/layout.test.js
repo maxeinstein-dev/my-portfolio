@@ -86,7 +86,8 @@ test('on tablets and phones the hero is exactly the visible screen: city behind 
   assert.match(css, /@media \(max-width: 639px\) and \(max-height: 700px\) \{\s*\.facts span \{ display: none; \}/, 'only very short phones (SE, 360x640) drop them to fit one screen');
   assert.match(phone, /\.hero-content > \.eyebrow \{ margin-top: 0; \}/, 'phones keep the text at the top');
   assert.match(css, /@media \(max-width: 639px\) and \(max-height: 760px\) \{[^}]*\.hero-intro \{ font-size: 14px; line-height: 21px; \}/, 'short phones (SE) still fit');
-  assert.doesNotMatch(css, /^  \.(tag|scanner)[^{]*\{ [^}]*var\(--c[xy]\)/m, 'no compact positions left for tags that are hidden');
+  const mouse = css.indexOf('@media (max-width: 1099px) and (hover: hover) and (pointer: fine)');
+  assert.doesNotMatch(css.slice(0, mouse), /^  \.(tag|scanner)[^{]*\{ [^}]*var\(--c[xy]\)/m, 'touch layouts have no compact tag positions (tags are hidden)');
   assert.doesNotMatch(html + css + main, /btn-test|miniTest/, 'no TEST button on touch layouts');
 });
 
@@ -111,4 +112,16 @@ test('on phones the About technologies wrap and are all visible; only the number
   const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   assert.doesNotMatch(css, /\.about-copy \.chips \{[^}]*(nowrap|overflow-x)/);
   assert.match(css, /\.metrics \{ display: flex; gap: 12px; overflow-x: auto;/, 'the number cards stay a carousel');
+});
+
+test('narrow windows with a mouse keep the city animation, the tags and TEST; only touch screens get the simplified hero', () => {
+  const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const start = css.indexOf('@media (max-width: 1099px) and (hover: hover) and (pointer: fine)');
+  assert.ok(start > css.indexOf('.hero { display: flex; flex-direction: column; height: auto;'), 'comes after the touch rules, so it wins');
+  const mouse = css.slice(start, css.indexOf('\n}\n', start));
+  assert.match(mouse, /\.hero-stage \{ position: relative; height: 560px; overflow: hidden; \}/);
+  assert.match(mouse, /\.hero-field \{ display: block; inset: 0; \}/);
+  assert.match(mouse, /\.tag \{ left: var\(--cx\); top: var\(--cy\); \}/);
+  assert.match(mouse, /\.scanner \{ left: var\(--cx\); top: var\(--cy\);/);
+  assert.match(mouse, /\.hero-content \{ display: block; margin-top: -150px;/);
 });

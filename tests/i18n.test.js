@@ -163,3 +163,25 @@ test('the tags around the contact photo follow the language (they stayed in Engl
     assert.equal(translations['pt-BR'][key], pt);
   }
 });
+
+test('static pixel-font numbers say "mil" in Portuguese: laptop card, ai-memory card and the SGW page', async () => {
+  const { pageTranslations: sgw } = await import('../js/pages/sgw-i18n.js');
+  const pt = translations['pt-BR'];
+  assert.match(html, /<em class="device-card-project">PRUMO<\/em><b data-i18n="deviceCardPrumoValue">9,300\+<\/b>/);
+  assert.equal(pt.deviceCardPrumoValue, '9 mil+');
+  assert.match(html, /<b data-i18n="ossStarsValue">17k\+<\/b>/);
+  assert.match(html, /<b data-i18n="ossLinesValue">15k\+<\/b>/);
+  assert.equal(pt.ossStarsValue, '17 mil+');
+  assert.equal(pt.ossLinesValue, '15 mil+');
+  assert.equal(sgw['pt-BR'].sgwStatCommitsValue, '4 mil+');
+  assert.equal(sgw['pt-BR'].sgwQ2Value, '13 mil+');
+  assert.equal(sgw.en.sgwQ2Value, '13,000+', 'English keeps the comma');
+  const ptValues = [...Object.entries(pt), ...Object.entries(sgw['pt-BR'])].filter(([k]) => /Value$/.test(k)).map(([, v]) => v);
+  for (const v of ptValues) assert.doesNotMatch(v, /\d\.\d{3}|\dk\+/, `"${v}" should use "mil"`);
+});
+
+test('the About counter asks for the compact format', async () => {
+  const { readFileSync } = await import('node:fs');
+  const main = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+  assert.match(main, /compact: true/);
+});

@@ -393,7 +393,7 @@ langListeners.push(() => {
 const metrics = [...doc.querySelectorAll('.metric')];
 function renderMetric(el, value) {
   if (!Number(el.dataset.value)) { el.querySelector('.metric-value').textContent = '—'; return; } // GitHub number not loaded yet
-  const opts = { decimals: Number(el.dataset.decimals), suffix: el.dataset.suffix || '' };
+  const opts = { decimals: Number(el.dataset.decimals), suffix: el.dataset.suffix || '', compact: true };
   el.querySelector('.metric-value').textContent = formatMetric(value, opts, lang);
   el.querySelector('.metric-bar i').style.setProperty('--fill', `${(value / Number(el.dataset.value)) * 100}%`);
 }
