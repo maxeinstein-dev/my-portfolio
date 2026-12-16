@@ -125,3 +125,12 @@ test('narrow windows with a mouse keep the city animation, the tags and TEST; on
   assert.match(mouse, /\.scanner \{ left: var\(--cx\); top: var\(--cy\);/);
   assert.match(mouse, /\.hero-content \{ display: block; margin-top: -150px;/);
 });
+
+test('SGW numbers fit their boxes with the longer Portuguese values ("13,7 mil+", "4,1 mil+"); cards go 2x2 between 1100 and 1439 px', () => {
+  const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.match(css, /\.case-stats b \{ font: 900 clamp\(28px, 2\.5vw, 44px\)\/1 var\(--f-pixel\);/);
+  assert.match(css, /\.case-metrics \.metric-value:not\(\.metric-value-sm\) \{ font-size: clamp\(34px, 2\.6vw, 44px\); \}/);
+  assert.match(css, /@media \(min-width: 1100px\) and \(max-width: 1439px\) \{\s*\.case-metrics \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/, '"95% / 96%" already overflowed at 1280');
+  const phone = css.slice(css.indexOf('@media (max-width: 639px)', css.indexOf('.case-stats b')));
+  assert.match(phone, /\.case-stats b \{ font-size: clamp\(26px, 7\.4vw, 34px\); \}/);
+});
