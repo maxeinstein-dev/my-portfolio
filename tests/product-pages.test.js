@@ -88,7 +88,7 @@ test('Dockyard: download from the releases and a link to the privacy policy (Goo
 test('the home shows the Prumo test count measured on 2026-12-15 (9,326 cases)', async () => {
   const home = read('index.html');
   const { translations: t } = await import('../js/i18n.js');
-  assert.match(home, /<em class="device-card-project">PRUMO<\/em><b>9,300\+<\/b>/);
+  assert.match(home, /<em class="device-card-project">PRUMO<\/em><b data-i18n="deviceCardPrumoValue">9,300\+<\/b>/);
   assert.match(t.en.prumoDescription, /9,300\+ automated tests/);
   assert.match(t['pt-BR'].prumoDescription, /mais de 9\.300 testes automatizados/);
   assert.doesNotMatch(home + JSON.stringify(t), /7,000\+|7 mil testes/);

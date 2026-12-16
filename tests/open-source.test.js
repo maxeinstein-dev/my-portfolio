@@ -24,7 +24,7 @@ test('ai-memory: the numbers checked on GitHub on 2026-12-15 and links to the re
   assert.match(s, /href="https:\/\/github\.com\/akitaonrails\/ai-memory"/);
   assert.match(s, /href="https:\/\/github\.com\/akitaonrails\/ai-memory\/pulls\?q=is%3Apr\+author%3Amaxeinstein-dev\+is%3Amerged"/);
   assert.match(s, /<b>18<\/b>/, '18 merged PRs');
-  assert.match(s, /<b>17k\+<\/b>/, 'stars');
+  assert.match(s, /<b data-i18n="ossStarsValue">17k\+<\/b>/, 'stars');
   assert.match(s, /RUST/);
   for (const pr of [945, 957, 963, 919, 921, 1008, 1030, 1068, 1070, 956, 979]) {
     assert.match(s, new RegExp(`href="https://github\\.com/akitaonrails/ai-memory/pull/${pr}"`), `#${pr}`);
@@ -49,7 +49,7 @@ test('the nav links to the open-source section', () => {
 
 test('the ai-memory card shows the size of the work, not a 9-day window (it read as if the work had stopped)', () => {
   const s = section();
-  assert.match(s, /<li><b>15k\+<\/b><span data-i18n="ossStatLines">LINES ADDED<\/span><\/li>/);
+  assert.match(s, /<li><b data-i18n="ossLinesValue">15k\+<\/b><span data-i18n="ossStatLines">LINES ADDED<\/span><\/li>/);
   assert.equal(translations['pt-BR'].ossStatLines, 'LINHAS ADICIONADAS');
   assert.doesNotMatch(s + JSON.stringify(translations), /ossStatDays|SEP 25 TO OCT 3|25\/09 A 03\/10/);
 });
