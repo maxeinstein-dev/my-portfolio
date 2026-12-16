@@ -168,13 +168,13 @@ test('static pixel-font numbers say "mil" in Portuguese: laptop card, ai-memory 
   const { pageTranslations: sgw } = await import('../js/pages/sgw-i18n.js');
   const pt = translations['pt-BR'];
   assert.match(html, /<em class="device-card-project">PRUMO<\/em><b data-i18n="deviceCardPrumoValue">9,300\+<\/b>/);
-  assert.equal(pt.deviceCardPrumoValue, '9 mil+');
+  assert.equal(pt.deviceCardPrumoValue, '9,3 mil+', '9,326 tests, one decimal rounded down');
   assert.match(html, /<b data-i18n="ossStarsValue">17k\+<\/b>/);
-  assert.match(html, /<b data-i18n="ossLinesValue">15k\+<\/b>/);
+  assert.match(html, /<b data-i18n="ossLinesValue">14\.9k\+<\/b>/, '14,918 lines: never rounded up');
   assert.equal(pt.ossStarsValue, '17 mil+');
-  assert.equal(pt.ossLinesValue, '15 mil+');
-  assert.equal(sgw['pt-BR'].sgwStatCommitsValue, '4 mil+');
-  assert.equal(sgw['pt-BR'].sgwQ2Value, '13 mil+');
+  assert.equal(pt.ossLinesValue, '14,9 mil+');
+  assert.equal(sgw['pt-BR'].sgwStatCommitsValue, '4,1 mil+', '4,110 commits');
+  assert.equal(sgw['pt-BR'].sgwQ2Value, '13,7 mil+', '13,771 tests');
   assert.equal(sgw.en.sgwQ2Value, '13,000+', 'English keeps the comma');
   const ptValues = [...Object.entries(pt), ...Object.entries(sgw['pt-BR'])].filter(([k]) => /Value$/.test(k)).map(([, v]) => v);
   for (const v of ptValues) assert.doesNotMatch(v, /\d\.\d{3}|\dk\+/, `"${v}" should use "mil"`);

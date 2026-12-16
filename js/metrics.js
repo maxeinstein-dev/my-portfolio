@@ -1,12 +1,13 @@
 // Metric counters (Figma "Metric Counter" sets: Step 0 → 4, 0.22 s each, loop every 4 s).
 
-// compact: big pixel-font numbers in Portuguese read "13 mil+" (the pixel dot looked like a comma).
-// Always rounded down, so "+" keeps saying "more than".
+// compact: big pixel-font numbers in Portuguese read "9,3 mil+" (the pixel dot looked like a comma).
+// One decimal, always rounded down, so "+" keeps saying "more than"; round thousands drop the ",0".
 export function formatMetric(value, { decimals = 0, suffix = '', compact = false } = {}, lang = 'en') {
   if (compact && lang === 'pt-BR' && value >= 1000) {
-    const thousands = Math.floor(value / 1000);
-    const plus = thousands * 1000 < value && !suffix.includes('+') ? '+' : '';
-    return `${thousands} mil${plus}${suffix}`;
+    const tenths = Math.floor(value / 100);
+    const text = (tenths / 10).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+    const plus = tenths * 100 < value && !suffix.includes('+') ? '+' : '';
+    return `${text} mil${plus}${suffix}`;
   }
   const locale = lang === 'pt-BR' ? 'pt-BR' : 'en-US';
   const text = value.toLocaleString(locale, {

@@ -49,7 +49,15 @@ test('the nav links to the open-source section', () => {
 
 test('the ai-memory card shows the size of the work, not a 9-day window (it read as if the work had stopped)', () => {
   const s = section();
-  assert.match(s, /<li><b data-i18n="ossLinesValue">15k\+<\/b><span data-i18n="ossStatLines">LINES ADDED<\/span><\/li>/);
+  assert.match(s, /<li><b data-i18n="ossLinesValue">14\.9k\+<\/b><span data-i18n="ossStatLines">LINES ADDED<\/span><\/li>/);
   assert.equal(translations['pt-BR'].ossStatLines, 'LINHAS ADICIONADAS');
   assert.doesNotMatch(s + JSON.stringify(translations), /ossStatDays|SEP 25 TO OCT 3|25\/09 A 03\/10/);
+});
+
+test('the ai-memory numbers sit one per row, value then label, so "14,9 mil+" fits the narrow card', async () => {
+  const { readFileSync: read } = await import('node:fs');
+  const css = read(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.match(css, /\.oss-stats \{ display: grid; grid-template-columns: 1fr; gap: 12px;/);
+  assert.match(css, /\.oss-stats li \{ display: flex; align-items: baseline; gap: 14px; \}/);
+  assert.match(css, /\.oss-stats b \{ flex: none; font: 900 32px\/1 var\(--f-pixel\); color: var\(--text\); white-space: nowrap; \}/);
 });

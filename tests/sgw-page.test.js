@@ -56,7 +56,7 @@ test('the SGW numbers are the ones measured on 2026-12-15: 13,771 tests and 95.4
   assert.match(t.en.alfamaDescription, /13,000\+ automated tests, line coverage of about 95% on the API and 96% on the front-end \(December 2026\)/);
   assert.match(t['pt-BR'].alfamaDescription, /mais de 13 mil testes automatizados, cobertura de linhas de cerca de 95% na API e 96% no front-end \(dezembro de 2026\)/);
   assert.equal(p.en.sgwQ2Value, '13,000+');
-  assert.equal(p['pt-BR'].sgwQ2Value, '13 mil+');
+  assert.equal(p['pt-BR'].sgwQ2Value, '13,7 mil+');
   assert.equal(p.en.sgwQ3Value, '95% / 96%');
   assert.equal(p['pt-BR'].sgwQ3Value, '95% / 96%');
   assert.match(p.en.sgwQ3Label, /DECEMBER 2026/);

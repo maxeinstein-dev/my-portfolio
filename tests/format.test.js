@@ -31,9 +31,10 @@ test('the name decode goes through three scramble steps before the real name', (
 
 test('in Portuguese, big pixel-font numbers read "13 mil+" (the pixel dot looked like a comma); never rounded up', () => {
   const big = (v, suffix = '') => formatMetric(v, { decimals: 0, suffix, compact: true }, 'pt-BR');
-  assert.equal(big(23000, '+'), '23 mil+');
-  assert.equal(big(8695, '+'), '8 mil+');
-  assert.equal(big(2482), '2 mil+', 'rounded down, so the + says "more than"');
+  assert.equal(big(23000, '+'), '23 mil+', 'round thousands drop the ",0"');
+  assert.equal(big(8695, '+'), '8,6 mil+', 'one decimal, rounded down');
+  assert.equal(big(2482), '2,4 mil+', 'rounded down, so the + says "more than"');
+  assert.equal(big(9326, '+'), '9,3 mil+');
   assert.equal(big(199), '199');
   assert.equal(formatMetric(23000, { decimals: 0, suffix: '+', compact: true }, 'en'), '23,000+', 'English keeps the comma');
   assert.equal(formatMetric(13358, { decimals: 0 }, 'pt-BR'), '13.358', 'plain text (TEST progress) is unchanged');
