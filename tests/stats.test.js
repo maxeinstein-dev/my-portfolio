@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseGitHubStats, yearsBuilding, CAREER_START } from '../js/stats.js';
+import { readFileSync } from 'node:fs';
+import { parseGitHubStats, yearsBuilding, CAREER_START, GITHUB_QUERY, GITHUB_STATS } from '../js/stats.js';
 import { onRequestGet } from '../functions/api/github-stats.js';
 
 const day = (n) => ({ contributionCount: n });
@@ -12,14 +13,32 @@ const graphql = {
         restrictedContributionsCount: 300,
         totalPullRequestContributions: 85,
         totalRepositoriesWithContributedCommits: 14,
-        contributionCalendar: { weeks: [{ contributionDays: [day(0), day(3), day(1)] }, { contributionDays: [day(0), day(7)] }] }
+        contributionCalendar: { totalContributions: 1600, weeks: [{ contributionDays: [day(0), day(3), day(1)] }, { contributionDays: [day(0), day(7)] }] }
       }
     }
   }
 };
 
-test('GitHub stats count commits, PRs, active days and repositories', () => {
-  assert.deepEqual(parseGitHubStats(graphql), { commits: 1200, pullRequests: 85, activeDays: 3, repositories: 14 });
+test('GitHub stats count contributions, commits, PRs, active days and repositories', () => {
+  assert.deepEqual(parseGitHubStats(graphql), { contributions: 1600, commits: 1200, pullRequests: 85, activeDays: 3, repositories: 14 });
+});
+
+// The total GitHub shows above its calendar ("11,789 contributions in the last year"): commits, PRs,
+// issues, reviews and repositories created, private ones included.
+test('total contributions come from the calendar total GitHub shows on the profile', () => {
+  assert.match(GITHUB_QUERY, /contributionCalendar \{ totalContributions /);
+});
+
+test('the page loads every number the API returns, contributions included', () => {
+  const main = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+  assert.deepEqual([...GITHUB_STATS].sort(), Object.keys(parseGitHubStats(graphql)).sort());
+  assert.match(main, /GITHUB_STATS\.forEach\(\(k\) => setStat\(k, stats\[k\]\)\)/);
+});
+
+test('the laptop card with the GitHub contributions gets the live number and follows the language', () => {
+  const main = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+  assert.match(main, /querySelectorAll\('\[data-github-stat\]'\)/, 'cards outside the metrics block are filled too');
+  assert.match(main, /langListeners\.push\(\(\) => githubCards\.forEach\(renderGithubCard\)\)/);
 });
 
 // restrictedContributionsCount mixes private commits, PRs, reviews and issues in one number. Adding it to

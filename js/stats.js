@@ -17,10 +17,13 @@ export const GITHUB_QUERY = `query($from: DateTime!, $to: DateTime!) {
       totalCommitContributions
       totalPullRequestContributions
       totalRepositoriesWithContributedCommits
-      contributionCalendar { weeks { contributionDays { contributionCount } } }
+      contributionCalendar { totalContributions weeks { contributionDays { contributionCount } } }
     }
   }
 }`;
+
+// The numbers /api/github-stats returns; the page fills the card with the same data-stat.
+export const GITHUB_STATS = ['contributions', 'commits', 'pullRequests', 'activeDays', 'repositories'];
 
 export function parseGitHubStats(payload) {
   if (payload?.errors?.length) throw new Error(payload.errors.map((e) => e.message).join('; '));
@@ -28,6 +31,8 @@ export function parseGitHubStats(payload) {
   if (!c) throw new Error('Unexpected GitHub response');
   const days = c.contributionCalendar.weeks.flatMap((w) => w.contributionDays);
   return {
+    // The total GitHub shows above its calendar: commits, PRs, issues, reviews and repositories created.
+    contributions: c.contributionCalendar.totalContributions,
     // Private work (e.g. the AlfamaWeb repos) lands in these totals only when the token can read
     // private repos (scope repo). restrictedContributionsCount lumps private commits, PRs, reviews
     // and issues together, so it never counts as commits.
