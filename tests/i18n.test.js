@@ -108,14 +108,19 @@ test('the About numbers describe the career, mostly from GitHub, not a single pr
   assert.doesNotMatch(about, /metricApiCoverage|metricMedia|metricOpenapi/, 'SGW-only numbers left the career block');
 });
 
-test('the laptop cards show project and open-source numbers, each naming its project', () => {
+test('the laptop cards show project and GitHub numbers, each naming its project', () => {
   const cards = html.match(/<ul class="device-cards[\s\S]*?<\/ul>/)[0];
   assert.doesNotMatch(cards, /13,358|3,950|92\.6%/, 'no SGW numbers around the laptop');
-  for (const key of ['deviceCardPrumo', 'deviceCardDockyard', 'deviceCardLanguages', 'deviceCardOpenSource']) {
+  for (const key of ['deviceCardPrumo', 'deviceCardDockyard', 'deviceCardLanguages', 'deviceCardContributions']) {
     assert.match(cards, new RegExp(`data-i18n="${key}"`));
   }
   assert.doesNotMatch(cards, /KAFKA/i, 'the Kafka services card was replaced: it says little about the developer');
-  assert.match(cards, /<em class="device-card-project">AI-MEMORY · RUST<\/em><b>18<\/b>/, '18 PRs merged in akitaonrails/ai-memory');
+  assert.doesNotMatch(cards, /deviceCardOpenSource|AI-MEMORY/, 'the open-source PRs card gave its place to the GitHub contributions');
+  assert.match(cards, /<em class="device-card-project" data-i18n="deviceCardContributionsPeriod">LAST 12 MONTHS<\/em><b data-github-stat="contributions" data-value="11700" data-suffix="\+">11,700\+<\/b>/,
+    'total GitHub contributions, with a fallback under the real number until /api/github-stats answers');
+  assert.equal(translations.en.deviceCardContributions, 'GITHUB CONTRIBUTIONS');
+  assert.equal(translations['pt-BR'].deviceCardContributions, 'CONTRIBUIÇÕES NO GITHUB');
+  assert.equal(translations['pt-BR'].deviceCardContributionsPeriod, 'ÚLTIMOS 12 MESES');
 });
 
 test('the hero talks about the developer, not about one project (no SGW-only numbers)', async () => {
@@ -130,7 +135,7 @@ test('the hero talks about the developer, not about one project (no SGW-only num
 });
 
 test('laptop card labels fit the 260 px card in both languages; the project name has its own slot', () => {
-  for (const key of ['deviceCardPrumo', 'deviceCardDockyard', 'deviceCardLanguages', 'deviceCardOpenSource']) {
+  for (const key of ['deviceCardPrumo', 'deviceCardDockyard', 'deviceCardLanguages', 'deviceCardContributions']) {
     for (const lang of ['en', 'pt-BR']) {
       const label = translations[lang][key];
       assert.ok(label.length <= 24, `${lang} ${key} "${label}" is ${label.length} chars (max 24 at 10 px mono)`);

@@ -4,7 +4,7 @@ import { createHeadCycle } from './head-cycle.js';
 import { buildBootTimeline, BOOT_LINES } from './boot.js';
 import { createTestRun, TEST_RUN_TIMING } from './test-run.js';
 import { formatMetric, counterFrames } from './metrics.js';
-import { yearsBuilding } from './stats.js';
+import { yearsBuilding, GITHUB_STATS } from './stats.js';
 import { createDecodeController } from './decode.js';
 
 const doc = document;
@@ -413,9 +413,23 @@ const setStat = (name, value) => {
   renderMetric(el, value);
 };
 setStat('years', yearsBuilding());
+// GitHub numbers outside the metrics block: the laptop card with the total contributions.
+const githubCards = [...doc.querySelectorAll('[data-github-stat]')];
+function renderGithubCard(el) {
+  el.textContent = formatMetric(Number(el.dataset.value), { suffix: el.dataset.suffix || '', compact: true }, lang);
+}
+githubCards.forEach(renderGithubCard);
 fetch('/api/github-stats', { headers: { accept: 'application/json' } })
   .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
-  .then((stats) => ['commits', 'pullRequests', 'activeDays', 'repositories'].forEach((k) => setStat(k, stats[k])))
+  .then((stats) => {
+    GITHUB_STATS.forEach((k) => setStat(k, stats[k]));
+    githubCards.forEach((el) => {
+      const value = stats[el.dataset.githubStat];
+      if (!Number.isFinite(value) || value <= 0) return;
+      Object.assign(el.dataset, { value: String(value), suffix: '' });
+      renderGithubCard(el);
+    });
+  })
   .catch(() => { /* keep the fallback numbers */ });
 if (!reduced) {
   const wrap = doc.querySelector('.metrics');
@@ -428,6 +442,7 @@ if (!reduced) {
   }, { threshold: 0.3, once: false });
 }
 langListeners.push(() => metrics.forEach((el) => renderMetric(el, Number(el.dataset.value))));
+langListeners.push(() => githubCards.forEach(renderGithubCard));
 
 /* ------------------------------------------------------------------ device parallax (desktop) */
 const device = doc.querySelector('.device');
