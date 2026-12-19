@@ -308,7 +308,8 @@ h2 { font: 800 52px/56px var(--f-display); letter-spacing: -1.5px; font-variatio
 .device-card span { display: flex; white-space: nowrap; align-items: center; gap: 8px; font: 400 10px/14px var(--f-mono); letter-spacing: .8px; color: var(--text-2); }
 .device-card span::before { content: ''; width: 6px; height: 6px; background: var(--accent); }
 .device-card-project { display: block; margin: 3px 0 0 14px; font: 500 10px/14px var(--f-mono); font-style: normal; letter-spacing: .8px; color: var(--accent); white-space: nowrap; }
-.device-card b { display: block; margin-top: 6px; font: 900 52px/62px var(--f-pixel); color: var(--text); }
+.device-card b { display: block; margin-top: 6px; font: 900 52px/62px var(--f-pixel); color: var(--text); white-space: nowrap; }
+.device-card b small { font-size: .5em; line-height: 1; }
 
 /* ---------- Projects ---------- */
 .projects { padding-top: 96px; }
@@ -562,7 +563,7 @@ h2 { font: 800 52px/56px var(--f-display); letter-spacing: -1.5px; font-variatio
 
   .device { padding: 56px var(--gutter); }
   .device-header h2 { font-size: 30px; }
-  .device-cards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .device-cards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
   .device-card { flex: 0 0 260px; scroll-snap-align: start; }
   .pager-device { display: flex; }
 

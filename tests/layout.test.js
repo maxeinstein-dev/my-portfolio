@@ -134,3 +134,13 @@ test('SGW numbers fit their boxes with the longer Portuguese values ("13,7 mil+"
   const phone = css.slice(css.indexOf('@media (max-width: 639px)', css.indexOf('.case-stats b')));
   assert.match(phone, /\.case-stats b \{ font-size: clamp\(26px, 7\.4vw, 34px\); \}/);
 });
+
+test('laptop card numbers never wrap: "9,3 mil+" and "11,7 mil+" broke onto two lines in Portuguese', () => {
+  assert.match(rule('.device-card b'), /white-space: nowrap;/);
+  assert.match(rule('.device-card b small'), /font-size: \.5em;/, 'the "mil+" unit at half size fits the 220 px card');
+  assert.match(rule('.device-card b small'), /line-height: 1;/, 'the small unit kept the 62 px line and pushed the number 9 px down');
+});
+
+test('on mobile the laptop cards snap at the gutter, not glued to the screen edge (like the numbers carousel)', () => {
+  assert.match(css, /\.device-cards \{ display: flex;[^}]*padding-inline: var\(--gutter\);[^}]*scroll-padding-inline: var\(--gutter\);/);
+});
