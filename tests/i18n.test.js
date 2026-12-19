@@ -172,8 +172,8 @@ test('the tags around the contact photo follow the language (they stayed in Engl
 test('static pixel-font numbers say "mil" in Portuguese: laptop card, ai-memory card and the SGW page', async () => {
   const { pageTranslations: sgw } = await import('../js/pages/sgw-i18n.js');
   const pt = translations['pt-BR'];
-  assert.match(html, /<em class="device-card-project">PRUMO<\/em><b data-i18n="deviceCardPrumoValue">9,300\+<\/b>/);
-  assert.equal(pt.deviceCardPrumoValue, '9,3 mil+', '9,326 tests, one decimal rounded down');
+  assert.match(html, /<em class="device-card-project">PRUMO<\/em><b data-value="9300" data-suffix="\+">9,300\+<\/b>/, '9,326 tests, rendered as "9,3 mil+" in Portuguese');
+  assert.ok(!('deviceCardPrumoValue' in pt), 'the number is formatted by the page, not kept as translated text');
   assert.match(html, /<b data-i18n="ossStarsValue">17k\+<\/b>/);
   assert.match(html, /<b data-i18n="ossLinesValue">14\.9k\+<\/b>/, '14,918 lines: never rounded up');
   assert.equal(pt.ossStarsValue, '17 mil+');

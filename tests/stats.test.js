@@ -37,8 +37,9 @@ test('the page loads every number the API returns, contributions included', () =
 
 test('the laptop card with the GitHub contributions gets the live number and follows the language', () => {
   const main = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
-  assert.match(main, /querySelectorAll\('\[data-github-stat\]'\)/, 'cards outside the metrics block are filled too');
-  assert.match(main, /langListeners\.push\(\(\) => githubCards\.forEach\(renderGithubCard\)\)/);
+  assert.match(main, /querySelectorAll\('\.device-card b\[data-value\]'\)/, 'every laptop card number is formatted by the page');
+  assert.match(main, /innerHTML = formatMetricHtml\(/, 'with the "mil" unit in its smaller tag');
+  assert.match(main, /langListeners\.push\(\(\) => deviceValues\.forEach\(renderDeviceValue\)\)/);
 });
 
 // restrictedContributionsCount mixes private commits, PRs, reviews and issues in one number. Adding it to

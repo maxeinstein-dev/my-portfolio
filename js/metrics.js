@@ -17,6 +17,12 @@ export function formatMetric(value, { decimals = 0, suffix = '', compact = false
   return text + suffix;
 }
 
+// Laptop cards (220 px inside): the Portuguese "mil+" unit goes in a <small> at half size, so
+// "11,7 mil+" stays on one line. Only digits and separators come from formatMetric, so it is safe HTML.
+export function formatMetricHtml(value, opts = {}, lang = 'en') {
+  return formatMetric(value, opts, lang).replace(/ (mil\+?)$/, '<small> $1</small>');
+}
+
 // Five frames with an ease-out curve, like the Step 0–4 variants.
 export function counterFrames(target, steps = 5) {
   return Array.from({ length: steps }, (_, i) => {
