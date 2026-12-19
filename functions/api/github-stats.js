@@ -1,6 +1,7 @@
 // Cloudflare Pages Function: GET /api/github-stats
 // Reads the owner's GitHub contributions for the last 12 months with the GITHUB_TOKEN secret
-// (classic token, scope read:user) and caches the answer for a day. The token never leaves here.
+// (classic token, scopes read:user and repo, so private commits and PRs land in their own totals)
+// and caches the answer for a day. The token never leaves here.
 import { GITHUB_QUERY, parseGitHubStats } from '../../js/stats.js';
 
 const DAY = 86400;

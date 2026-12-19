@@ -15,7 +15,6 @@ export const GITHUB_QUERY = `query($from: DateTime!, $to: DateTime!) {
   viewer {
     contributionsCollection(from: $from, to: $to) {
       totalCommitContributions
-      restrictedContributionsCount
       totalPullRequestContributions
       totalRepositoriesWithContributedCommits
       contributionCalendar { weeks { contributionDays { contributionCount } } }
@@ -29,9 +28,10 @@ export function parseGitHubStats(payload) {
   if (!c) throw new Error('Unexpected GitHub response');
   const days = c.contributionCalendar.weeks.flatMap((w) => w.contributionDays);
   return {
-    // Private commits (e.g. the AlfamaWeb repos) show up as restricted contributions when the
-    // token cannot see the repository itself.
-    commits: c.totalCommitContributions + c.restrictedContributionsCount,
+    // Private work (e.g. the AlfamaWeb repos) lands in these totals only when the token can read
+    // private repos (scope repo). restrictedContributionsCount lumps private commits, PRs, reviews
+    // and issues together, so it never counts as commits.
+    commits: c.totalCommitContributions,
     pullRequests: c.totalPullRequestContributions,
     activeDays: days.filter((d) => d.contributionCount > 0).length,
     repositories: c.totalRepositoriesWithContributedCommits
