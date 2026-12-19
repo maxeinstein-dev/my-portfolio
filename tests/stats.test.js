@@ -18,8 +18,17 @@ const graphql = {
   }
 };
 
-test('GitHub stats count private (restricted) commits too, plus PRs, active days and repositories', () => {
-  assert.deepEqual(parseGitHubStats(graphql), { commits: 1500, pullRequests: 85, activeDays: 3, repositories: 14 });
+test('GitHub stats count commits, PRs, active days and repositories', () => {
+  assert.deepEqual(parseGitHubStats(graphql), { commits: 1200, pullRequests: 85, activeDays: 3, repositories: 14 });
+});
+
+// restrictedContributionsCount mixes private commits, PRs, reviews and issues in one number. Adding it to
+// commits inflated the commits card (8,911) with private PRs and reviews while the PR card missed them.
+// With a token that can read private repos (scope repo) GitHub already puts them in the right totals.
+test('private (restricted) contributions are not counted as commits', () => {
+  const onlyPrivate = structuredClone(graphql);
+  onlyPrivate.data.viewer.contributionsCollection.restrictedContributionsCount = 999;
+  assert.equal(parseGitHubStats(onlyPrivate).commits, 1200);
 });
 
 test('a GitHub error response is rejected instead of shown as zeros', () => {
@@ -48,7 +57,7 @@ test('the Cloudflare function asks GitHub for the last 12 months with the secret
   assert.equal(res.status, 200);
   assert.match(res.headers.get('cache-control'), /max-age=86400/);
   const body = await res.json();
-  assert.equal(body.commits, 1500);
+  assert.equal(body.commits, 1200);
   assert.equal(body.from, '2025-12-15T10:00:00.000Z');
   const call = fetch.calls[0];
   assert.equal(call.url, 'https://api.github.com/graphql');
